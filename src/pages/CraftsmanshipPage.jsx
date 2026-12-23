@@ -8,6 +8,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { EDITORIAL_ASSETS } from '../data/assets';
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
 import AtelierFilmStage from '../components/editorial3d/AtelierFilmStage';
+import SectionReveal from '../components/ui/SectionReveal';
 
 const CRAFT_CSS = `
 .cr-page {
@@ -277,15 +278,15 @@ export default function CraftsmanshipPage() {
       <section className="cr-spotlight">
         <div className="cr-wrap">
           <div className="cr-spotlight__grid">
-            <div className="cr-spotlight__media">
+            <SectionReveal direction="right" distance={44} scaleFrom={1.04} duration={1.0} className="cr-spotlight__media">
               <img
                 src={EDITORIAL_ASSETS.craft}
                 alt="Precision goldsmithing and diamond setting at Carats by Grace"
                 loading="lazy"
                 decoding="async"
               />
-            </div>
-            <div className="cr-spotlight__copy">
+            </SectionReveal>
+            <SectionReveal direction="left" distance={44} delay={120} className="cr-spotlight__copy">
               <span className="cr-eyebrow">The Philosophy</span>
               <h2 className="cr-display">Heirloom Quality for Daily Life</h2>
               <p>
@@ -297,7 +298,7 @@ export default function CraftsmanshipPage() {
               <p>
                 Every jewel created in our atelier carries an authentic BIS 750 hallmark stamp for gold purity and is set with IGI-certified lab-grown diamonds offering conscious brilliance and identical physical fire.
               </p>
-            </div>
+            </SectionReveal>
           </div>
         </div>
       </section>
@@ -305,50 +306,50 @@ export default function CraftsmanshipPage() {
       {/* 4 Step Process */}
       <section className="cr-steps">
         <div className="cr-wrap">
-          <div className="cr-steps__head">
+          <SectionReveal direction="up" distance={28} className="cr-steps__head">
             <span className="cr-eyebrow">The Journey of a Jewel</span>
             <h2 className="cr-display">From Sketch to Heirloom</h2>
-          </div>
+          </SectionReveal>
 
           <div className="cr-steps__grid">
-            <div className="cr-step-card">
+            <SectionReveal direction="up" distance={36} delay={0} className="cr-step-card">
               <div className="cr-step-card__num">01</div>
               <h3>Curated Lab-Grown Diamonds</h3>
               <p>
                 Each lab-grown diamond is hand-selected for optimal cut symmetry, clarity, and vivid light dispersion. Graded and verified with recognized laboratory reports (IGI).
               </p>
-            </div>
+            </SectionReveal>
 
-            <div className="cr-step-card">
+            <SectionReveal direction="up" distance={36} delay={90} className="cr-step-card">
               <div className="cr-step-card__num">02</div>
               <h3>Solid 18K Gold</h3>
               <p>
                 Formulated in solid 18K yellow, rose, and white gold alloys to ensure lustrous richness, hypoallergenic comfort, and official BIS hallmarking.
               </p>
-            </div>
+            </SectionReveal>
 
-            <div className="cr-step-card">
+            <SectionReveal direction="up" distance={36} delay={180} className="cr-step-card">
               <div className="cr-step-card__num">03</div>
               <h3>Micro-Pavé Setting</h3>
               <p>
                 Artisans set every gemstone under high-magnification stereomicroscopes, burnishing each prong and bezel for seamless snag-free wear.
               </p>
-            </div>
+            </SectionReveal>
 
-            <div className="cr-step-card">
+            <SectionReveal direction="up" distance={36} delay={270} className="cr-step-card">
               <div className="cr-step-card__num">04</div>
               <h3>Multi-Point Inspection</h3>
               <p>
                 Final high-luster mirror polishing followed by comprehensive gemological and structural stress tests before presentation in our signature packaging.
               </p>
-            </div>
+            </SectionReveal>
           </div>
         </div>
       </section>
 
       {/* CTA */}
       <section className="cr-cta">
-        <div className="cr-wrap">
+        <SectionReveal direction="up" distance={30} className="cr-wrap">
           <span className="cr-eyebrow" style={{ color: 'var(--gold, #C6A15B)' }}>Experience The Artistry</span>
           <h2 className="cr-display">Visit Our Lucknow Salon</h2>
           <p>
@@ -367,7 +368,7 @@ export default function CraftsmanshipPage() {
               Get Directions ↗
             </a>
           </div>
-        </div>
+        </SectionReveal>
       </section>
       <AtelierFilmStage />
     </div>

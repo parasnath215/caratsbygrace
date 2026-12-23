@@ -18,6 +18,7 @@ import BrandLogo from '../components/ui/BrandLogo';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
 import DiamondMuseArcSection from '../components/editorial3d/DiamondMuseArcSection';
+import SectionReveal from '../components/ui/SectionReveal';
 import styles from './AboutPage.module.css';
 
 export default function AboutPage() {
@@ -90,7 +91,7 @@ export default function AboutPage() {
 
 
           <div className={styles.heroGrid}>
-            <div className={styles.heroContent}>
+            <SectionReveal direction="right" distance={44} className={styles.heroContent}>
               <span className={styles.sectionEyebrow}>
                 Carats by Grace · Brand Introduction
               </span>
@@ -121,9 +122,9 @@ export default function AboutPage() {
                   intentional, and brilliance should never be ordinary."
                 </p>
               </div>
-            </div>
+            </SectionReveal>
 
-            <div className={styles.heroVisual}>
+            <SectionReveal direction="left" distance={44} scaleFrom={1.04} delay={120} duration={1.0} className={styles.heroVisual}>
               <div className={styles.heroVisualFrame}>
                 <img
                   src="/assets/model1/m1_8424_final.jpg"
@@ -135,7 +136,7 @@ export default function AboutPage() {
                 <span>Fine Jewellery Atelier</span>
                 <strong>Redefining Modern Diamond Elegance</strong>
               </div>
-            </div>
+            </SectionReveal>
           </div>
         </div>
       </section>
@@ -149,7 +150,7 @@ export default function AboutPage() {
       >
         <div className={styles.container}>
           <div className={styles.perspectiveGrid}>
-            <div className={styles.perspectiveVisual}>
+            <SectionReveal direction="right" distance={44} scaleFrom={1.04} duration={1.0} className={styles.perspectiveVisual}>
               <div className={styles.perspectiveVisualFrame}>
                 <img
                   src="/assets/model2/m2_8153.webp"
@@ -157,9 +158,9 @@ export default function AboutPage() {
                   loading="lazy"
                 />
               </div>
-            </div>
+            </SectionReveal>
 
-            <div className={styles.perspectiveContent}>
+            <SectionReveal direction="left" distance={44} delay={120} className={styles.perspectiveContent}>
               <span className={styles.sectionEyebrow}>
                 The Grown Diamond Evolution
               </span>
@@ -212,7 +213,7 @@ export default function AboutPage() {
                   </p>
                 </div>
               </div>
-            </div>
+            </SectionReveal>
           </div>
         </div>
       </section>
@@ -226,7 +227,7 @@ export default function AboutPage() {
       >
         <div className={styles.container}>
           <div className={styles.exclusivityGrid}>
-            <div className={styles.exclusivityLeft}>
+            <SectionReveal direction="right" distance={44} className={styles.exclusivityLeft}>
               <span
                 className={`${styles.sectionEyebrow} ${styles.sectionEyebrowLight}`}
               >
@@ -268,9 +269,9 @@ export default function AboutPage() {
               >
                 Because some things are meant to be yours, and yours alone.
               </p>
-            </div>
+            </SectionReveal>
 
-            <div className={styles.exclusivityRight}>
+            <SectionReveal direction="left" distance={44} delay={120} className={styles.exclusivityRight}>
               <div className={styles.exclusivityHighlightCard}>
                 <span className={styles.exclusiveBadge}>
                   The Carats by Grace Signature Promise
@@ -292,7 +293,7 @@ export default function AboutPage() {
                   <ArrowRight size={16} />
                 </Link>
               </div>
-            </div>
+            </SectionReveal>
           </div>
         </div>
       </section>
@@ -305,7 +306,7 @@ export default function AboutPage() {
         aria-label="Bespoke Jewellery – Customised For You"
       >
         <div className={styles.container}>
-          <div className={styles.bespokeHeader}>
+          <SectionReveal direction="up" distance={28} className={styles.bespokeHeader}>
             <span className={styles.sectionEyebrow}>
               Personalised Atelier Experience
             </span>
@@ -340,20 +341,26 @@ export default function AboutPage() {
               Because the finest expression of luxury is something that feels
               like it was created exclusively for you.
             </p>
-          </div>
+          </SectionReveal>
 
           {/* Bespoke Journey Steps */}
           <div className={styles.bespokeStepsGrid}>
-            {bespokeSteps.map((step) => (
-              <div key={step.num} className={styles.bespokeStepCard}>
+            {bespokeSteps.map((step, idx) => (
+              <SectionReveal
+                key={step.num}
+                direction="up"
+                distance={36}
+                delay={idx * 90}
+                className={styles.bespokeStepCard}
+              >
                 <div className={styles.bespokeStepNum}>{step.num}</div>
                 <div className={styles.bespokeStepTitle}>{step.title}</div>
                 <p className={styles.bespokeStepText}>{step.desc}</p>
-              </div>
+              </SectionReveal>
             ))}
           </div>
 
-          <div className={styles.bespokeCtas}>
+          <SectionReveal delay={180} distance={20} className={styles.bespokeCtas}>
             <Link
               to="/collections/high-jewellery"
               className={styles.btnPrimary}
@@ -371,7 +378,7 @@ export default function AboutPage() {
               <MessageCircle size={18} />
               BOOK A PERSONAL CONSULTATION
             </a>
-          </div>
+          </SectionReveal>
         </div>
       </section>
 
@@ -383,7 +390,7 @@ export default function AboutPage() {
         aria-label="Exceptional Diamond Quality and Certification"
       >
         <div className={styles.container}>
-          <div className={styles.qualityHeader}>
+          <SectionReveal direction="up" distance={28} className={styles.qualityHeader}>
             <span className={styles.sectionEyebrow}>
               Uncompromising Standards
             </span>
@@ -420,31 +427,37 @@ export default function AboutPage() {
               With IGI-certified diamond offerings, we bring greater
               transparency and confidence to your jewellery experience.
             </p>
-          </div>
+          </SectionReveal>
 
           {/* Quality Commitment Cards */}
           <div className={styles.qualityGrid}>
-            {qualityCommitments.map((item) => {
+            {qualityCommitments.map((item, idx) => {
               const IconComp = item.icon;
               return (
-                <div key={item.title} className={styles.qualityCard}>
+                <SectionReveal
+                  key={item.title}
+                  direction="up"
+                  distance={36}
+                  delay={idx * 90}
+                  className={styles.qualityCard}
+                >
                   <div className={styles.qualityIconWrap}>
                     <IconComp size={24} strokeWidth={1.6} />
                   </div>
                   <h3 className={styles.qualityCardTitle}>{item.title}</h3>
                   <p className={styles.qualityCardDesc}>{item.desc}</p>
-                </div>
+                </SectionReveal>
               );
             })}
           </div>
 
           {/* Closing Statement */}
-          <div className={styles.qualityClosingBox}>
+          <SectionReveal delay={160} direction="up" distance={24} className={styles.qualityClosingBox}>
             <p className={styles.qualityClosingQuote}>
               "Because true brilliance isn't just about how a diamond shines.
               It's about every detail that makes it exceptional."
             </p>
-          </div>
+          </SectionReveal>
         </div>
       </section>
 
@@ -457,7 +470,7 @@ export default function AboutPage() {
       >
         <div className={styles.container}>
           <div className={styles.experienceGrid}>
-            <div className={styles.experienceLeft}>
+            <SectionReveal direction="right" distance={44} className={styles.experienceLeft}>
               <div className={styles.experienceLocationBadge}>
                 <MapPin size={15} />
                 Mahanagar, Lucknow
@@ -527,9 +540,9 @@ export default function AboutPage() {
                   CONNECT ON WHATSAPP
                 </a>
               </div>
-            </div>
+            </SectionReveal>
 
-            <div className={styles.experienceRight}>
+            <SectionReveal direction="left" distance={44} scaleFrom={1.04} delay={120} duration={1.0} className={styles.experienceRight}>
               <div className={styles.experienceVisualFrame}>
                 <img
                   src="/assets/model2/m2_8339.webp"
@@ -537,7 +550,7 @@ export default function AboutPage() {
                   loading="lazy"
                 />
               </div>
-            </div>
+            </SectionReveal>
           </div>
         </div>
       </section>
@@ -551,7 +564,7 @@ export default function AboutPage() {
       >
         <div className={styles.container}>
           <div className={styles.visionGrid}>
-            <div className={styles.visionContent}>
+            <SectionReveal direction="right" distance={44} className={styles.visionContent}>
               <span className={styles.sectionEyebrow}>
                 Founder Vision & Craft
               </span>
@@ -603,9 +616,9 @@ export default function AboutPage() {
                   Founders, Carats by Grace
                 </span>
               </div>
-            </div>
+            </SectionReveal>
 
-            <div className={styles.visionVisual}>
+            <SectionReveal direction="left" distance={44} scaleFrom={1.04} delay={120} duration={1.0} className={styles.visionVisual}>
               <div className={styles.visionVisualFrame}>
                 <img
                   src="/assets/model1/m1_8446_final.jpg"
@@ -613,7 +626,7 @@ export default function AboutPage() {
                   loading="lazy"
                 />
               </div>
-            </div>
+            </SectionReveal>
           </div>
         </div>
       </section>

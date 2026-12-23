@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
+import SectionReveal from '../components/ui/SectionReveal';
 import {
   SHOWROOM_ADDRESS,
   SHOWROOM_PHONE,
@@ -186,9 +187,9 @@ export default function TermsPage() {
       />
 
       <div className="cg-terms-wrap">
-        <div className="cg-terms-body">
+        <SectionReveal direction="up" distance={30} className="cg-terms-body">
           {/* Section 1 */}
-          <div className="cg-terms-section">
+          <SectionReveal direction="up" distance={22} className="cg-terms-section">
             <h2 className="cg-terms-section-title">
               1. Nature of Service &amp; Direct WhatsApp Ordering Model
             </h2>
@@ -202,10 +203,10 @@ export default function TermsPage() {
               and sales transactions are fulfilled exclusively through our verified <strong>WhatsApp Business Concierge (+91 91205 30531)</strong>
               or through private physical viewings at our salon in Mahanagar, Lucknow, Uttar Pradesh.
             </p>
-          </div>
+          </SectionReveal>
 
           {/* Section 2 */}
-          <div className="cg-terms-section">
+          <SectionReveal direction="up" distance={22} className="cg-terms-section">
             <h2 className="cg-terms-section-title">
               2. Quotations, Pricing &amp; Market Fluctuations
             </h2>
@@ -218,10 +219,10 @@ export default function TermsPage() {
               <li><strong>Statutory GST:</strong> All final transactions are subject to statutory Goods and Services Tax (GST) under Indian tax laws. Official GST tax invoices are generated for every client purchase.</li>
               <li><strong>Payment Modes:</strong> We accept direct electronic bank transfers (RTGS, NEFT, IMPS), verified UPI, and showroom-approved credit/debit facilities up to statutory limits. We do not accept unverified third-party transfers.</li>
             </ul>
-          </div>
+          </SectionReveal>
 
           {/* Section 3 */}
-          <div className="cg-terms-section">
+          <SectionReveal direction="up" distance={22} className="cg-terms-section">
             <h2 className="cg-terms-section-title">
               3. Diamond Certification &amp; Gold Hallmarking Guarantee
             </h2>
@@ -233,10 +234,10 @@ export default function TermsPage() {
               <li><strong>Unique Laser Inscription:</strong> Each certified diamond carries a microscopic laser inscription on its girdle matching its official IGI laboratory report.</li>
               <li><strong>BIS 750 Hallmarking:</strong> Gold jewellery is crafted with Bureau of Indian Standards (BIS) hallmarking, certifying verified purity.</li>
             </ul>
-          </div>
+          </SectionReveal>
 
           {/* Section 4 */}
-          <div className="cg-terms-section">
+          <SectionReveal direction="up" distance={22} className="cg-terms-section">
             <h2 className="cg-terms-section-title">
               4. Pan-India Delivery &amp; Transit Insurance
             </h2>
@@ -250,10 +251,10 @@ export default function TermsPage() {
               <li>A one-time password (OTP) or government ID verification of the named recipient is required at the time of doorstep handover.</li>
               <li>Clients are advised to inspect the exterior tamper-evident seal before accepting the package. In case of any evident breach, refuse delivery immediately and contact our concierge.</li>
             </ul>
-          </div>
+          </SectionReveal>
 
           {/* Section 5 */}
-          <div className="cg-terms-section">
+          <SectionReveal direction="up" distance={22} className="cg-terms-section">
             <h2 className="cg-terms-section-title">
               5. Lifetime Exchange &amp; Buy Back Policy
             </h2>
@@ -273,10 +274,10 @@ export default function TermsPage() {
                 Lifetime Exchange &amp; Buy Back Policy
               </Link>.
             </p>
-          </div>
+          </SectionReveal>
 
           {/* Section 6 */}
-          <div className="cg-terms-section">
+          <SectionReveal direction="up" distance={22} className="cg-terms-section">
             <h2 className="cg-terms-section-title">
               6. Bespoke, Customised &amp; Exclusive One-of-One Pieces
             </h2>
@@ -284,10 +285,10 @@ export default function TermsPage() {
               <li><strong>Exclusive One-of-One Creations:</strong> Pieces designated as &quot;One of One&quot; or part of our Empress and High Jewellery collections are unique works of art. Once acquired, they will never be reproduced or re-crafted by Carats by Grace.</li>
               <li><strong>Bespoke Custom Orders:</strong> Customised jewellery made to specific client finger sizes, custom diamond cuts, or bespoke engravings requires non-refundable design and raw material advance deposits. Because bespoke creations are tailored around your individual specifications, they are exempt from return or standard buyback.</li>
             </ul>
-          </div>
+          </SectionReveal>
 
           {/* Section 7 */}
-          <div className="cg-terms-section">
+          <SectionReveal direction="up" distance={22} className="cg-terms-section">
             <h2 className="cg-terms-section-title">
               7. Intellectual Property &amp; Brand Rights
             </h2>
@@ -296,10 +297,10 @@ export default function TermsPage() {
               and the Carats by Grace logo mark are the exclusive intellectual property of Carats by Grace.
               Unauthorized reproduction, copying, distribution, or commercial exploitation is strictly prohibited under Indian and international copyright statutes.
             </p>
-          </div>
+          </SectionReveal>
 
           {/* Section 8 */}
-          <div className="cg-terms-section">
+          <SectionReveal direction="up" distance={22} className="cg-terms-section">
             <h2 className="cg-terms-section-title">
               8. Governing Law &amp; Jurisdiction
             </h2>
@@ -308,11 +309,11 @@ export default function TermsPage() {
               shall be governed by and construed in accordance with the laws of India. Any legal proceedings or dispute
               resolution shall be subject to the exclusive jurisdiction of the competent courts in <strong>Lucknow, Uttar Pradesh, India</strong>.
             </p>
-          </div>
-        </div>
+          </SectionReveal>
+        </SectionReveal>
 
         {/* Contact Strip */}
-        <div className="cg-terms-contact-card">
+        <SectionReveal direction="up" distance={32} scaleFrom={0.98} className="cg-terms-contact-card">
           <h3>Need Clarification on Our Terms?</h3>
           <p>
             We take pride in complete transparency. For any inquiries regarding our policies, invoices, or consultation terms,
@@ -336,7 +337,7 @@ export default function TermsPage() {
               View Purchase Policy
             </Link>
           </div>
-        </div>
+        </SectionReveal>
       </div>
     </div>
   );

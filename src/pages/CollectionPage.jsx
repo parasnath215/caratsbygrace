@@ -12,6 +12,7 @@ import { useWishlist } from "../context/WishlistContext";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { getStoredProducts } from "../data/products";
 import AtelierPageHero from "../components/editorial3d/AtelierPageHero";
+import SectionReveal from "../components/ui/SectionReveal";
 
 /* ===========================================================================
    1. SHARED TOKENS (subset — full set lives in global.css)
@@ -1001,26 +1002,33 @@ export default function CollectionPage() {
         ) : (
           <div className="cp-grid">
             {shown.map((p, i) => (
-              <ProductCard key={p.id} p={p} index={i}
-                saved={isWishlisted(p.name)}
-                onToggleSave={() => toggleWishlist({
-                  id: p.id,
-                  name: p.name,
-                  cat: p.cat,
-                  spec: p.spec,
-                  price: p.price,
-                  img: p.img,
-                  hover: p.hover,
-                  inStock: true,
-                })}
-                onEnquire={openQuickView} />
+              <SectionReveal
+                key={p.id}
+                direction="up"
+                distance={32}
+                delay={(i % 4) * 60}
+              >
+                <ProductCard p={p} index={i}
+                  saved={isWishlisted(p.name)}
+                  onToggleSave={() => toggleWishlist({
+                    id: p.id,
+                    name: p.name,
+                    cat: p.cat,
+                    spec: p.spec,
+                    price: p.price,
+                    img: p.img,
+                    hover: p.hover,
+                    inStock: true,
+                  })}
+                  onEnquire={openQuickView} />
+              </SectionReveal>
             ))}
           </div>
         )}
 
         {/* Load more */}
         {canMore && (
-          <div className="cp-more">
+          <SectionReveal direction="up" distance={20} className="cp-more">
             <div className="cp-more__meta">
               Showing {Math.min(visible, total)} of {total}
             </div>
@@ -1031,7 +1039,7 @@ export default function CollectionPage() {
             <div className="cp-more__bar" aria-hidden="true">
               <span style={{ width: `${progress}%` }} />
             </div>
-          </div>
+          </SectionReveal>
         )}
 
         {!canMore && total > 0 && (

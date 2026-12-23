@@ -13,6 +13,7 @@ import {
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
 import PrivateViewingTicket from '../components/atelier3d/PrivateViewingTicket';
 import { buildShowcasesFromCatalog } from '../atelier3d/sceneLayout';
+import SectionReveal from '../components/ui/SectionReveal';
 import styles from './ContactPage.module.css';
 
 export default function ContactPage() {
@@ -52,15 +53,15 @@ export default function ContactPage() {
       <section className={styles.showroomSection}>
         <div className={styles.container}>
           <div className={styles.grid}>
-            <div className={styles.visualFrame}>
+            <SectionReveal direction="right" distance={44} scaleFrom={1.04} duration={1.0} className={styles.visualFrame}>
               <img
                 src="/assets/model2/cg_jewellers8593.webp"
                 alt="Carats by Grace Atelier Boutique Interior in Mahanagar, Lucknow"
                 loading="lazy"
               />
-            </div>
+            </SectionReveal>
 
-            <div className={styles.infoCard}>
+            <SectionReveal direction="left" distance={44} delay={120} className={styles.infoCard}>
               <h2>The Flagship Salon</h2>
 
               <div className={styles.infoItem}>
@@ -130,11 +131,11 @@ export default function ContactPage() {
                   BOOK A VISIT VIA WHATSAPP
                 </a>
               </div>
-            </div>
+            </SectionReveal>
           </div>
 
           {/* Interactive Google Map Embed */}
-          <div className={styles.mapEmbed}>
+          <SectionReveal direction="up" distance={36} delay={120} className={styles.mapEmbed}>
             <iframe
               title="Carats by Grace Mahanagar Lucknow Location"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14234.908077592476!2d80.9427!3d26.8776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399bfd9ea0c46231%3A0xc3c513258c735d4f!2sMahanagar%2C%20Lucknow%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
@@ -145,7 +146,7 @@ export default function ContactPage() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
-          </div>
+          </SectionReveal>
         </div>
       </section>
 

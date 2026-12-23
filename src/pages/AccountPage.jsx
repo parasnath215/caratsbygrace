@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useWishlist } from '../context/WishlistContext';
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
+import SectionReveal from '../components/ui/SectionReveal';
 
 const ACCOUNT_CSS = `
 .ac-wrap { max-width: 1440px; margin: 0 auto; padding-inline: var(--pad-x); }
@@ -227,7 +228,7 @@ export default function AccountPage() {
       <div className="ac-wrap ac-body">
         <div className="ac-layout">
           {/* Navigation Sidebar */}
-          <aside className="ac-nav" role="tablist" aria-label="Account navigation">
+          <SectionReveal as="aside" direction="up" distance={24} className="ac-nav" role="tablist" aria-label="Account navigation">
             <button
               className={`ac-tab-btn ${activeTab === 'orders' ? 'is-active' : ''}`}
               onClick={() => setActiveTab('orders')}
@@ -264,10 +265,10 @@ export default function AccountPage() {
               <span>Certificates & Care</span>
               <span>→</span>
             </button>
-          </aside>
+          </SectionReveal>
 
           {/* Tab Content Panel */}
-          <div className="ac-panel">
+          <SectionReveal direction="up" distance={28} delay={100} className="ac-panel">
             {activeTab === 'orders' && (
               <div>
                 <h2 style={{ fontFamily: 'var(--serif)', fontSize: '1.6rem', marginTop: 0, marginBottom: 8 }}>
@@ -400,7 +401,7 @@ export default function AccountPage() {
                 </ul>
               </div>
             )}
-          </div>
+          </SectionReveal>
         </div>
       </div>
     </main>

@@ -2,19 +2,26 @@ import React, { useEffect, useRef, useState } from 'react';
 
 /**
  * ScrollReveal
- * Single unified entrance animation across homepage sections:
- * fade + 24px rise, 0.7s, power3.out (cubic-bezier(0.215, 0.61, 0.355, 1)),
- * optional stagger delay in ms, triggered once at ~80% viewport.
+ * Unified editorial entrance animation across homepage sections:
+ * smooth fade + directional translate or gentle scale-settle,
+ * cubic-bezier(0.22, 1, 0.36, 1), optional stagger delay in ms,
+ * triggered once as elements enter the viewport.
  * Falls back to fully visible if IntersectionObserver is missing or
  * prefers-reduced-motion is enabled.
  */
 export default function ScrollReveal({
   children,
   delay = 0,
+  direction = 'up',
+  distance = 28,
+  duration = 0.78,
+  threshold = 0.08,
+  rootMargin = '0px 0px -10% 0px',
   className = '',
   style,
   as: Tag = 'div',
   scaleFrom = null,
+  ...rest
 }) {
   const ref = useRef(null);
   const [state, setState] = useState(() => {
@@ -41,8 +48,8 @@ export default function ScrollReveal({
         }
       },
       {
-        threshold: 0.05,
-        rootMargin: '0px 0px -20% 0px',
+        threshold,
+        rootMargin,
       }
     );
 
@@ -51,21 +58,28 @@ export default function ScrollReveal({
       window.clearTimeout(safetyTimer);
       observer.disconnect();
     };
-  }, [state]);
+  }, [state, threshold, rootMargin]);
 
-  const hiddenTransform = scaleFrom
-    ? `scale(${scaleFrom})`
-    : 'translate3d(0, 24px, 0)';
-  const shownTransform = scaleFrom ? 'scale(1)' : 'translate3d(0, 0, 0)';
+  const hiddenTransform = (() => {
+    if (scaleFrom !== null) return `scale(${scaleFrom})`;
+    if (direction === 'up') return `translate3d(0, ${distance}px, 0)`;
+    if (direction === 'down') return `translate3d(0, ${-distance}px, 0)`;
+    if (direction === 'left') return `translate3d(${-distance}px, 0, 0)`;
+    if (direction === 'right') return `translate3d(${distance}px, 0, 0)`;
+    return 'translate3d(0, 0, 0)';
+  })();
 
-  const transition = scaleFrom
-    ? `opacity 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) ${delay}ms, transform 1.1s cubic-bezier(0.215, 0.61, 0.355, 1) ${delay}ms`
-    : `opacity 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) ${delay}ms, transform 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) ${delay}ms`;
+  const shownTransform = scaleFrom !== null ? 'scale(1)' : 'translate3d(0, 0, 0)';
+  const easing = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  const transformDuration = scaleFrom !== null ? Math.max(duration, 1.05) : duration;
+
+  const transition = `opacity ${duration}s ${easing} ${delay}ms, transform ${transformDuration}s ${easing} ${delay}ms`;
 
   return (
     <Tag
       ref={ref}
       className={className}
+      {...rest}
       style={{
         ...style,
         opacity: state === 'shown' ? 1 : 0,

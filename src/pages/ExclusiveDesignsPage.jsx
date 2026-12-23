@@ -8,6 +8,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { getStoredProducts } from '../data/products';
 import { buildWhatsAppUrl } from '../utils/whatsapp';
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
+import SectionReveal from '../components/ui/SectionReveal';
 import styles from './ExclusiveDesignsPage.module.css';
 
 export default function ExclusiveDesignsPage() {
@@ -42,7 +43,7 @@ export default function ExclusiveDesignsPage() {
       />
 
       {/* ── Filters ── */}
-      <div className={styles.filterBar}>
+      <SectionReveal direction="up" distance={20} className={styles.filterBar}>
         <button
           className={`${styles.filterBtn} ${filter === 'all' ? styles.filterBtnActive : ''}`}
           onClick={() => setFilter('all')}
@@ -61,12 +62,12 @@ export default function ExclusiveDesignsPage() {
         >
           Acquired Archive ({exclusivePieces.filter((p) => p.status === 'sold').length})
         </button>
-      </div>
+      </SectionReveal>
 
       {/* ── Gallery Grid ── */}
       <section className={styles.gridSection}>
         <div className={styles.grid}>
-          {filteredPieces.map((piece) => {
+          {filteredPieces.map((piece, idx) => {
             const isSold = piece.status === 'sold';
             const whatsappUrl = buildWhatsAppUrl({
               type: 'exclusive',
@@ -76,7 +77,14 @@ export default function ExclusiveDesignsPage() {
             });
 
             return (
-              <article key={piece.id} className={styles.card}>
+              <SectionReveal
+                key={piece.id}
+                as="article"
+                direction="up"
+                distance={36}
+                delay={(idx % 3) * 80}
+                className={styles.card}
+              >
                 <div className={styles.imgWrap}>
                   <img
                     src={piece.images[0]}
@@ -124,7 +132,7 @@ export default function ExclusiveDesignsPage() {
                     </Link>
                   </div>
                 </div>
-              </article>
+              </SectionReveal>
             );
           })}
         </div>

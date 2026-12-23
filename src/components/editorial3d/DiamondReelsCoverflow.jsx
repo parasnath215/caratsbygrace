@@ -479,9 +479,8 @@ export default function DiamondReelsCoverflow() {
                 {ATELIER_REELS.map((r, i) => (
                   <div
                     key={r.id}
-                    className={`dr-story-seg ${
-                      i < viewerIdx ? 'done' : i === viewerIdx ? 'active' : ''
-                    }`}
+                    className={`dr-story-seg ${i < viewerIdx ? 'done' : i === viewerIdx ? 'active' : ''
+                      }`}
                   />
                 ))}
               </div>

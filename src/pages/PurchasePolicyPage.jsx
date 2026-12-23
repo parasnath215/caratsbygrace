@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
+import SectionReveal from '../components/ui/SectionReveal';
 import {
   SHOWROOM_ADDRESS,
   SHOWROOM_PHONE,
@@ -355,7 +356,7 @@ export default function PurchasePolicyPage() {
 
       {/* Filter switcher */}
       <section className="cg-policy-hero" style={{ paddingBlock: 24 }}>
-        <div className="cg-policy-wrap">
+        <SectionReveal direction="up" distance={18} className="cg-policy-wrap">
           <div className="cg-policy-tabs" style={{ margin: 0 }}>
             <button
               className={`cg-policy-tab-btn ${activeTab === 'all' ? 'active' : ''}`}
@@ -376,7 +377,7 @@ export default function PurchasePolicyPage() {
               Online (WhatsApp Concierge)
             </button>
           </div>
-        </div>
+        </SectionReveal>
       </section>
 
       <div className="cg-policy-wrap">
@@ -384,7 +385,7 @@ export default function PurchasePolicyPage() {
         <div className="cg-policy-cards-grid">
           {/* Card 1: In-Store Offline Salon */}
           {(activeTab === 'all' || activeTab === 'offline') && (
-            <div className="cg-channel-card">
+            <SectionReveal direction="up" distance={36} className="cg-channel-card">
               <span className="cg-channel-badge">Offline Experience · Mahanagar Salon</span>
               <h2 className="cg-channel-title">In-Store Salon Policy</h2>
               <p className="cg-channel-desc">
@@ -422,12 +423,12 @@ export default function PurchasePolicyPage() {
                 <MapPin size={15} color="var(--gold)" />
                 <span>Private viewings at: {SHOWROOM_ADDRESS}</span>
               </div>
-            </div>
+            </SectionReveal>
           )}
 
           {/* Card 2: Online WhatsApp Business */}
           {(activeTab === 'all' || activeTab === 'online') && (
-            <div className="cg-channel-card">
+            <SectionReveal direction="up" distance={36} delay={100} className="cg-channel-card">
               <span className="cg-channel-badge">Online Concierge · WhatsApp Business</span>
               <h2 className="cg-channel-title">WhatsApp Online Policy</h2>
               <p className="cg-channel-desc">
@@ -467,12 +468,12 @@ export default function PurchasePolicyPage() {
                 <MessageCircle size={15} color="var(--gold)" />
                 <span>Dedicated concierge support via official WhatsApp: +91 91205 30531</span>
               </div>
-            </div>
+            </SectionReveal>
           )}
         </div>
 
         {/* Quick Comparison Table */}
-        <div className="cg-table-section">
+        <SectionReveal direction="up" distance={36} className="cg-table-section">
           <div style={{ marginBottom: 20 }}>
             <span className="cg-policy-eyebrow">At A Glance</span>
             <h3 style={{ fontFamily: 'var(--serif)', fontSize: '1.8rem', margin: '4px 0 8px' }}>
@@ -542,10 +543,10 @@ export default function PurchasePolicyPage() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </SectionReveal>
 
         {/* Safe Transportation Banner */}
-        <div className="cg-transport-banner">
+        <SectionReveal direction="up" distance={36} scaleFrom={0.98} className="cg-transport-banner">
           <span style={{ fontSize: '0.74rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--gold-light)' }}>
             Safe Transportation Protocol
           </span>
@@ -569,11 +570,11 @@ export default function PurchasePolicyPage() {
               <p>Upon receipt, our gemologists inspect the piece, verify certificate inscriptions, and confirm your final appraisal within 24 hours.</p>
             </div>
           </div>
-        </div>
+        </SectionReveal>
 
         {/* Eligibility & Non-Eligibility */}
         <div className="cg-eligibility-grid">
-          <div className="cg-eligibility-box">
+          <SectionReveal direction="up" distance={32} className="cg-eligibility-box">
             <h3 style={{ color: '#1A5238' }}>
               <CheckCircle2 size={22} color="#1A5238" /> Eligibility Criteria
             </h3>
@@ -595,9 +596,9 @@ export default function PurchasePolicyPage() {
                 <span>Jewellery in acceptable condition with intact hallmark and laser inscriptions.</span>
               </li>
             </ul>
-          </div>
+          </SectionReveal>
 
-          <div className="cg-eligibility-box">
+          <SectionReveal direction="up" distance={32} delay={100} className="cg-eligibility-box">
             <h3 style={{ color: '#8A1818' }}>
               <AlertCircle size={22} color="#8A1818" /> Non-Eligibility Exceptions
             </h3>
@@ -619,11 +620,11 @@ export default function PurchasePolicyPage() {
                 <span>Items unaccompanied by the original tax invoice.</span>
               </li>
             </ul>
-          </div>
+          </SectionReveal>
         </div>
 
         {/* Step-by-Step Procedure */}
-        <div className="cg-policy-faq">
+        <SectionReveal direction="up" distance={36} className="cg-policy-faq">
           <span className="cg-policy-eyebrow">Guided Workflow</span>
           <h3 style={{ fontFamily: 'var(--serif)', fontSize: '1.8rem', margin: '4px 0 20px' }}>
             How to Initiate an Exchange or Buy Back
@@ -660,10 +661,10 @@ export default function PurchasePolicyPage() {
               For buyback, the approved amount is deposited directly via RTGS to the beneficiary account matching the invoice within 8–10 business days.
             </p>
           </div>
-        </div>
+        </SectionReveal>
 
         {/* Assistance / Action CTA */}
-        <div style={{ textAlign: 'center', background: '#FFFFFF', border: '1px solid var(--line)', padding: '40px 24px', borderRadius: 4 }}>
+        <SectionReveal direction="up" distance={30} style={{ textAlign: 'center', background: '#FFFFFF', border: '1px solid var(--line)', padding: '40px 24px', borderRadius: 4 }}>
           <span className="cg-policy-eyebrow">Personal Atelier Concierge</span>
           <h3 style={{ fontFamily: 'var(--serif)', fontSize: '2rem', margin: '4px 0 12px' }}>
             Have a Question About Your Piece?
@@ -686,7 +687,7 @@ export default function PurchasePolicyPage() {
               Visit Mahanagar Salon
             </Link>
           </div>
-        </div>
+        </SectionReveal>
       </div>
     </div>
   );

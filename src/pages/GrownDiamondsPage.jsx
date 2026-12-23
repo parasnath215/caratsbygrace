@@ -8,6 +8,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
 import DiamondAnatomyAndSwirl from '../components/editorial3d/DiamondAnatomyAndSwirl';
 import DiamondTryOnFinder from '../components/editorial3d/DiamondTryOnFinder';
+import SectionReveal from '../components/ui/SectionReveal';
 import styles from './GrownDiamondsPage.module.css';
 
 export default function GrownDiamondsPage() {
@@ -98,7 +99,7 @@ export default function GrownDiamondsPage() {
       {/* ── Comparison Table ── */}
       <section className={styles.comparisonSection}>
         <div className={styles.container}>
-          <div className={styles.sectionHeader}>
+          <SectionReveal direction="up" distance={28} className={styles.sectionHeader}>
             <span className={styles.eyebrow}>Side-by-Side Analysis</span>
             <h2 className={styles.sectionTitle}>
               Identical Brilliance. A Modern Origin.
@@ -107,9 +108,9 @@ export default function GrownDiamondsPage() {
               From atomic crystal lattice to optical fire, explore how grown
               diamonds match mined diamonds in every scientific dimension.
             </p>
-          </div>
+          </SectionReveal>
 
-          <div className={styles.tableWrap}>
+          <SectionReveal delay={120} direction="up" distance={36} className={styles.tableWrap}>
             <table className={styles.compTable}>
               <thead>
                 <tr>
@@ -128,14 +129,14 @@ export default function GrownDiamondsPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </SectionReveal>
         </div>
       </section>
 
       {/* ── The 4Cs Breakdown ── */}
       <section className={styles.fourCsSection}>
         <div className={styles.container}>
-          <div className={styles.sectionHeader} style={{ color: 'var(--ivory, #FAF6F1)' }}>
+          <SectionReveal direction="up" distance={28} className={styles.sectionHeader} style={{ color: 'var(--ivory, #FAF6F1)' }}>
             <span className={styles.eyebrow}>Grading Standards</span>
             <h2 className={styles.sectionTitle} style={{ color: 'var(--ivory, #FAF6F1)' }}>
               Understanding the 4Cs
@@ -144,15 +145,21 @@ export default function GrownDiamondsPage() {
               Every grown diamond at Carats by Grace is evaluated under identical
               international gemological criteria.
             </p>
-          </div>
+          </SectionReveal>
 
           <div className={styles.fourCsGrid}>
             {fourCs.map((c, idx) => (
-              <div key={idx} className={styles.fourCCard}>
+              <SectionReveal
+                key={idx}
+                direction="up"
+                distance={36}
+                delay={idx * 90}
+                className={styles.fourCCard}
+              >
                 <div className={styles.fourCLabel}>{c.letter}</div>
                 <h3 className={styles.fourCTitle}>{c.title}</h3>
                 <p className={styles.fourCDesc}>{c.desc}</p>
-              </div>
+              </SectionReveal>
             ))}
           </div>
         </div>
@@ -162,7 +169,7 @@ export default function GrownDiamondsPage() {
       <section className={styles.certSection}>
         <div className={styles.container}>
           <div className={styles.certGrid}>
-            <div className={styles.certContent}>
+            <SectionReveal direction="right" distance={44} className={styles.certContent}>
               <span className={styles.eyebrow}>
                 <ShieldCheck size={14} /> Trust & Transparency
               </span>
@@ -213,9 +220,9 @@ export default function GrownDiamondsPage() {
                 KNOW YOUR DIAMOND · EXPLORE COLLECTIONS
                 <ArrowRight size={16} />
               </Link>
-            </div>
+            </SectionReveal>
 
-            <div className={styles.certVisualCard}>
+            <SectionReveal direction="left" distance={44} delay={120} className={styles.certVisualCard}>
               <div className={styles.certBadgeWrap}>IGI Certified Excellence</div>
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', margin: '0 0 12px' }}>
                 Sample Laboratory Report
@@ -250,7 +257,7 @@ export default function GrownDiamondsPage() {
                   <strong>None</strong>
                 </div>
               </div>
-            </div>
+            </SectionReveal>
           </div>
         </div>
       </section>

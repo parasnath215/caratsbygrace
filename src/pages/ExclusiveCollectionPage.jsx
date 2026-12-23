@@ -20,6 +20,7 @@ import {
   SwirlDivider,
 } from '../components/ui/SwirlDecorations';
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
+import SectionReveal from '../components/ui/SectionReveal';
 import styles from './ExclusiveCollectionPage.module.css';
 
 export default function ExclusiveCollectionPage() {
@@ -59,7 +60,7 @@ export default function ExclusiveCollectionPage() {
           ============================================================ */}
       <section className={styles.curatorSection}>
         <div className={styles.curatorContainer}>
-          <div className={styles.curatorCard}>
+          <SectionReveal direction="up" distance={36} scaleFrom={0.98} className={styles.curatorCard}>
             {/* 4 Corner Swirl Ornaments */}
             <CornerSwirl className={`${styles.swirlCorner} ${styles.cornerTL}`} />
             <CornerSwirl className={`${styles.swirlCorner} ${styles.cornerTR}`} />
@@ -99,7 +100,7 @@ export default function ExclusiveCollectionPage() {
                 ONE CREATION. ONE SOUL. ONE FOREVER.
               </div>
             </div>
-          </div>
+          </SectionReveal>
         </div>
       </section>
 
@@ -110,7 +111,7 @@ export default function ExclusiveCollectionPage() {
       <section className={styles.gridSection} aria-label="The Pieces">
         <div className={styles.gridContainer}>
           {/* Section Header with Swirly Crest & Divider */}
-          <header className={styles.sectionHeader}>
+          <SectionReveal as="header" direction="up" distance={28} className={styles.sectionHeader}>
             <div className={styles.sectionCrestWrap}>
               <CenterCrest className={styles.sectionCrestSvg} />
             </div>
@@ -121,7 +122,7 @@ export default function ExclusiveCollectionPage() {
             </div>
 
             <SwirlDivider className={styles.sectionDivider} />
-          </header>
+          </SectionReveal>
 
           {/* Strict 3-Col Desktop, 2-Col Tablet/Mobile CSS Grid */}
           <div className={styles.piecesGrid}>
@@ -131,14 +132,16 @@ export default function ExclusiveCollectionPage() {
               const secondaryImg = piece.images[1] || piece.images[0];
               const targetUrl = `/products/${piece.slug}`;
 
-              // Row index for light stagger
-              const rowIndex = Math.floor(index / 3);
+              // Column stagger inside each row
+              const colIndex = index % 3;
 
               return (
-                <div
+                <SectionReveal
                   key={piece.id}
+                  direction="up"
+                  distance={32}
+                  delay={colIndex * 80}
                   className={`${styles.tile} ${isSold ? styles.tileSold : ''}`}
-                  style={{ animationDelay: `${rowIndex * 120}ms` }}
                 >
                   {isSold ? (
                     /* Sold State: identical tile & position, no purchase link */
@@ -199,7 +202,7 @@ export default function ExclusiveCollectionPage() {
                       </div>
                     </Link>
                   )}
-                </div>
+                </SectionReveal>
               );
             })}
           </div>
@@ -211,7 +214,7 @@ export default function ExclusiveCollectionPage() {
           ============================================================ */}
       <section className={styles.enquireSection}>
         <div className={styles.enquireContainer}>
-          <div className={styles.enquireCard}>
+          <SectionReveal direction="up" distance={36} scaleFrom={0.98} className={styles.enquireCard}>
             {/* 4 Corner Swirl Ornaments on Dark Velvet */}
             <CornerSwirl className={`${styles.swirlCorner} ${styles.cornerTL}`} />
             <CornerSwirl className={`${styles.swirlCorner} ${styles.cornerTR}`} />
@@ -263,7 +266,7 @@ export default function ExclusiveCollectionPage() {
                 </Link>
               </div>
             </div>
-          </div>
+          </SectionReveal>
         </div>
       </section>
 

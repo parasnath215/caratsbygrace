@@ -1,6 +1,6 @@
 // src/pages/HomePage.jsx
 // Carats by Grace — Cohesive Editorial Homepage
-// Hero unchanged (scroll-linked 3D video opening); Sections 2–9 follow global 1280px/8px system
+// Hero rebuilt as a face-safe film title card; Sections 2–9 use SectionReveal scroll animations.
 
 import React, { useMemo, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
@@ -19,6 +19,7 @@ import {
   SHOWROOM_PHONE,
 } from '../utils/whatsapp';
 import ScrollReveal from '../components/ui/ScrollReveal';
+import MiraScrollHero from '../components/editorial3d/MiraScrollHero';
 import AtelierFilmStage from '../components/editorial3d/AtelierFilmStage';
 import styles from './HomePage.module.css';
 
@@ -41,6 +42,371 @@ const PORTRAITS = [
   { src: '/assets/model2/m2_8365.webp', caption: 'Emerald & Diamonds', to: '/collections/the-empress', cls: 'p4' },
   { src: '/assets/model1/m1_8446_final.webp', caption: 'Bridal Layering', to: '/collections', cls: 'p5' },
 ];
+
+/**
+ * HeroStyles
+ * Injects the new face-safe hero CSS once, scoped under `.cgHeroFilm`
+ * so no external CSS file changes are required.
+ */
+function HeroStyles() {
+  return (
+    <style>{`
+      .cgHeroFilm {
+        position: relative;
+        height: 320vh;
+        background: #0a0a0a;
+      }
+      .cgHeroFilm .cgSticky {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+        color: #f6f2ea;
+      }
+      .cgHeroFilm .cgBgWrap {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        will-change: transform;
+        transform-origin: center center;
+      }
+      .cgHeroFilm .cgBgImg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+      }
+      .cgHeroFilm .cgScrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+          95% 80% at 0% 100%,
+          rgba(8, 7, 6, 0.88) 0%,
+          rgba(8, 7, 6, 0.62) 26%,
+          rgba(8, 7, 6, 0.22) 50%,
+          rgba(8, 7, 6, 0) 72%
+        );
+        will-change: opacity;
+      }
+      .cgHeroFilm .cgTopRail {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 4;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        padding: clamp(18px, 2.6vw, 36px) clamp(20px, 4vw, 56px);
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.42) 0%,
+          rgba(0, 0, 0, 0) 100%
+        );
+      }
+      .cgHeroFilm .cgSlug {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 10.5px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: rgba(246, 242, 234, 0.86);
+        white-space: nowrap;
+      }
+      .cgHeroFilm .cgSlugDot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #d4b483;
+        box-shadow: 0 0 10px rgba(212, 180, 131, 0.9);
+      }
+      .cgHeroFilm .cgStage {
+        position: absolute;
+        left: clamp(20px, 4vw, 56px);
+        bottom: clamp(56px, 8vh, 96px);
+        z-index: 4;
+        max-width: min(560px, 52vw);
+        display: flex;
+        flex-direction: column;
+        gap: clamp(10px, 1.2vw, 16px);
+        perspective: 1200px;
+      }
+      .cgHeroFilm .cgKicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 10.5px;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: #d4b483;
+        will-change: transform, opacity;
+      }
+      .cgHeroFilm .cgKicker::before {
+        content: "";
+        width: 22px;
+        height: 1px;
+        background: #d4b483;
+      }
+      .cgHeroFilm .cgTitle {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.04em;
+        font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(2.1rem, 4.6vw, 4rem);
+        line-height: 1.02;
+        letter-spacing: -0.012em;
+        color: #f6f2ea;
+        text-shadow: 0 2px 26px rgba(0, 0, 0, 0.4);
+        will-change: transform, opacity;
+      }
+      .cgHeroFilm .cgTitleLine {
+        display: block;
+      }
+      .cgHeroFilm .cgTitleItalic {
+        font-style: italic;
+        color: #e7d3ad;
+      }
+      .cgHeroFilm .cgRule {
+        width: 96px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          #d4b483 0%,
+          rgba(212, 180, 131, 0) 100%
+        );
+        transform-origin: left center;
+        will-change: transform, opacity;
+      }
+      .cgHeroFilm .cgSub {
+        margin: 0;
+        max-width: 40ch;
+        font-size: clamp(0.86rem, 0.98vw, 0.96rem);
+        line-height: 1.62;
+        color: rgba(246, 242, 234, 0.86);
+        text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
+        will-change: transform, opacity;
+      }
+      .cgHeroFilm .cgCtas {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+        margin-top: 2px;
+        will-change: transform, opacity;
+      }
+      .cgHeroFilm .cgBtnPrimary {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 14px 24px;
+        background: #f6f2ea;
+        color: #0f0d0b;
+        font-size: 11.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 2px;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          background 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.7);
+      }
+      .cgHeroFilm .cgBtnPrimary:hover {
+        transform: translateY(-2px);
+        background: #ffffff;
+        box-shadow: 0 16px 38px -14px rgba(0, 0, 0, 0.8);
+      }
+      .cgHeroFilm .cgBtnPrimary svg {
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .cgHeroFilm .cgBtnPrimary:hover svg {
+        transform: translateX(3px);
+      }
+      .cgHeroFilm .cgBtnText {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 0;
+        color: #f6f2ea;
+        font-size: 11.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(246, 242, 234, 0.42);
+        transition: color 0.3s ease, border-color 0.3s ease;
+      }
+      .cgHeroFilm .cgBtnText:hover {
+        color: #e7d3ad;
+        border-bottom-color: #d4b483;
+      }
+      .cgHeroFilm .cgCue {
+        position: absolute;
+        left: 50%;
+        bottom: clamp(16px, 2.4vh, 26px);
+        transform: translate(-50%, 0);
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        color: rgba(246, 242, 234, 0.68);
+        font-size: 9.5px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        pointer-events: none;
+        will-change: transform, opacity;
+      }
+      .cgHeroFilm .cgCueLabel {
+        display: block;
+      }
+      .cgHeroFilm .cgCueLine {
+        position: relative;
+        width: 1px;
+        height: 46px;
+        background: rgba(246, 242, 234, 0.22);
+        overflow: hidden;
+      }
+      .cgHeroFilm .cgCueLine::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 42%;
+        background: linear-gradient(to bottom, rgba(212, 180, 131, 0), #d4b483);
+        animation: cgCueTravel 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      }
+      @keyframes cgCueTravel {
+        0%   { transform: translateY(-100%); opacity: 0; }
+        35%  { opacity: 1; }
+        100% { transform: translateY(280%); opacity: 0; }
+      }
+      .cgHeroFilm.cgReduced .cgCueLine::after {
+        animation: none;
+      }
+      @media (max-width: 760px) {
+        .cgHeroFilm .cgTopRail {
+          padding: 16px 20px;
+        }
+        .cgHeroFilm .cgSlug {
+          font-size: 9px;
+          letter-spacing: 0.16em;
+        }
+        .cgHeroFilm .cgSlug:last-child {
+          display: none;
+        }
+        .cgHeroFilm .cgStage {
+          left: 20px;
+          right: 20px;
+          bottom: 68px;
+          max-width: none;
+        }
+        .cgHeroFilm .cgTitle {
+          font-size: clamp(1.9rem, 8.4vw, 2.7rem);
+        }
+        .cgHeroFilm .cgCtas {
+          gap: 14px;
+        }
+        .cgHeroFilm .cgBtnPrimary {
+          padding: 13px 20px;
+        }
+      }
+    `}</style>
+  );
+}
+
+/**
+ * SectionReveal
+ * Wraps a block in a scroll-triggered reveal with a configurable
+ * direction and easing. Falls back gracefully when reduced motion is on.
+ */
+function SectionReveal({
+  children,
+  as: Tag = 'div',
+  className = '',
+  delay = 0,
+  duration = 0.9,
+  distance = 40,
+  direction = 'up', // 'up' | 'down' | 'left' | 'right' | 'none'
+  scaleFrom = 1,
+  once = true,
+  threshold = 0.18,
+  style,
+}) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      setVisible(true);
+      return undefined;
+    }
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) {
+      setVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            if (once) observer.unobserve(entry.target);
+          } else if (!once) {
+            setVisible(false);
+          }
+        });
+      },
+      { threshold, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [once, threshold]);
+
+  const getTransform = () => {
+    if (visible) return 'translate3d(0, 0, 0) scale(1)';
+    switch (direction) {
+      case 'up':
+        return `translate3d(0, ${distance}px, 0) scale(${scaleFrom})`;
+      case 'down':
+        return `translate3d(0, -${distance}px, 0) scale(${scaleFrom})`;
+      case 'left':
+        return `translate3d(${distance}px, 0, 0) scale(${scaleFrom})`;
+      case 'right':
+        return `translate3d(-${distance}px, 0, 0) scale(${scaleFrom})`;
+      case 'none':
+        return `scale(${scaleFrom})`;
+      default:
+        return `translate3d(0, ${distance}px, 0) scale(${scaleFrom})`;
+    }
+  };
+
+  return (
+    <Tag
+      ref={ref}
+      className={`${styles.sectionReveal} ${visible ? styles.sectionRevealVisible : ''} ${className}`}
+      style={{
+        transitionDelay: `${delay}ms`,
+        transitionDuration: `${duration}s`,
+        transform: getTransform(),
+        ...style,
+      }}
+    >
+      {children}
+    </Tag>
+  );
+}
 
 function ArrivalGalleryCard({ product }) {
   const images = product.images?.length ? product.images : [];
@@ -74,9 +440,8 @@ function ArrivalGalleryCard({ product }) {
                 type="button"
                 aria-label={`View angle ${idx + 1} of ${product.name}`}
                 aria-pressed={idx === angleIdx}
-                className={`${styles.arrivalBar} ${
-                  idx === angleIdx ? styles.arrivalBarActive : ''
-                }`}
+                className={`${styles.arrivalBar} ${idx === angleIdx ? styles.arrivalBarActive : ''
+                  }`}
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
@@ -324,28 +689,30 @@ export default function HomePage() {
 
   return (
     <main className={styles.page}>
+      <HeroStyles />
+
       {/* ============================================================
-          1. HERO (Unchanged)
+          1. HERO — face-safe film title card
           ============================================================ */}
       <section
         ref={heroTrackRef}
-        className={`${styles.heroTrack} ${reduceMotion ? styles.heroReduced : ''}`}
+        className={`cgHeroFilm ${reduceMotion ? 'cgReduced' : ''}`}
         aria-label="Carats by Grace featured film"
       >
-        <div className={styles.heroSticky}>
-          <div ref={heroBgRef} className={styles.heroBgWrap}>
+        <div className="cgSticky">
+          <div ref={heroBgRef} className="cgBgWrap">
             {reduceMotion ? (
               <img
                 src={isMobileHero ? HERO_ASSETS.posterMobile : HERO_ASSETS.posterDesktop}
                 alt="Carats by Grace grown diamond fine jewellery"
-                className={styles.heroBgImg}
+                className="cgBgImg"
               />
             ) : (
               <video
                 key={isMobileHero ? 'hero-mobile' : 'hero-desktop'}
                 src={isMobileHero ? HERO_ASSETS.videoMobile : HERO_ASSETS.videoDesktop}
                 poster={isMobileHero ? HERO_ASSETS.posterMobile : HERO_ASSETS.posterDesktop}
-                className={styles.heroBgImg}
+                className="cgBgImg"
                 autoPlay
                 loop
                 muted
@@ -355,53 +722,59 @@ export default function HomePage() {
               />
             )}
           </div>
-          <div ref={heroScrimRef} className={styles.heroScrim} aria-hidden="true" />
 
-          <div className={styles.heroRevealStage}>
-            <span
-              ref={heroKickerRef}
-              className={`${styles.heroKicker} ${styles.heroAnimItem}`}
-            >
-              Mahanagar, Lucknow · Certified Grown Diamonds
+          <div ref={heroScrimRef} className="cgScrim" aria-hidden="true" />
+
+          <div className="cgTopRail" aria-hidden="true">
+            <span className="cgSlug">
+              <span className="cgSlugDot" />
+              Mahanagar, Lucknow
             </span>
-            <h1
-              ref={heroTitleRef}
-              className={`${styles.heroTitle} ${styles.heroAnimItem}`}
-            >
-              Quiet radiance, sculpted to endure.
+            <span className="cgSlug">IGI Certified · 18KT Gold</span>
+          </div>
+
+          <div className="cgStage">
+            <span ref={heroKickerRef} className="cgKicker">
+              New studio release
+            </span>
+
+            <h1 ref={heroTitleRef} className="cgTitle">
+              <span className="cgTitleLine">Quiet radiance,</span>
+              <span className="cgTitleLine cgTitleItalic">sculpted to endure.</span>
             </h1>
-            <div ref={heroRuleRef} className={styles.heroRule} aria-hidden="true" />
-            <p
-              ref={heroSubRef}
-              className={`${styles.heroSub} ${styles.heroAnimItem}`}
-            >
-              Discover our newest studio release of IGI-certified grown diamond
-              rings, hinged bangles, bracelets, and floral studs — crafted in
-              BIS-hallmarked 18KT gold.
+
+            <div ref={heroRuleRef} className="cgRule" aria-hidden="true" />
+
+            <p ref={heroSubRef} className="cgSub">
+              IGI-certified grown diamond rings, hinged bangles, bracelets and
+              floral studs — set in BIS-hallmarked 18KT gold.
             </p>
-            <div
-              ref={heroCtasRef}
-              className={`${styles.heroCtas} ${styles.heroAnimItem}`}
-            >
-              <a href="#new-arrivals" className={styles.btnPrimaryLight}>
+
+            <div ref={heroCtasRef} className="cgCtas">
+              <a href="#new-arrivals" className="cgBtnPrimary">
                 Explore the new edit
-                <ArrowRight size={16} aria-hidden="true" />
+                <ArrowRight size={15} aria-hidden="true" />
               </a>
-              <Link to="/contact" className={styles.btnSecondaryLight}>
-                Book a visit
+              <Link to="/contact" className="cgBtnText">
+                Book a private visit
               </Link>
             </div>
           </div>
 
-          <div ref={heroCueRef} className={styles.scrollCue} aria-hidden="true">
-            <span>Scroll</span>
-            <span className={styles.scrollCueLine} />
+          <div ref={heroCueRef} className="cgCue" aria-hidden="true">
+            <span className="cgCueLabel">Scroll</span>
+            <span className="cgCueLine" />
           </div>
         </div>
       </section>
 
       {/* ============================================================
-          2. FEEL THE FIRE × EXPLORE BY CATEGORY (Combined Film Stage)
+          2. SCROLL-TRIGGERED BENTO HERO SHOWCASE
+          ============================================================ */}
+      <MiraScrollHero />
+
+      {/* ============================================================
+          3. FEEL THE FIRE × EXPLORE BY CATEGORY (Combined Film Stage)
           ============================================================ */}
       <AtelierFilmStage showCategories />
 
@@ -414,7 +787,7 @@ export default function HomePage() {
         aria-labelledby="arrivals-heading"
       >
         <div className={styles.container}>
-          <ScrollReveal className={styles.sectionHeader}>
+          <SectionReveal direction="up" distance={28} className={styles.sectionHeader}>
             <div className={styles.headerText}>
               <p className={styles.eyebrow}>Latest release</p>
               <h2 id="arrivals-heading" className={styles.h2}>New arrivals</h2>
@@ -423,9 +796,9 @@ export default function HomePage() {
               Browse full catalogue
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
-          </ScrollReveal>
+          </SectionReveal>
 
-          <div className={styles.arrivalsToolbar}>
+          <SectionReveal delay={80} direction="up" distance={20} className={styles.arrivalsToolbar}>
             <div className={styles.filterBar} role="tablist" aria-label="Filter new arrivals">
               {FILTER_TABS.map((tab) => (
                 <button
@@ -433,32 +806,33 @@ export default function HomePage() {
                   type="button"
                   role="tab"
                   aria-selected={activeFilter === tab.key}
-                  className={`${styles.filterTab} ${
-                    activeFilter === tab.key ? styles.filterTabActive : ''
-                  }`}
+                  className={`${styles.filterTab} ${activeFilter === tab.key ? styles.filterTabActive : ''
+                    }`}
                   onClick={() => setActiveFilter(tab.key)}
                 >
                   {tab.label}
                 </button>
               ))}
             </div>
-          </div>
+          </SectionReveal>
 
-          <div
-            ref={arrivalsRowRef}
-            className={styles.arrivalsRow}
-            onScroll={updateScrollProgress}
-            role="region"
-            aria-label="New arrivals gallery"
-          >
-            {visibleArrivals.map((product) => (
-              <div key={product.id} className={styles.arrivalsSlide}>
-                <ArrivalGalleryCard product={product} />
-              </div>
-            ))}
-          </div>
+          <SectionReveal delay={140} direction="up" distance={40}>
+            <div
+              ref={arrivalsRowRef}
+              className={styles.arrivalsRow}
+              onScroll={updateScrollProgress}
+              role="region"
+              aria-label="New arrivals gallery"
+            >
+              {visibleArrivals.map((product) => (
+                <div key={product.id} className={styles.arrivalsSlide}>
+                  <ArrivalGalleryCard product={product} />
+                </div>
+              ))}
+            </div>
+          </SectionReveal>
 
-          <div className={styles.arrivalsBottom}>
+          <SectionReveal delay={200} direction="up" distance={16} className={styles.arrivalsBottom}>
             <div className={styles.progressTrack} aria-hidden="true">
               <div
                 className={styles.progressFill}
@@ -468,7 +842,7 @@ export default function HomePage() {
             <Link to="/collections" className={styles.btnSecondary}>
               Browse full catalogue
             </Link>
-          </div>
+          </SectionReveal>
         </div>
       </section>
 
@@ -478,7 +852,13 @@ export default function HomePage() {
       <section className={`${styles.section} ${styles.ivory}`} aria-labelledby="botanical-heading">
         <div className={styles.container}>
           <div className={styles.grid12}>
-            <ScrollReveal className={`${styles.col6} ${styles.botanicalMedia}`}>
+            <SectionReveal
+              direction="right"
+              distance={60}
+              scaleFrom={1.05}
+              duration={1.05}
+              className={`${styles.col6} ${styles.botanicalMedia}`}
+            >
               <img
                 src="/assets/model1/m1_8247_final.webp"
                 alt="Model wearing diamond ring, bangle, and necklace in burgundy gown"
@@ -487,29 +867,33 @@ export default function HomePage() {
                 width="960"
                 height="1200"
               />
-            </ScrollReveal>
+            </SectionReveal>
 
-            <ScrollReveal delay={80} className={styles.colStart8}>
+            <div className={styles.colStart8}>
               <div className={styles.splitCopy}>
-                <p className={styles.eyebrow}>Botanical collection</p>
-                <h2 id="botanical-heading" className={styles.h2}>
-                  Leaf and petal forms in 18KT gold
-                </h2>
-                <p className={styles.body}>
-                  Slim everyday rings shaped after olive leaves and flower petals, set with round brilliant diamonds.
-                </p>
+                <SectionReveal direction="left" distance={50} delay={60} className={styles.splitCopy}>
+                  <p className={styles.eyebrow}>Botanical collection</p>
+                  <h2 id="botanical-heading" className={styles.h2}>
+                    Leaf and petal forms in 18KT gold
+                  </h2>
+                  <p className={styles.body}>
+                    Slim everyday rings shaped after olive leaves and flower petals, set with round brilliant diamonds.
+                  </p>
+                </SectionReveal>
                 <div className={styles.duoProducts}>
-                  {botanicalProducts.map((product) => (
-                    <ProductCard key={product.id} product={product} />
+                  {botanicalProducts.map((product, idx) => (
+                    <SectionReveal key={product.id} direction="up" distance={36} delay={150 + idx * 90}>
+                      <ProductCard product={product} />
+                    </SectionReveal>
                   ))}
                 </div>
-                <div style={{ paddingTop: 16 }}>
+                <SectionReveal delay={280} direction="up" distance={16} style={{ paddingTop: 16 }}>
                   <Link to="/collections/rings" className={styles.btnPrimary}>
                     View all rings
                   </Link>
-                </div>
+                </SectionReveal>
               </div>
-            </ScrollReveal>
+            </div>
           </div>
         </div>
       </section>
@@ -520,27 +904,38 @@ export default function HomePage() {
       <section className={`${styles.section} ${styles.maroon}`} aria-labelledby="archive-heading">
         <div className={styles.container}>
           <div className={styles.grid12}>
-            <ScrollReveal className={`${styles.col5} ${styles.splitCopy}`}>
-              <p className={`${styles.eyebrow} ${styles.eyebrowLight}`}>One-of-one archive</p>
-              <h2 id="archive-heading" className={`${styles.h2} ${styles.h2Light}`}>
-                Designs that never repeat
-              </h2>
-              <p className={`${styles.body} ${styles.bodyLight}`}>
-                Each piece in this archive is made once for a single owner and retired once sold.
-              </p>
+            <div className={`${styles.col5} ${styles.splitCopy}`}>
+              <SectionReveal direction="right" distance={50} className={styles.splitCopy}>
+                <p className={`${styles.eyebrow} ${styles.eyebrowLight}`}>One-of-one archive</p>
+                <h2 id="archive-heading" className={`${styles.h2} ${styles.h2Light}`}>
+                  Designs that never repeat
+                </h2>
+                <p className={`${styles.body} ${styles.bodyLight}`}>
+                  Each piece in this archive is made once for a single owner and retired once sold.
+                </p>
+              </SectionReveal>
               <div className={styles.duoProducts}>
-                {oneOfOneProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} darkSurface />
+                {oneOfOneProducts.map((product, idx) => (
+                  <SectionReveal key={product.id} direction="up" distance={36} delay={110 + idx * 90}>
+                    <ProductCard product={product} darkSurface />
+                  </SectionReveal>
                 ))}
               </div>
-              <div style={{ paddingTop: 16 }}>
+              <SectionReveal delay={250} direction="up" distance={16} style={{ paddingTop: 16 }}>
                 <Link to="/exclusive-designs" className={styles.btnPrimaryLight}>
                   View the archive
                 </Link>
-              </div>
-            </ScrollReveal>
+              </SectionReveal>
+            </div>
 
-            <ScrollReveal scaleFrom={1.05} delay={80} className={`${styles.colStart7} ${styles.archiveMedia}`}>
+            <SectionReveal
+              direction="left"
+              distance={60}
+              scaleFrom={1.06}
+              delay={120}
+              duration={1.1}
+              className={`${styles.colStart7} ${styles.archiveMedia}`}
+            >
               <img
                 src="/assets/model1/m1_8306_final.webp"
                 alt="One-of-one emerald and diamond necklace, earrings, and ring"
@@ -549,7 +944,7 @@ export default function HomePage() {
                 width="960"
                 height="1200"
               />
-            </ScrollReveal>
+            </SectionReveal>
           </div>
         </div>
       </section>
@@ -559,7 +954,7 @@ export default function HomePage() {
           ============================================================ */}
       <section className={`${styles.section} ${styles.ivory}`} aria-labelledby="portraits-heading">
         <div className={styles.container}>
-          <ScrollReveal className={styles.sectionHeader}>
+          <SectionReveal direction="up" distance={28} className={styles.sectionHeader}>
             <div className={styles.headerText}>
               <p className={styles.eyebrow}>Campaign</p>
               <h2 id="portraits-heading" className={styles.h2}>Portraits</h2>
@@ -571,11 +966,19 @@ export default function HomePage() {
               See exclusive collection
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
-          </ScrollReveal>
+          </SectionReveal>
 
           <div className={styles.portraitsGrid}>
             {PORTRAITS.map((item, idx) => (
-              <ScrollReveal key={item.src} delay={idx * 80} className={styles[item.cls]}>
+              <SectionReveal
+                key={item.src}
+                delay={idx * 90}
+                direction={idx % 2 === 0 ? 'up' : 'down'}
+                distance={40}
+                scaleFrom={1.04}
+                duration={0.95}
+                className={styles[item.cls]}
+              >
                 <Link to={item.to} className={styles.portraitTile} style={{ height: '100%' }}>
                   <img
                     src={item.src}
@@ -587,7 +990,7 @@ export default function HomePage() {
                   />
                   <span className={styles.portraitCaption}>{item.caption}</span>
                 </Link>
-              </ScrollReveal>
+              </SectionReveal>
             ))}
           </div>
         </div>
@@ -599,14 +1002,16 @@ export default function HomePage() {
       <section className={`${styles.section} ${styles.white}`} aria-labelledby="showroom-heading">
         <div className={styles.container}>
           <div className={styles.grid12}>
-            <ScrollReveal className={`${styles.col5} ${styles.splitCopy}`}>
-              <p className={styles.eyebrow}>Lucknow showroom</p>
-              <h2 id="showroom-heading" className={styles.h2}>Visit our showroom</h2>
-              <p className={styles.body}>
-                See our grown diamonds in natural light during a private appointment at Mahanagar, Lucknow.
-              </p>
+            <div className={`${styles.col5} ${styles.splitCopy}`}>
+              <SectionReveal direction="right" distance={50} className={styles.splitCopy}>
+                <p className={styles.eyebrow}>Lucknow showroom</p>
+                <h2 id="showroom-heading" className={styles.h2}>Visit our showroom</h2>
+                <p className={styles.body}>
+                  See our grown diamonds in natural light during a private appointment at Mahanagar, Lucknow.
+                </p>
+              </SectionReveal>
 
-              <div className={styles.showroomMeta}>
+              <SectionReveal delay={100} direction="right" distance={30} className={styles.showroomMeta}>
                 <div className={styles.showroomRow}>
                   <MapPin size={18} strokeWidth={1.6} aria-hidden="true" />
                   <span>{SHOWROOM_ADDRESS}</span>
@@ -620,9 +1025,9 @@ export default function HomePage() {
                     {SHOWROOM_PHONE}
                   </a>
                 </div>
-              </div>
+              </SectionReveal>
 
-              <div className={styles.splitActions}>
+              <SectionReveal delay={180} direction="up" distance={16} className={styles.splitActions}>
                 <a
                   href={buildWhatsAppUrl({ type: 'consultation' })}
                   target="_blank"
@@ -639,10 +1044,17 @@ export default function HomePage() {
                 >
                   Get directions
                 </a>
-              </div>
-            </ScrollReveal>
+              </SectionReveal>
+            </div>
 
-            <ScrollReveal delay={80} className={`${styles.col7} ${styles.showroomMedia}`}>
+            <SectionReveal
+              direction="left"
+              distance={60}
+              scaleFrom={1.05}
+              delay={120}
+              duration={1.05}
+              className={`${styles.col7} ${styles.showroomMedia}`}
+            >
               <img
                 src="/assets/model2/m2_8339.webp"
                 alt="Carats by Grace emerald and diamond high jewellery campaign"
@@ -651,7 +1063,7 @@ export default function HomePage() {
                 width="1280"
                 height="800"
               />
-            </ScrollReveal>
+            </SectionReveal>
           </div>
         </div>
       </section>

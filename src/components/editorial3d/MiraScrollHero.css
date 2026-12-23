@@ -1,0 +1,435 @@
+/* src/components/editorial3d/MiraScrollHero.css */
+/* 14-Card, 8-Beat Scroll-Triggered Editorial Bento Hero */
+/* Brand palette: #1B040B, #29040F, #3D0617, #5D0A24, #C6A15B, #E0C88F, #FAF6F1 */
+
+.msh-section {
+  position: relative;
+  width: 100%;
+  background: #1B040B;
+  color: #FAF6F1;
+  font-family: var(--font-sans, 'Jost', 'Inter', system-ui, sans-serif);
+}
+
+.msh-pin-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  max-height: 1080px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 42%, #3D0617 0%, #24040E 65%, #160208 100%),
+    #1B040B;
+  padding: clamp(74px, 9.5vh, 92px) clamp(14px, 2.8vw, 40px) clamp(72px, 10vh, 90px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main Stage Box containing all 14 absolute animated card slots */
+.msh-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.msh-group {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+/* Centered Full White Brand Logo before Beat 1 Cards Fall In */
+.msh-intro-logo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  pointer-events: none;
+  text-align: center;
+}
+
+.msh-intro-logo-img {
+  height: clamp(140px, 30vh, 270px);
+  width: auto;
+  max-width: min(82vw, 520px);
+  object-fit: contain;
+  display: block;
+}
+
+.msh-intro-scroll {
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(224, 200, 143, 0.85);
+}
+
+.msh-intro-skip {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 20px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: rgba(41, 4, 15, 0.7);
+  border: 1px solid rgba(224, 200, 143, 0.55);
+  color: #FAF6F1;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.msh-intro-skip:focus-visible,
+.msh-skip-btn:focus-visible {
+  outline: 2px solid #E0C88F;
+  outline-offset: 2px;
+}
+
+/* Each card wrapper has 6px outer gutter so adjacent cards keep crisp 12px maroon spacing */
+.msh-slot {
+  position: absolute;
+  padding: 6px;
+  box-sizing: border-box;
+  will-change: transform, top, left, width, height;
+}
+
+.msh-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(224, 200, 143, 0.24);
+  background: #29040F;
+}
+
+.msh-card img,
+.msh-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Gradient scrim for readable text overlays inside media cards */
+.msh-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(27, 4, 11, 0.22) 0%,
+    rgba(27, 4, 11, 0.35) 55%,
+    rgba(27, 4, 11, 0.84) 100%
+  );
+  pointer-events: none;
+}
+
+.msh-scrim--center {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(27, 4, 11, 0.32) 0%,
+    rgba(27, 4, 11, 0.78) 100%
+  );
+}
+
+/* Editorial Card Surfaces */
+.msh-editorial {
+  background: linear-gradient(145deg, #4D0A20 0%, #2D0512 100%);
+  border: 1px solid rgba(198, 161, 91, 0.34);
+  padding: clamp(18px, 2.4vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.msh-editorial--warm {
+  background: linear-gradient(155deg, #3D0617 0%, #22040D 100%);
+}
+
+.msh-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #E0C88F;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+
+.msh-card-h2 {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.3vw, 2.25rem);
+  line-height: 1.14;
+  color: #FAF6F1;
+  margin: 0 0 10px;
+}
+
+.msh-card-p {
+  font-size: clamp(0.82rem, 0.98vw, 0.94rem);
+  line-height: 1.55;
+  color: rgba(250, 246, 241, 0.84);
+  margin: 0;
+  max-width: 44ch;
+}
+
+.msh-card-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(224, 200, 143, 0.58);
+  color: #FAF6F1;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease, transform 80ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .msh-card-arrow:hover {
+    background: #E0C88F;
+    color: #17120F;
+    border-color: #E0C88F;
+  }
+}
+
+.msh-overlay-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: clamp(22px, 3.5vw, 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.msh-overlay-copy--center {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.msh-overlay-copy--top {
+  justify-content: flex-start;
+}
+
+.msh-display-title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3.8vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #FAF6F1;
+  margin: 0 0 12px;
+  text-shadow: 0 8px 28px rgba(14, 2, 6, 0.65);
+}
+
+.msh-finale-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.msh-btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #C6A15B 0%, #E0C88F 55%, #B8914A 100%);
+  color: #17120F;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.msh-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: rgba(41, 4, 15, 0.72);
+  border: 1px solid rgba(224, 200, 143, 0.6);
+  color: #FAF6F1;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+/* ── Persistent Bottom Strip ── */
+.msh-bottom-bar {
+  position: relative;
+  z-index: 12;
+  max-width: 1440px;
+  width: 100%;
+  margin: 10px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.msh-bottom-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.msh-bottom-desc {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(250, 246, 241, 0.78);
+  max-width: 48ch;
+  margin: 0;
+}
+
+.msh-bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.msh-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(41, 4, 15, 0.78);
+  border: 1px solid rgba(224, 200, 143, 0.52);
+  color: #E0C88F;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.msh-skip-label-mobile {
+  display: none;
+}
+
+.msh-pill-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #FAF6F1;
+  color: #29040F;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.msh-pill-arrow {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(224, 200, 143, 0.48);
+  color: #FAF6F1;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .msh-intro-skip:hover,
+  .msh-skip-btn:hover {
+    background: #5D0A24;
+    border-color: #E0C88F;
+    color: #FAF6F1;
+  }
+  .msh-pill-cta:hover {
+    background: #E0C88F;
+  }
+  .msh-pill-arrow:hover {
+    background: #5D0A24;
+    border-color: #E0C88F;
+  }
+}
+
+/* Reduced Motion Static Layout */
+.msh-reduced-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 96px clamp(18px, 4vw, 56px) 56px;
+}
+
+@media (max-width: 767px) {
+  .msh-pin-stage {
+    padding: 72px 8px 14px;
+  }
+  .msh-slot {
+    padding: 4px;
+  }
+  .msh-card {
+    border-radius: 12px;
+  }
+  .msh-bottom-desc {
+    display: none;
+  }
+  .msh-skip-btn {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 0.64rem;
+  }
+  .msh-skip-label-desktop {
+    display: none;
+  }
+  .msh-skip-label-mobile {
+    display: inline;
+  }
+  .msh-pill-cta {
+    height: 38px;
+    padding: 0 16px;
+    font-size: 0.66rem;
+  }
+  .msh-pill-arrow {
+    width: 38px;
+    height: 38px;
+  }
+  .msh-reduced-grid {
+    grid-template-columns: 1fr;
+  }
+}

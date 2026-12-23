@@ -24,6 +24,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { getStoredProducts, getProductBySlug } from '../data/products';
 import { buildWhatsAppUrl, SHOWROOM_ADDRESS, SHOWROOM_PHONE } from '../utils/whatsapp';
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
+import SectionReveal from '../components/ui/SectionReveal';
 
 const PDP_CSS = `
 :root {
@@ -578,7 +579,7 @@ export default function ProductPage() {
 
       <div className="pd-wrap pd-layout" style={{ paddingTop: 'clamp(32px, 5vw, 56px)' }}>
         {/* ── Left Gallery ── */}
-        <div className="pd-gallery" aria-label="Product photography gallery">
+        <SectionReveal direction="right" distance={36} scaleFrom={1.02} className="pd-gallery" aria-label="Product photography gallery">
           <div className="pd-thumbs">
             {images.map((src, i) => (
               <button
@@ -658,10 +659,10 @@ export default function ProductPage() {
               ))}
             </div>
           </div>
-        </div>
+        </SectionReveal>
 
         {/* ── Right Details & WhatsApp Order ── */}
-        <div className="pd-info">
+        <SectionReveal direction="left" distance={36} delay={100} className="pd-info">
           {/* Status & Exclusivity Badges */}
           <div className="pd-badge-row">
             {isOneOfOne && (
@@ -882,7 +883,7 @@ export default function ProductPage() {
               </ul>
             </Accordion>
           </div>
-        </div>
+        </SectionReveal>
       </div>
     </main>
   );

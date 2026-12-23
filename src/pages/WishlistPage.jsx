@@ -11,6 +11,7 @@ import { useCart } from "../context/CartContext";
 import { useUI } from "../context/UIContext";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import AtelierPageHero from "../components/editorial3d/AtelierPageHero";
+import SectionReveal from "../components/ui/SectionReveal";
 
 /* ===========================================================================
    1. PAGE CSS (subset of brand tokens)
@@ -381,7 +382,7 @@ export default function WishlistPage({ onAddToCart, onRemoveFromWishlist }) {
 
       {/* ===== Toolbar ===== */}
       {count > 0 && (
-        <div className="wl-wrap">
+        <SectionReveal direction="up" distance={18} className="wl-wrap">
           <div className="wl-toolbar">
             <span className="wl-toolbar__count">
               {count} {count === 1 ? "piece" : "pieces"}
@@ -404,13 +405,13 @@ export default function WishlistPage({ onAddToCart, onRemoveFromWishlist }) {
               </button>
             </div>
           </div>
-        </div>
+        </SectionReveal>
       )}
 
       {/* ===== Body ===== */}
       <div className="wl-wrap wl-body">
         {count === 0 ? (
-          <div className="wl-empty">
+          <SectionReveal direction="up" distance={28} className="wl-empty">
             <img src="/brand/logo-mark-dark.png" alt="" style={{ width: 28, height: 28, margin: '0 auto 12px', display: 'block', opacity: 0.6 }} />
             <h3>Nothing saved, yet.</h3>
             <p>When you find something worth returning to, it lives here.</p>
@@ -418,12 +419,14 @@ export default function WishlistPage({ onAddToCart, onRemoveFromWishlist }) {
               style={{ display: "inline-flex" }}>
               Explore collections
             </Link>
-          </div>
+          </SectionReveal>
         ) : (
           <div className="wl-grid">
-            {sorted.map((item) => (
-              <WishlistCard key={item.id} item={item}
-                onRemove={remove} onEnquire={openQuickView} />
+            {sorted.map((item, idx) => (
+              <SectionReveal key={item.id} direction="up" distance={28} delay={(idx % 4) * 60}>
+                <WishlistCard item={item}
+                  onRemove={remove} onEnquire={openQuickView} />
+              </SectionReveal>
             ))}
           </div>
         )}
@@ -432,7 +435,7 @@ export default function WishlistPage({ onAddToCart, onRemoveFromWishlist }) {
       {/* ===== Recommended ===== */}
       <section className="wl-related" aria-labelledby="wl-rec">
         <div className="wl-wrap">
-          <div className="wl-related__head">
+          <SectionReveal direction="up" distance={24} className="wl-related__head">
             <div>
               <span className="wl-eyebrow">You may also like</span>
               <h2 id="wl-rec" className="wl-related__title">A few we love for you</h2>
@@ -441,10 +444,10 @@ export default function WishlistPage({ onAddToCart, onRemoveFromWishlist }) {
               style={{ minHeight: 44 }}>
               Explore All
             </Link>
-          </div>
-          <div className="wl-rail">
+          </SectionReveal>
+          <SectionReveal direction="up" distance={28} delay={100} className="wl-rail">
             {RECOMMENDED.map((p) => <MiniCard key={p.id} p={p} onEnquire={openQuickView} />)}
-          </div>
+          </SectionReveal>
         </div>
       </section>
 

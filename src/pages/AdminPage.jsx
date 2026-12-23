@@ -23,6 +23,7 @@ import {
   COLLECTIONS,
 } from '../data/products';
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
+import SectionReveal from '../components/ui/SectionReveal';
 import styles from './AdminPage.module.css';
 
 export default function AdminPage() {
@@ -134,7 +135,7 @@ export default function AdminPage() {
       />
       <div className={styles.container} style={{ paddingTop: 32 }}>
         {/* Top bar */}
-        <header className={styles.topBar}>
+        <SectionReveal as="header" direction="up" distance={20} duration={0.65} className={styles.topBar}>
           <div>
             <h1 className={styles.heading}>Carats by Grace Atelier CMS</h1>
             <div className={styles.subHeading}>
@@ -178,7 +179,7 @@ export default function AdminPage() {
               <RotateCcw size={16} /> Reset
             </button>
           </div>
-        </header>
+        </SectionReveal>
 
         {feedback && (
           <div style={{ padding: '12px 16px', background: '#EAF7EE', color: '#1A5928', marginBottom: 20, borderRadius: 2, display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -187,7 +188,7 @@ export default function AdminPage() {
         )}
 
         {/* Tab navigation */}
-        <nav className={styles.tabNav}>
+        <SectionReveal as="nav" direction="up" distance={16} duration={0.6} delay={60} className={styles.tabNav}>
           <button
             className={`${styles.tabBtn} ${activeTab === 'products' ? styles.tabBtnActive : ''}`}
             onClick={() => setActiveTab('products')}
@@ -200,11 +201,11 @@ export default function AdminPage() {
           >
             Showroom & Contact Details
           </button>
-        </nav>
+        </SectionReveal>
 
         {/* Tab 1: Products */}
         {activeTab === 'products' && (
-          <div className={styles.card}>
+          <SectionReveal direction="up" distance={24} duration={0.7} delay={100} className={styles.card}>
             <div className={styles.tableWrap}>
               <table className={styles.table}>
                 <thead>
@@ -284,12 +285,12 @@ export default function AdminPage() {
                 </tbody>
               </table>
             </div>
-          </div>
+          </SectionReveal>
         )}
 
         {/* Tab 2: Showroom & Contact */}
         {activeTab === 'settings' && (
-          <div className={styles.card}>
+          <SectionReveal direction="up" distance={24} duration={0.7} className={styles.card}>
             <form onSubmit={handleSaveSettings} style={{ maxWidth: 640 }}>
               <div style={{ marginBottom: 18 }}>
                 <label className={styles.formLabel}>Showroom Address</label>
@@ -355,7 +356,7 @@ export default function AdminPage() {
                 <Save size={16} /> Save Changes
               </button>
             </form>
-          </div>
+          </SectionReveal>
         )}
 
         {/* Edit Modal */}

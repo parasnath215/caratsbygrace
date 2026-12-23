@@ -7,6 +7,7 @@
 import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Volume2, VolumeX, ArrowUpRight } from 'lucide-react';
+import ScrollReveal from '../ui/ScrollReveal';
 import './editorial3d.css';
 
 const LEFT_STILLS = [
@@ -302,19 +303,19 @@ export default function AtelierFilmStage({ showCategories = false }) {
       <span className="ed-cross-br" />
 
       <div className="af-container">
-        <div style={{ textAlign: 'center' }}>
+        <ScrollReveal style={{ textAlign: 'center' }}>
           <span className="ed-eyebrow">
             {showCategories ? 'EXPLORE BY CATEGORY' : 'ATELIER CAMPAIGN FILM'}
           </span>
           <h2 className="ed-mixed-title" style={{ fontSize: 'clamp(2.4rem, 4.8vw, 4rem)' }}>
             Feel the <em>fire</em>
           </h2>
-        </div>
+        </ScrollReveal>
 
         <div className="af-stage">
           {/* Left Scrolling Column */}
           {showCategories ? (
-            <div className="af-col" aria-label="Featured jewellery categories">
+            <ScrollReveal direction="left" delay={140} className="af-col" aria-label="Featured jewellery categories">
               <div className="af-col-track up">
                 {[...LEFT_CATEGORIES, ...LEFT_CATEGORIES].map((cat, i) => (
                   <Link
@@ -330,9 +331,9 @@ export default function AtelierFilmStage({ showCategories = false }) {
                   </Link>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
           ) : (
-            <div className="af-col" aria-hidden="true">
+            <ScrollReveal direction="left" delay={140} className="af-col" aria-hidden="true">
               <div className="af-col-track up">
                 {[...LEFT_STILLS, ...LEFT_STILLS].map((src, i) => (
                   <div key={i} className="af-still">
@@ -340,11 +341,11 @@ export default function AtelierFilmStage({ showCategories = false }) {
                   </div>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
           )}
 
           {/* Center Main Image (categories mode) or Campaign Film (default) */}
-          <div className="af-center-shell">
+          <ScrollReveal scaleFrom={1.05} delay={80} duration={1.0} className="af-center-shell">
             <span className="af-bracket af-b-tl" />
             <span className="af-bracket af-b-tr" />
             <span className="af-bracket af-b-bl" />
@@ -406,11 +407,11 @@ export default function AtelierFilmStage({ showCategories = false }) {
                 </div>
               </>
             )}
-          </div>
+          </ScrollReveal>
 
           {/* Right Scrolling Column */}
           {showCategories ? (
-            <div className="af-col" aria-label="More jewellery categories">
+            <ScrollReveal direction="right" delay={140} className="af-col" aria-label="More jewellery categories">
               <div className="af-col-track down">
                 {[...RIGHT_CATEGORIES, ...RIGHT_CATEGORIES].map((cat, i) => (
                   <Link
@@ -426,9 +427,9 @@ export default function AtelierFilmStage({ showCategories = false }) {
                   </Link>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
           ) : (
-            <div className="af-col" aria-hidden="true">
+            <ScrollReveal direction="right" delay={140} className="af-col" aria-hidden="true">
               <div className="af-col-track down">
                 {[...RIGHT_STILLS, ...RIGHT_STILLS].map((src, i) => (
                   <div key={i} className="af-still">
@@ -436,35 +437,36 @@ export default function AtelierFilmStage({ showCategories = false }) {
                   </div>
                 ))}
               </div>
-            </div>
+            </ScrollReveal>
           )}
         </div>
 
         {/* Mobile Static 2x3 Category Grid */}
         {showCategories && (
           <div className="af-mobile-cats">
-            {ALL_CATEGORIES.map((cat) => (
-              <Link
-                key={cat.slug}
-                to={`/collections/${cat.slug}`}
-                className="af-still"
-              >
-                <img src={cat.img} alt={cat.name} loading="lazy" decoding="async" />
-                <span className="af-still-label">
-                  <span>{cat.name}</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </span>
-              </Link>
+            {ALL_CATEGORIES.map((cat, idx) => (
+              <ScrollReveal key={cat.slug} delay={idx * 60}>
+                <Link
+                  to={`/collections/${cat.slug}`}
+                  className="af-still"
+                >
+                  <img src={cat.img} alt={cat.name} loading="lazy" decoding="async" />
+                  <span className="af-still-label">
+                    <span>{cat.name}</span>
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </span>
+                </Link>
+              </ScrollReveal>
             ))}
           </div>
         )}
 
-        <div style={{ textAlign: 'center', marginTop: 36 }}>
+        <ScrollReveal delay={200} distance={18} style={{ textAlign: 'center', marginTop: 36 }}>
           <Link to="/collections" className="ed-pill-btn">
             {showCategories ? 'View all jewellery' : 'Shop The Collection'}{' '}
             <ArrowUpRight size={15} />
           </Link>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -1,0 +1,23 @@
+/* ── Section scroll-in reveal ─────────────────────────────────── */
+.sectionReveal {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition-property: transform, opacity;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 0.9s;
+}
+
+.sectionRevealVisible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  will-change: auto;
+}
+
+/* Reduced motion: show instantly, no transform movement */
+@media (prefers-reduced-motion: reduce) {
+  .sectionReveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
