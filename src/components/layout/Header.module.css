@@ -282,18 +282,23 @@
   color: var(--ink);
 }
 
-/* Full-screen Mobile Drawer */
+/* Full-screen Mobile Drawer (portaled to document.body) */
 .drawer {
   position: fixed;
   inset: 0;
-  z-index: 200;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1200;
   background: #FAF6F1;
   display: flex;
   flex-direction: column;
-  padding: 16px 20px 32px;
+  padding: max(16px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transform: translateX(-100%);
   transition: transform 280ms cubic-bezier(0.215, 0.61, 0.355, 1), opacity 220ms ease, visibility 220ms ease;
 }
@@ -301,6 +306,7 @@
 .drawerOpen {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
   transform: translateX(0);
 }
 
@@ -411,15 +417,25 @@
 
 /* Mobile */
 @media (max-width: 900px) {
+  .header {
+    background: #FAF6F1;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 1px solid #E6DDD3;
+  }
   .inner,
   .scrolled .inner {
     height: 64px;
-    padding-inline: 20px;
+    padding-inline: 16px;
     grid-template-columns: 44px 1fr 44px;
     gap: 8px;
   }
   .mobileMenuBtn {
     display: inline-flex;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .iconBtn {
+    -webkit-tap-highlight-color: transparent;
   }
   .logoCol {
     justify-self: center;

@@ -6,8 +6,6 @@ import React, { useMemo, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  ChevronLeft,
-  ChevronRight,
   MapPin,
   Phone,
 } from 'lucide-react';
@@ -75,10 +73,6 @@ function ArrivalGalleryCard({ product }) {
           width="800"
           height="1000"
         />
-
-        {images.length > 1 && (
-          <span className={styles.arrivalViewsTag}>{images.length} views</span>
-        )}
 
         {images.length > 1 && (
           <div className={styles.arrivalBars} role="group" aria-label="Switch product angle">
@@ -154,16 +148,9 @@ function ProductCard({ product, darkSurface = false }) {
         <h3 className={`${styles.cardTitle} ${darkSurface ? styles.cardTitleLight : ''}`}>
           {product.name}
         </h3>
-        <div className={styles.cardMetaRow}>
-          <p className={`${styles.cardMeta} ${darkSurface ? styles.cardMetaLight : ''}`}>
-            {product.metal} · {product.diamondShape}
-          </p>
-          {images.length > 1 && (
-            <span className={`${styles.angleCount} ${darkSurface ? styles.angleCountLight : ''}`}>
-              {images.length} views
-            </span>
-          )}
-        </div>
+        <p className={`${styles.cardMeta} ${darkSurface ? styles.cardMetaLight : ''}`}>
+          {product.metal} · {product.diamondShape}
+        </p>
       </div>
     </Link>
   );
@@ -204,17 +191,7 @@ export default function HomePage() {
 
   const [activeFilter, setActiveFilter] = useState('all');
   const arrivalsRowRef = useRef(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-
-  const tabCounts = useMemo(() => {
-    const counts = { all: arrivalsPool.length };
-    arrivalsPool.forEach((p) => {
-      counts[p.category] = (counts[p.category] || 0) + 1;
-    });
-    return counts;
-  }, [arrivalsPool]);
 
   const visibleArrivals = useMemo(() => {
     return activeFilter === 'all'
@@ -222,12 +199,10 @@ export default function HomePage() {
       : arrivalsPool.filter((p) => p.category === activeFilter);
   }, [activeFilter, arrivalsPool]);
 
-  const updateScrollControls = () => {
+  const updateScrollProgress = () => {
     const el = arrivalsRowRef.current;
     if (!el) return;
     const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
-    setCanScrollLeft(el.scrollLeft > 4);
-    setCanScrollRight(el.scrollLeft < maxScroll - 4);
     setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, el.scrollLeft / maxScroll)) : 1);
   };
 
@@ -235,22 +210,14 @@ export default function HomePage() {
     const el = arrivalsRowRef.current;
     if (!el) return undefined;
     el.scrollLeft = 0;
-    const id = requestAnimationFrame(updateScrollControls);
-    const onResize = () => updateScrollControls();
+    const id = requestAnimationFrame(updateScrollProgress);
+    const onResize = () => updateScrollProgress();
     window.addEventListener('resize', onResize);
     return () => {
       cancelAnimationFrame(id);
       window.removeEventListener('resize', onResize);
     };
   }, [activeFilter, visibleArrivals.length]);
-
-  const scrollArrivals = (dir) => {
-    const el = arrivalsRowRef.current;
-    if (!el) return;
-    const slide = el.querySelector(`.${styles.arrivalsSlide}`);
-    const step = slide ? slide.getBoundingClientRect().width + 24 : Math.round(el.clientWidth * 0.72);
-    el.scrollBy({ left: dir * step, behavior: 'smooth' });
-  };
 
   // Hero state & scroll-linked 3D choreography (unchanged)
   const [isMobileHero, setIsMobileHero] = useState(() =>
@@ -485,7 +452,7 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
-          3. NEW ARRIVALS (White, editorial gallery carousel)
+          3. NEW ARRIVALS (White, clean editorial gallery carousel)
           ============================================================ */}
       <section
         id="new-arrivals"
@@ -497,33 +464,11 @@ export default function HomePage() {
             <div className={styles.headerText}>
               <p className={styles.eyebrow}>Latest release</p>
               <h2 id="arrivals-heading" className={styles.h2}>New arrivals</h2>
-              <p className={styles.body}>
-                Nine newly photographed pieces in hallmarked 18KT gold. Scroll across or switch angles inside any card.
-              </p>
             </div>
-            <div className={styles.rowControls}>
-              <span className={styles.arrivalCounter} aria-live="polite">
-                {String(visibleArrivals.length).padStart(2, '0')} pieces
-              </span>
-              <button
-                type="button"
-                className={styles.scrollBtn}
-                onClick={() => scrollArrivals(-1)}
-                disabled={!canScrollLeft}
-                aria-label="Scroll new arrivals left"
-              >
-                <ChevronLeft size={20} strokeWidth={1.6} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className={styles.scrollBtn}
-                onClick={() => scrollArrivals(1)}
-                disabled={!canScrollRight}
-                aria-label="Scroll new arrivals right"
-              >
-                <ChevronRight size={20} strokeWidth={1.6} aria-hidden="true" />
-              </button>
-            </div>
+            <Link to="/collections" className={`${styles.textLink} ${styles.headerAction}`}>
+              Browse full catalogue
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </ScrollReveal>
 
           <div className={styles.arrivalsToolbar}>
@@ -539,8 +484,7 @@ export default function HomePage() {
                   }`}
                   onClick={() => setActiveFilter(tab.key)}
                 >
-                  <span>{tab.label}</span>
-                  <span className={styles.filterCount}>{tabCounts[tab.key] || 0}</span>
+                  {tab.label}
                 </button>
               ))}
             </div>
@@ -549,7 +493,7 @@ export default function HomePage() {
           <div
             ref={arrivalsRowRef}
             className={styles.arrivalsRow}
-            onScroll={updateScrollControls}
+            onScroll={updateScrollProgress}
             role="region"
             aria-label="New arrivals gallery"
           >

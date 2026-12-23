@@ -4,6 +4,7 @@
 // Mobile: Menu left · Centered logo · Search icon right · Full-screen drawer
 
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { Search, Menu, X, ChevronDown, MessageCircle } from 'lucide-react';
 import { useUI } from '../../context/UIContext';
@@ -83,11 +84,125 @@ export default function Header() {
 
   const directWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
 
-  return (
-    <header
-      className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}
-      onMouseLeave={() => setMegaOpen(false)}
+  const mobileDrawer = (
+    <div
+      className={`${styles.drawer} ${mobileOpen ? styles.drawerOpen : ''}`}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation"
+      aria-hidden={!mobileOpen}
     >
+      <div className={styles.drawerHeader}>
+        <Link
+          to="/"
+          className={styles.logoLink}
+          onClick={() => setMobileOpen(false)}
+          aria-label="Carats by Grace — Home"
+        >
+          <BrandLogo height={38} variant="dark" />
+        </Link>
+        <button
+          type="button"
+          className={styles.iconBtn}
+          onClick={() => setMobileOpen(false)}
+          aria-label="Close navigation menu"
+        >
+          <X size={24} strokeWidth={1.6} aria-hidden="true" />
+        </button>
+      </div>
+
+      <nav className={styles.drawerNav} aria-label="Mobile menu">
+        <div className={styles.drawerGroup}>
+          <button
+            type="button"
+            className={styles.drawerAccordionBtn}
+            aria-expanded={mobileGroup === 'collections'}
+            onClick={() =>
+              setMobileGroup(mobileGroup === 'collections' ? null : 'collections')
+            }
+          >
+            <span>Collections</span>
+            <ChevronDown
+              size={18}
+              aria-hidden="true"
+              className={`${styles.chevron} ${
+                mobileGroup === 'collections' ? styles.chevronOpen : ''
+              }`}
+            />
+          </button>
+          {mobileGroup === 'collections' && (
+            <div className={styles.drawerSubLinks}>
+              {MEGA_DATA.Shop.map((it) => (
+                <Link
+                  key={it.name}
+                  to={it.href}
+                  className={styles.drawerSubLink}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {it.name}
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <Link
+          to="/exclusive-collection"
+          className={styles.drawerLink}
+          onClick={() => setMobileOpen(false)}
+        >
+          Exclusive Collection
+        </Link>
+        <Link
+          to="/craftsmanship"
+          className={styles.drawerLink}
+          onClick={() => setMobileOpen(false)}
+        >
+          Craftsmanship
+        </Link>
+        <Link
+          to="/about"
+          className={styles.drawerLink}
+          onClick={() => setMobileOpen(false)}
+        >
+          About
+        </Link>
+        <Link
+          to="/contact"
+          className={styles.drawerLink}
+          onClick={() => setMobileOpen(false)}
+        >
+          Visit Showroom
+        </Link>
+      </nav>
+
+      <div className={styles.drawerFooter}>
+        <Link
+          to="/contact"
+          className={styles.drawerPrimaryBtn}
+          onClick={() => setMobileOpen(false)}
+        >
+          Book a visit
+        </Link>
+        <a
+          href={directWhatsAppUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.drawerSecondaryBtn}
+        >
+          <MessageCircle size={18} aria-hidden="true" />
+          <span>WhatsApp Concierge</span>
+        </a>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <header
+        className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}
+        onMouseLeave={() => setMegaOpen(false)}
+      >
       <div className={styles.inner}>
         {/* Mobile Menu Trigger (Left on mobile) */}
         <button
@@ -203,118 +318,10 @@ export default function Header() {
           </Link>
         </div>
       </div>
+      </header>
 
-      {/* Full-Screen Mobile Navigation Drawer */}
-      <div
-        className={`${styles.drawer} ${mobileOpen ? styles.drawerOpen : ''}`}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Mobile navigation"
-        aria-hidden={!mobileOpen}
-      >
-        <div className={styles.drawerHeader}>
-          <Link
-            to="/"
-            className={styles.logoLink}
-            onClick={() => setMobileOpen(false)}
-            aria-label="Carats by Grace — Home"
-          >
-            <BrandLogo height={38} variant="dark" />
-          </Link>
-          <button
-            type="button"
-            className={styles.iconBtn}
-            onClick={() => setMobileOpen(false)}
-            aria-label="Close navigation menu"
-          >
-            <X size={24} strokeWidth={1.6} aria-hidden="true" />
-          </button>
-        </div>
-
-        <nav className={styles.drawerNav} aria-label="Mobile menu">
-          <div className={styles.drawerGroup}>
-            <button
-              type="button"
-              className={styles.drawerAccordionBtn}
-              aria-expanded={mobileGroup === 'collections'}
-              onClick={() =>
-                setMobileGroup(mobileGroup === 'collections' ? null : 'collections')
-              }
-            >
-              <span>Collections</span>
-              <ChevronDown
-                size={18}
-                aria-hidden="true"
-                className={`${styles.chevron} ${
-                  mobileGroup === 'collections' ? styles.chevronOpen : ''
-                }`}
-              />
-            </button>
-            {mobileGroup === 'collections' && (
-              <div className={styles.drawerSubLinks}>
-                {MEGA_DATA.Shop.map((it) => (
-                  <Link
-                    key={it.name}
-                    to={it.href}
-                    className={styles.drawerSubLink}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {it.name}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <Link
-            to="/exclusive-collection"
-            className={styles.drawerLink}
-            onClick={() => setMobileOpen(false)}
-          >
-            Exclusive Collection
-          </Link>
-          <Link
-            to="/craftsmanship"
-            className={styles.drawerLink}
-            onClick={() => setMobileOpen(false)}
-          >
-            Craftsmanship
-          </Link>
-          <Link
-            to="/about"
-            className={styles.drawerLink}
-            onClick={() => setMobileOpen(false)}
-          >
-            About
-          </Link>
-          <Link
-            to="/contact"
-            className={styles.drawerLink}
-            onClick={() => setMobileOpen(false)}
-          >
-            Visit Showroom
-          </Link>
-        </nav>
-
-        <div className={styles.drawerFooter}>
-          <Link
-            to="/contact"
-            className={styles.drawerPrimaryBtn}
-            onClick={() => setMobileOpen(false)}
-          >
-            Book a visit
-          </Link>
-          <a
-            href={directWhatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.drawerSecondaryBtn}
-          >
-            <MessageCircle size={18} aria-hidden="true" />
-            <span>WhatsApp Concierge</span>
-          </a>
-        </div>
-      </div>
-    </header>
+      {/* Rendered via portal outside backdrop-filtered header so fixed covers full viewport */}
+      {typeof document !== 'undefined' && createPortal(mobileDrawer, document.body)}
+    </>
   );
 }

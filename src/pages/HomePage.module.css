@@ -673,6 +673,7 @@
   flex-wrap: nowrap;
   gap: 24px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -1060,21 +1061,49 @@
   .sectionHeader {
     flex-direction: column;
     align-items: flex-start;
-    gap: 24px;
-    margin-bottom: 40px;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .heroTrack {
+    height: 165vh;
+  }
+  .heroSticky {
+    height: calc(100svh - 64px);
+  }
+  .heroRevealStage {
+    padding: 32px 20px 40px;
+  }
+  .heroTitle {
+    font-size: clamp(2.25rem, 10vw, 3.1rem);
+    max-width: 13ch;
+  }
+  .heroSub {
+    font-size: 0.9375rem;
+    margin-bottom: 24px;
+  }
+  .heroCtas {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 280px;
+    margin-inline: auto;
+    gap: 12px;
+  }
+  .scrollCue {
+    bottom: 20px;
   }
   .categoryGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
   .arrivalsToolbar {
-    align-items: center;
-    gap: 12px;
+    margin-bottom: 28px;
   }
   .filterBar {
     flex-wrap: nowrap;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    gap: 4px;
   }
   .filterBar::-webkit-scrollbar {
     display: none;
@@ -1082,30 +1111,35 @@
   .filterTab {
     white-space: nowrap;
     padding-inline: 12px;
-  }
-  .scrollBtn {
-    width: 44px;
-    height: 44px;
+    -webkit-tap-highlight-color: transparent;
   }
   .arrivalsRow {
     gap: 16px;
+    scroll-padding-inline: 20px;
   }
   .arrivalsSlide {
-    flex: 0 0 82%;
+    flex: 0 0 78%;
   }
   .arrivalBody {
     padding: 16px 16px 20px;
+  }
+  .arrivalTitle {
+    font-size: 1.2rem;
   }
   .arrivalsBottom {
     flex-direction: column;
     align-items: stretch;
     gap: 24px;
+    margin-top: 32px;
   }
   .progressTrack {
     max-width: none;
   }
   .duoProducts {
-    gap: 16px;
+    gap: 12px;
+  }
+  .duoProducts .cardTitle {
+    font-size: 1.0625rem;
   }
   .portraitsGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1125,17 +1159,17 @@
     grid-column: span 2;
     aspect-ratio: 16 / 10;
   }
-  .heroTrack {
-    height: 185vh;
-  }
-  .heroTitle {
-    max-width: 13ch;
+  .portraitCaption {
+    font-size: 1.125rem;
+    padding: 32px 16px 16px;
   }
   .splitActions {
     width: 100%;
+    flex-direction: column;
+    align-items: stretch;
   }
   .splitActions a {
-    flex: 1 1 auto;
+    width: 100%;
   }
 }
 
