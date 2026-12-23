@@ -1,6 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Instagram, ArrowUp, MessageCircle, MapPin, Phone } from 'lucide-react';
+import {
+  Instagram,
+  ArrowUp,
+  ChevronDown,
+  MapPin,
+  Phone,
+  Clock,
+  MessageCircle,
+} from 'lucide-react';
 import BrandLogo from '../ui/BrandLogo';
 import {
   SHOWROOM_ADDRESS,
@@ -12,185 +20,207 @@ import {
 } from '../../utils/whatsapp';
 import styles from './Footer.module.css';
 
+const SHOP_LINKS = [
+  { label: 'All Jewellery', to: '/collections' },
+  { label: 'Rings', to: '/collections/rings' },
+  { label: 'Bangles', to: '/collections/bangles' },
+  { label: 'Bracelets', to: '/collections/bracelets' },
+  { label: 'Earrings', to: '/collections/earrings' },
+  { label: 'Necklaces', to: '/collections/necklaces' },
+  { label: 'Pendants', to: '/collections/pendants' },
+];
+
+const HOUSE_LINKS = [
+  { label: 'About Us', to: '/about' },
+  { label: 'One-of-One Archive', to: '/exclusive-designs' },
+  { label: 'Exclusive Collection', to: '/exclusive-collection' },
+  { label: 'Grown Diamonds', to: '/grown-diamonds' },
+  { label: 'Craftsmanship', to: '/craftsmanship' },
+];
+
+const POLICY_LINKS = [
+  { label: 'Purchase & Exchange Policy', to: '/purchase-policy' },
+  { label: 'Buyback Policy', to: '/buyback-policy' },
+  { label: 'Terms & Conditions', to: '/terms-and-conditions' },
+];
+
+function FooterColumn({ id, title, openId, onToggle, children }) {
+  const isOpen = openId === id;
+  return (
+    <div className={styles.col}>
+      <h3 className={styles.colHeadingDesktop}>{title}</h3>
+      <button
+        type="button"
+        className={styles.colHeadingMobile}
+        aria-expanded={isOpen}
+        aria-controls={`footer-panel-${id}`}
+        onClick={() => onToggle(id)}
+      >
+        <span>{title}</span>
+        <ChevronDown
+          size={18}
+          aria-hidden="true"
+          className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
+        />
+      </button>
+      <div
+        id={`footer-panel-${id}`}
+        className={`${styles.colPanel} ${isOpen ? styles.colPanelOpen : ''}`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
 export default function Footer() {
+  const [openCol, setOpenCol] = useState(null);
+  const directWhatsAppUrl = buildWhatsAppUrl({ type: 'consultation' });
+
+  const toggleCol = (id) => {
+    setOpenCol((prev) => (prev === id ? null : id));
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const directWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
-
   return (
     <footer className={styles.footer} role="contentinfo">
-      {/* ── Top: Logo + Brand Philosophy ── */}
-      <div className={styles.top}>
-        <div className={styles.container}>
-          <div className={styles.brandRow}>
+      <div className={styles.container}>
+        {/* Top Row: Logo, tagline, Book private viewing */}
+        <div className={styles.top}>
+          <div className={styles.brandBlock}>
             <Link to="/" className={styles.logoLink} aria-label="Carats by Grace — Home">
               <BrandLogo variant="light" height={48} />
             </Link>
             <p className={styles.tagline}>
-              Beyond the Ordinary. Born to be Distinctive.
+              Certified grown diamond fine jewellery from Mahanagar, Lucknow.
             </p>
           </div>
+          <a
+            href={directWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.topCta}
+          >
+            Book private viewing
+          </a>
         </div>
-      </div>
 
-      {/* ── Gold divider ── */}
-      <hr className={styles.divider} aria-hidden="true" />
-
-      {/* ── Link grid ── */}
-      <div className={styles.grid}>
-        <div className={styles.container}>
-          <div className={styles.cols}>
-            {/* Col 1: Fine Jewellery */}
-            <div className={styles.col}>
-              <h3 className={styles.colHeading}>Fine Jewellery</h3>
-              <ul className={styles.linkList}>
-                <li><Link to="/collections" className={styles.footerLink}>All Collections</Link></li>
-                <li><Link to="/collections/rings" className={styles.footerLink}>Rings & Solitaires</Link></li>
-                <li><Link to="/collections/rings" className={styles.footerLink}>Engagement Rings</Link></li>
-                <li><Link to="/collections/earrings" className={styles.footerLink}>Earrings & Studs</Link></li>
-                <li><Link to="/collections/necklaces" className={styles.footerLink}>Necklaces & Chokers</Link></li>
-                <li><Link to="/collections/pendants" className={styles.footerLink}>Pendants</Link></li>
-                <li><Link to="/collections/bracelets" className={styles.footerLink}>Bracelets & Cuffs</Link></li>
-              </ul>
-            </div>
-
-            {/* Col 2: The Atelier & Policies */}
-            <div className={styles.col}>
-              <h3 className={styles.colHeading}>The Atelier</h3>
-              <ul className={styles.linkList}>
-                <li><Link to="/atelier" className={styles.footerLink} style={{ color: 'var(--gold)' }}>3D Walkable Diamond Atelier →</Link></li>
-                <li><Link to="/about" className={styles.footerLink}>About Us & Founders</Link></li>
-                <li><Link to="/exclusive-designs" className={styles.footerLink}>Designs That Never Repeat</Link></li>
-                <li><Link to="/exclusive-collection" className={styles.footerLink}>The Exclusive Collection</Link></li>
-                <li><Link to="/grown-diamonds" className={styles.footerLink}>The Art of Grown Diamonds</Link></li>
-                <li><Link to="/craftsmanship" className={styles.footerLink}>Craftsmanship & Standards</Link></li>
-                <li><Link to="/purchase-policy" className={styles.footerLink}>Purchase Policy (Exchange & Buy Back)</Link></li>
-                <li><Link to="/terms-and-conditions" className={styles.footerLink}>Terms & Conditions</Link></li>
-              </ul>
-            </div>
-
-            {/* Col 3: Showroom & Concierge */}
-            <div className={styles.col}>
-              <h3 className={styles.colHeading}>Showroom & Concierge</h3>
-              <ul className={styles.linkList}>
-                <li style={{ display: 'flex', gap: 8, alignItems: 'flex-start', color: 'rgba(250, 246, 241, 0.8)', fontSize: '0.86rem', lineHeight: 1.5 }}>
-                  <MapPin size={16} style={{ flexShrink: 0, marginTop: 3, color: 'var(--gold)' }} />
-                  <span>{SHOWROOM_ADDRESS}</span>
-                </li>
-                <li style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 4 }}>
-                  <Phone size={14} style={{ color: 'var(--gold)' }} />
-                  <a href={`tel:${SHOWROOM_PHONE.replace(/\s+/g, '')}`} className={styles.footerLink}>
-                    {SHOWROOM_PHONE}
-                  </a>
-                </li>
-                <li style={{ fontSize: '0.78rem', color: 'rgba(250, 246, 241, 0.65)', marginTop: 4 }}>
-                  Hours: {SHOWROOM_HOURS}
-                </li>
-                <li style={{ marginTop: 8 }}>
-                  <Link to="/contact" className={styles.footerLink} style={{ color: 'var(--gold)' }}>
-                    Book Private Consultation →
+        {/* Four Columns (Accordions on mobile) */}
+        <div className={styles.grid}>
+          <FooterColumn id="shop" title="Shop" openId={openCol} onToggle={toggleCol}>
+            <ul className={styles.linkList}>
+              {SHOP_LINKS.map((item) => (
+                <li key={item.label}>
+                  <Link to={item.to} className={styles.footerLink}>
+                    {item.label}
                   </Link>
                 </li>
-                <li style={{ marginTop: 4 }}>
-                  <a
-                    href={GOOGLE_MAPS_LINK}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.footerLink}
-                    style={{ color: 'rgba(250, 246, 241, 0.75)', textDecoration: 'underline' }}
-                  >
-                    View on Google Maps ↗
-                  </a>
+              ))}
+            </ul>
+          </FooterColumn>
+
+          <FooterColumn id="house" title="The House" openId={openCol} onToggle={toggleCol}>
+            <ul className={styles.linkList}>
+              {HOUSE_LINKS.map((item) => (
+                <li key={item.label}>
+                  <Link to={item.to} className={styles.footerLink}>
+                    {item.label}
+                  </Link>
                 </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
+          </FooterColumn>
 
-            {/* Col 4: Private Consultation */}
-            <div className={styles.col}>
-              <h3 className={styles.colHeading}>Private Experience</h3>
-              <p style={{ fontSize: '0.84rem', color: 'rgba(250, 246, 241, 0.75)', lineHeight: 1.6, margin: '0 0 16px' }}>
-                Every diamond deserves an intentional journey. Connect directly with our founding gemologists on WhatsApp or schedule an atelier viewing in Mahanagar, Lucknow.
-              </p>
-              <a
-                href={directWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 8,
-                  background: 'var(--gold)',
-                  color: '#17120F',
-                  padding: '10px 18px',
-                  borderRadius: 2,
-                  fontSize: '0.74rem',
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                }}
-              >
-                <MessageCircle size={16} />
-                <span>WhatsApp Atelier</span>
-              </a>
-              <div style={{ marginTop: 20 }}>
-              </div>
-            </div>
-          </div>
+          <FooterColumn id="visit" title="Visit" openId={openCol} onToggle={toggleCol}>
+            <ul className={styles.visitList}>
+              <li className={styles.visitItem}>
+                <MapPin size={16} aria-hidden="true" className={styles.visitIcon} />
+                <span>{SHOWROOM_ADDRESS}</span>
+              </li>
+              <li className={styles.visitItem}>
+                <Clock size={16} aria-hidden="true" className={styles.visitIcon} />
+                <span>{SHOWROOM_HOURS}</span>
+              </li>
+              <li className={styles.visitItem}>
+                <Phone size={16} aria-hidden="true" className={styles.visitIcon} />
+                <a
+                  href={`tel:${SHOWROOM_PHONE.replace(/\s+/g, '')}`}
+                  className={styles.footerLink}
+                >
+                  {SHOWROOM_PHONE}
+                </a>
+              </li>
+              <li className={styles.visitItem}>
+                <MessageCircle size={16} aria-hidden="true" className={styles.visitIcon} />
+                <a
+                  href={directWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.footerLink}
+                >
+                  WhatsApp Concierge
+                </a>
+              </li>
+              <li className={styles.visitMapRow}>
+                <a
+                  href={GOOGLE_MAPS_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.mapLink}
+                >
+                  Get directions on Google Maps
+                </a>
+              </li>
+            </ul>
+          </FooterColumn>
+
+          <FooterColumn id="policies" title="Policies" openId={openCol} onToggle={toggleCol}>
+            <ul className={styles.linkList}>
+              {POLICY_LINKS.map((item) => (
+                <li key={item.label}>
+                  <Link to={item.to} className={styles.footerLink}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </FooterColumn>
         </div>
-      </div>
 
-      {/* ── Bottom strip ── */}
-      <div className={styles.bottom}>
-        <div className={styles.container}>
-          <div className={styles.bottomRow}>
-            {/* Social */}
-            <div className={styles.socials}>
-              <a
-                href={INSTAGRAM_LINK}
-                className={styles.socialLink}
-                aria-label="Instagram"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Instagram size={20} strokeWidth={1.5} />
-              </a>
-              <a
-                href={directWhatsAppUrl}
-                className={styles.socialLink}
-                aria-label="WhatsApp Concierge"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle size={20} strokeWidth={1.5} />
-              </a>
-            </div>
+        {/* Bottom Bar */}
+        <div className={styles.bottom}>
+          <p className={styles.copyright}>
+            © {new Date().getFullYear()} Carats by Grace. All rights reserved.
+          </p>
 
-            {/* Atelier credentials */}
-            <p className={styles.payments} aria-label="Atelier Credentials">
-              100% Certified Grown Diamonds · IGI Certified · BIS 750 Hallmarked · No E-commerce (Direct WhatsApp Ordering)
-            </p>
-
-            {/* Back to top */}
-            <button className={styles.backToTop} onClick={scrollToTop} aria-label="Back to top">
-              <ArrowUp size={16} strokeWidth={1.5} />
+          <div className={styles.legalLinks}>
+            <Link to="/purchase-policy" className={styles.bottomLink}>
+              Exchange Policy
+            </Link>
+            <Link to="/terms-and-conditions" className={styles.bottomLink}>
+              Terms
+            </Link>
+            <a
+              href={INSTAGRAM_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.iconAction}
+              aria-label="Follow Carats by Grace on Instagram"
+            >
+              <Instagram size={18} strokeWidth={1.6} aria-hidden="true" />
+              <span>Instagram</span>
+            </a>
+            <button
+              type="button"
+              className={styles.backToTop}
+              onClick={scrollToTop}
+              aria-label="Back to top"
+            >
+              <ArrowUp size={18} strokeWidth={1.6} aria-hidden="true" />
             </button>
-          </div>
-
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12, marginTop: 12 }}>
-            <p className={styles.legal} style={{ margin: 0 }}>
-              © {new Date().getFullYear()} Carats by Grace. All rights reserved. Mahanagar, Lucknow.
-            </p>
-            <div style={{ display: 'flex', gap: 16, fontSize: '0.74rem' }}>
-              <Link to="/purchase-policy" style={{ color: 'rgba(250, 246, 241, 0.65)', textDecoration: 'none' }}>
-                Purchase &amp; Exchange Policy
-              </Link>
-              <Link to="/terms-and-conditions" style={{ color: 'rgba(250, 246, 241, 0.65)', textDecoration: 'none' }}>
-                Terms &amp; Conditions
-              </Link>
-            </div>
           </div>
         </div>
       </div>

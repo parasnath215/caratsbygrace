@@ -2,77 +2,61 @@
 
 .floatWrap {
   position: fixed;
-  bottom: 28px;
-  right: 28px;
-  z-index: 999;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
   display: flex;
   align-items: center;
   gap: 12px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.floatHidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
 }
 
 .floatBtn {
-  width: 58px;
-  height: 58px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #133D2A 0%, #1A5238 100%);
+  background: #133D2A;
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid rgba(198, 161, 91, 0.65);
-  box-shadow: 0 8px 24px rgba(19, 61, 42, 0.45);
-  transition: all 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  border: 1px solid rgba(198, 161, 91, 0.7);
+  box-shadow: 0 8px 24px rgba(19, 61, 42, 0.35);
+  transition: background 240ms ease, transform 240ms ease;
   text-decoration: none;
-  position: relative;
 }
 
 .floatBtn:hover {
-  background: linear-gradient(135deg, #194D35 0%, #226445 100%);
-  border-color: var(--gold, #C6A15B);
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 12px 30px rgba(19, 61, 42, 0.6);
+  background: #1B543A;
+  transform: translateY(-2px);
 }
 
-.pulseRing {
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid rgba(198, 161, 91, 0.5);
-  opacity: 0.6;
-  animation: pulse 2.2s infinite ease-out;
-  pointer-events: none;
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.8;
-  }
-  70% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.4);
-    opacity: 0;
-  }
+.floatBtn:focus-visible {
+  outline: 2px solid #C6A15B;
+  outline-offset: 3px;
 }
 
 .tooltip {
-  background: #17120F;
+  background: #141110;
   color: #FAF6F1;
-  padding: 8px 14px;
-  border-radius: 4px;
+  padding: 8px 12px;
+  border-radius: 2px;
   font-family: var(--font-sans, "Jost", sans-serif);
-  font-size: 0.76rem;
-  letter-spacing: 0.08em;
+  font-size: 0.8125rem;
   white-space: nowrap;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
   pointer-events: none;
   opacity: 0;
-  transform: translateX(8px);
-  transition: all 0.25s ease;
-  border: 1px solid rgba(198, 161, 91, 0.25);
+  transform: translateX(6px);
+  transition: opacity 200ms ease, transform 200ms ease;
+  border: 1px solid rgba(198, 161, 91, 0.3);
 }
 
 .floatWrap:hover .tooltip {
@@ -82,14 +66,22 @@
 
 @media (max-width: 768px) {
   .floatWrap {
-    bottom: 20px;
-    right: 20px;
+    bottom: 16px;
+    right: 16px;
   }
   .floatBtn {
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
   }
   .tooltip {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatWrap,
+  .floatBtn,
+  .tooltip {
+    transition: none;
   }
 }

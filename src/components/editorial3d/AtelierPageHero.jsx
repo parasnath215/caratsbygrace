@@ -130,13 +130,6 @@ export default function AtelierPageHero({
 
           <div className="aph-actions">
             {rightSlot}
-            {showAtelierCta && (
-              <Link to={atelierHref} className="ed-pill-btn ed-pill-btn-gold">
-                <Sparkles size={14} />
-                Walk 3D Atelier
-                <ArrowRight size={14} />
-              </Link>
-            )}
           </div>
         </div>
       </div>

@@ -1,36 +1,62 @@
 // src/components/layout/Header.jsx
-// Carats by Grace — Luxury Two-Tier Global Header
-// Top Bar: Logo (Left) · Pill Search Bar with Camera & Mic (Center) · 5 Luxury Action Icons (Right)
-// Bottom Bar: Category / Navigation row with delicate micro-icons matching reference aesthetic
+// Carats by Grace — Single-Row Sticky Header (80px -> 64px on scroll)
+// Desktop: Logo left · Centered nav · Search icon + Book a visit right
+// Mobile: Menu left · Centered logo · Search icon right · Full-screen drawer
 
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import {
-  Search,
-  Gem,
-  Store, Menu,
-  X,
-  ChevronDown,
-  MessageCircle,
-} from 'lucide-react';
-import { useWishlist } from '../../context/WishlistContext';
+import { Link, useLocation } from 'react-router-dom';
+import { Search, Menu, X, ChevronDown, MessageCircle } from 'lucide-react';
 import { useUI } from '../../context/UIContext';
 import BrandLogo from '../ui/BrandLogo';
-import AnnouncementBar from './AnnouncementBar';
-import { buildWhatsAppUrl, SHOWROOM_PHONE } from '../../utils/whatsapp';
+import { buildWhatsAppUrl } from '../../utils/whatsapp';
 import styles from './Header.module.css';
 
+const NAV_ITEMS = [
+  { label: 'Collections', href: '/collections', mega: true },
+  { label: 'Exclusive', href: '/exclusive-collection' },
+  { label: 'Craftsmanship', href: '/craftsmanship' },
+  { label: 'About', href: '/about' },
+];
+
+const MEGA_DATA = {
+  Shop: [
+    { name: 'All Jewellery', href: '/collections' },
+    { name: 'Rings', href: '/collections/rings' },
+    { name: 'Bangles', href: '/collections/bangles' },
+    { name: 'Bracelets', href: '/collections/bracelets' },
+    { name: 'Earrings', href: '/collections/earrings' },
+    { name: 'Necklaces', href: '/collections/necklaces' },
+    { name: 'Pendants', href: '/collections/pendants' },
+  ],
+  Collections: [
+    { name: 'One-of-One Archive', href: '/exclusive-designs' },
+    { name: 'The Empress', href: '/collections/the-empress' },
+    { name: 'The Nocturne Edit', href: '/collections/the-nocturne-edit' },
+    { name: 'Solitaire Essentials', href: '/collections/solitaire-essentials' },
+  ],
+  'The House': [
+    { name: 'About Carats by Grace', href: '/about' },
+    { name: 'Grown Diamonds', href: '/grown-diamonds' },
+    { name: 'Craftsmanship', href: '/craftsmanship' },
+    { name: 'Visit Mahanagar Showroom', href: '/contact' },
+  ],
+};
+
 export default function Header() {
-  const { items: wishlistItems } = useWishlist();
   const { toggleSearch } = useUI();
-  const navigate = useNavigate();
   const location = useLocation();
 
+  const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState(null);
 
-  const wishlistCount = wishlistItems?.length ?? 0;
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
@@ -39,200 +65,110 @@ export default function Header() {
     };
   }, [mobileOpen]);
 
-  // Close menus on route change
   useEffect(() => {
     setMegaOpen(false);
     setMobileOpen(false);
   }, [location.pathname]);
 
-  // Carats by Grace navigation items (clean minimalist menu items without icons)
-  const navItems = [
-    { label: 'Home', href: '/' },
-    { label: '3D Atelier', href: '/atelier', badge: '3D', isHighlight: true },
-    { label: 'Exclusive Collection', href: '/exclusive-collection', badge: '1-OF-1', isHighlight: true },
-    { label: 'Collections', href: '/collections', mega: true },
-    { label: 'Craftsmanship', href: '/craftsmanship' },
-    { label: 'About Us', href: '/about' },
-  ];
-
-  const megaData = {
-    'By Category': [
-      { name: 'Rings & Solitaires', href: '/collections/rings' },
-      { name: 'Engagement Rings', href: '/collections/rings' },
-      { name: 'Earrings & Studs', href: '/collections/earrings' },
-      { name: 'Necklaces & Chokers', href: '/collections/necklaces' },
-      { name: 'Pendants', href: '/collections/pendants' },
-      { name: 'Bracelets & Cuffs', href: '/collections/bracelets' },
-      { name: 'Bangles', href: '/collections/bangles' },
-    ],
-    'Signature Lines': [
-      { name: 'Exclusive Designs (Never Repeat)', href: '/exclusive-designs' },
-      { name: 'The Empress Collection', href: '/collections/the-empress' },
-      { name: 'Solitaire Essentials', href: '/collections/solitaire-essentials' },
-      { name: 'The Nocturne Edit', href: '/collections/the-nocturne-edit' },
-    ],
-    'The Atelier': [
-      { name: 'Our Story & Founders', href: '/about' },
-      { name: 'The Art of Grown Diamonds', href: '/grown-diamonds' },
-      { name: 'IGI Quality Commitment', href: '/grown-diamonds#4cs' },
-      { name: 'Lucknow Showroom Visit', href: '/contact' },
-    ],
-  };
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMegaOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const directWhatsAppUrl = buildWhatsAppUrl({ type: 'general' });
 
   return (
-    <header className={styles.headerWrapper} onMouseLeave={() => setMegaOpen(false)}>
-      {/* ── Top Announcement Bar with Dismiss Cross Button ── */}
-      {/* <AnnouncementBar /> — Hidden for now */}
+    <header
+      className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}
+      onMouseLeave={() => setMegaOpen(false)}
+    >
+      <div className={styles.inner}>
+        {/* Mobile Menu Trigger (Left on mobile) */}
+        <button
+          type="button"
+          className={styles.mobileMenuBtn}
+          onClick={() => setMobileOpen(true)}
+          aria-label="Open navigation menu"
+          aria-expanded={mobileOpen}
+        >
+          <Menu size={22} strokeWidth={1.6} aria-hidden="true" />
+        </button>
 
-      {/* ============================================================
-          ROW 1: MAIN HEADER
-          Logo (Left) · Wide Pill Search (Center) · 5 Action Icons (Right)
-          ============================================================ */}
-      <div className={styles.topBar}>
-        <div className={styles.topBarInner}>
-          {/* Mobile Menu Trigger */}
-          <button
-            className={styles.mobileBurger}
-            onClick={() => setMobileOpen(true)}
-            aria-label="Open navigation menu"
-            type="button"
-          >
-            <Menu size={22} strokeWidth={1.5} />
-          </button>
-
-          {/* Left: Brand Logo */}
-          <div className={styles.logoCol}>
-            <Link to="/" className={styles.logoLink} aria-label="Carats by Grace — Home">
-              <BrandLogo height={44} variant="dark" />
-            </Link>
-          </div>
-
-          {/* Center: Luxury Pill Search Bar */}
-          <div
-            className={styles.searchPill}
-            onClick={toggleSearch}
-            role="search"
-            aria-label="Search fine jewellery and grown diamonds"
-            title="Click to search rings, solitaires, jewellery..."
-          >
-            <div className={styles.searchPillLeft}>
-              <Search size={18} strokeWidth={1.6} className={styles.searchPillIcon} />
-              <span className={styles.searchPlaceholder}>
-                Search for engagement rings, solitaires, fine jewellery...
-              </span>
-            </div>
-
-            </div>
-
-          {/* Right: Action icons & guaranteed visible Book a Visit CTA */}
-          <div className={styles.actionIconsRow}>
-            {/* Mobile Search Icon (visible on <= 1024px) */}
-            <button
-              type="button"
-              className={styles.mobileSearchIconBtn}
-              onClick={toggleSearch}
-              aria-label="Search fine jewellery"
-              title="Search"
-            >
-              <Search size={18} strokeWidth={1.5} />
-            </button>
-
-            {/* 1. Grown Diamonds Icon */}
-            <Link
-              to="/grown-diamonds"
-              className={`${styles.actionIconBtn} ${styles.hideOnSmallMobile}`}
-              aria-label="The Art of Grown Diamonds"
-              title="Grown Diamonds"
-            >
-              <Gem size={19} strokeWidth={1.5} />
-            </Link>
-
-            {/* 2. Visit Atelier Icon (hidden on mobile <= 768px because 'Book a Visit' CTA is already right here) */}
-            <Link
-              to="/contact"
-              className={`${styles.actionIconBtn} ${styles.hideOnMobile}`}
-              aria-label="Visit Atelier · Mahanagar, Lucknow"
-              title="Visit Atelier"
-            >
-              <Store size={19} strokeWidth={1.5} />
-            </Link>
-
-            {/* 3. Contact WhatsApp Icon */}
-            <a
-              href={directWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.actionIconBtn}
-              aria-label="Contact Atelier on WhatsApp"
-              title="Contact WhatsApp"
-            >
-              <MessageCircle size={19} strokeWidth={1.5} />
-            </a>
-
-            {/* 4. Book a Visit CTA — Guaranteed 100% visible and never cut off */}
-            <Link
-              to="/contact"
-              className={styles.bookVisitBtn}
-              title="Book a Private Atelier Visit"
-            >
-              <span className={styles.bookVisitTextDesktop}>Book a Visit</span>
-              <span className={styles.bookVisitTextMobile}>Book Visit</span>
-            </Link>
-          </div>
+        {/* Logo (Left on desktop, Centered on mobile) */}
+        <div className={styles.logoCol}>
+          <Link to="/" className={styles.logoLink} aria-label="Carats by Grace — Home">
+            <BrandLogo height={scrolled ? 40 : 48} variant="dark" />
+          </Link>
         </div>
-      </div>
 
-      {/* ============================================================
-          ROW 2: SUB-NAVIGATION BAR (Clean Minimalist Menu Row)
-          ============================================================ */}
-      <nav className={styles.subNavBar} aria-label="Category and Collection Navigation">
-        <div className={styles.subNavInner}>
-          {navItems.map((item) => {
-            const isActive = location.pathname === item.href;
+        {/* Desktop Centered Navigation */}
+        <nav className={styles.nav} aria-label="Primary navigation">
+          {NAV_ITEMS.map((item) => {
+            const isActive =
+              location.pathname === item.href ||
+              (item.href !== '/' && location.pathname.startsWith(item.href));
 
             return (
               <div
                 key={item.label}
-                className={styles.subNavItem}
+                className={styles.navItem}
                 onMouseEnter={() => setMegaOpen(Boolean(item.mega))}
               >
                 <Link
                   to={item.href}
-                  className={`${styles.subNavLink} ${isActive ? styles.subNavLinkActive : ''}`}
+                  className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
                   aria-current={isActive ? 'page' : undefined}
                 >
                   <span>{item.label}</span>
-                  {item.badge && <span className={styles.subBadge}>{item.badge}</span>}
                   {item.mega && (
                     <ChevronDown
-                      size={12}
-                      strokeWidth={1.8}
-                      className={`${styles.subNavChevron} ${megaOpen ? styles.chevronRotated : ''}`}
+                      size={14}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                      className={`${styles.chevron} ${megaOpen ? styles.chevronOpen : ''}`}
                     />
                   )}
                 </Link>
               </div>
             );
           })}
-        </div>
-      </nav>
+        </nav>
 
-      {/* ============================================================
-          MEGA MENU (Opens under Collections)
-          ============================================================ */}
+        {/* Right Actions: Search icon + Book a visit */}
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.iconBtn}
+            onClick={toggleSearch}
+            aria-label="Open search"
+          >
+            <Search size={20} strokeWidth={1.6} aria-hidden="true" />
+          </button>
+
+          <Link to="/contact" className={styles.bookBtn}>
+            Book a visit
+          </Link>
+        </div>
+      </div>
+
+      {/* Desktop Mega Menu */}
       <div
         className={`${styles.mega} ${megaOpen ? styles.megaOpen : ''}`}
         onMouseEnter={() => setMegaOpen(true)}
         onMouseLeave={() => setMegaOpen(false)}
         role="region"
-        aria-label="Collections Submenu"
+        aria-label="Collections menu"
       >
         <div className={styles.megaInner}>
-          {Object.entries(megaData).map(([heading, items]) => (
-            <div className={styles.megaCol} key={heading}>
-              <h4 className={styles.megaHeading}>{heading}</h4>
+          {Object.entries(MEGA_DATA).map(([heading, items]) => (
+            <div key={heading}>
+              <h3 className={styles.megaHeading}>{heading}</h3>
               <ul className={styles.megaList}>
                 {items.map((it) => (
                   <li key={it.name}>
@@ -249,179 +185,134 @@ export default function Header() {
             </div>
           ))}
 
-          {/* Featured Editorial Preview */}
-          <div className={styles.megaEditorial}>
-            <span className={styles.megaEditorialTag}>Singular Masterpiece</span>
-            <Link
-              to="/exclusive-designs"
-              className={styles.megaImgWrap}
-              onClick={() => setMegaOpen(false)}
-            >
+          <Link
+            to="/exclusive-designs"
+            className={styles.megaFeature}
+            onClick={() => setMegaOpen(false)}
+          >
+            <div className={styles.megaFeatureMedia}>
               <img
                 src="/assets/model1/m1_8424_final.webp"
-                alt="Designs That Never Repeat preview"
+                alt="One-of-one diamond jewellery campaign"
                 loading="lazy"
+                width="320"
+                height="400"
               />
-            </Link>
-            <p className={styles.megaEditorialCaption}>
-              One design. One owner. Forever yours.
-            </p>
-            <Link
-              to="/exclusive-designs"
-              className={styles.megaEditorialBtn}
-              onClick={() => setMegaOpen(false)}
-            >
-              Discover Exclusive Creations →
-            </Link>
-          </div>
+            </div>
+            <span className={styles.megaFeatureLabel}>One-of-One Archive</span>
+          </Link>
         </div>
       </div>
 
-      {/* ============================================================
-          MOBILE DRAWER
-          ============================================================ */}
+      {/* Full-Screen Mobile Navigation Drawer */}
       <div
-        className={`${styles.mobileDrawer} ${mobileOpen ? styles.mobileDrawerOpen : ''}`}
+        className={`${styles.drawer} ${mobileOpen ? styles.drawerOpen : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
         aria-hidden={!mobileOpen}
       >
-        <div className={styles.mobileHeader}>
+        <div className={styles.drawerHeader}>
           <Link
             to="/"
             className={styles.logoLink}
             onClick={() => setMobileOpen(false)}
+            aria-label="Carats by Grace — Home"
           >
-            <BrandLogo height={34} variant="dark" />
+            <BrandLogo height={38} variant="dark" />
           </Link>
           <button
-            className={styles.mobileCloseBtn}
-            onClick={() => setMobileOpen(false)}
-            aria-label="Close menu"
             type="button"
+            className={styles.iconBtn}
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close navigation menu"
           >
-            <X size={22} strokeWidth={1.5} />
+            <X size={24} strokeWidth={1.6} aria-hidden="true" />
           </button>
         </div>
 
-        {/* Mobile Search Button */}
-        <div className={styles.mobileSearchWrap}>
-          <button
-            type="button"
-            className={styles.mobileSearchBtn}
-            onClick={() => {
-              setMobileOpen(false);
-              toggleSearch();
-            }}
-          >
-            <Search size={16} strokeWidth={1.6} />
-            <span>Search fine jewellery...</span>
-          </button>
-        </div>
-
-        <div className={styles.mobileLinks}>
-          <Link
-            className={styles.mobileLink}
-            to="/"
-            onClick={() => setMobileOpen(false)}
-          >
-            <span>Home</span>
-          </Link>
-
-          <Link
-            className={styles.mobileLink}
-            to="/atelier"
-            onClick={() => setMobileOpen(false)}
-          >
-            <span>3D Virtual Atelier</span>
-            <span className={styles.subBadge} style={{ marginLeft: 'auto' }}>3D</span>
-          </Link>
-
-          {/* Expandable Collections */}
-          <div className={styles.mobileAccordion}>
+        <nav className={styles.drawerNav} aria-label="Mobile menu">
+          <div className={styles.drawerGroup}>
             <button
-              className={styles.mobileAccordionTrigger}
-              onClick={() =>
-                setMobileGroup(mobileGroup === 'Collections' ? null : 'Collections')
-              }
               type="button"
+              className={styles.drawerAccordionBtn}
+              aria-expanded={mobileGroup === 'collections'}
+              onClick={() =>
+                setMobileGroup(mobileGroup === 'collections' ? null : 'collections')
+              }
             >
               <span>Collections</span>
               <ChevronDown
-                size={16}
-                style={{
-                  transform: mobileGroup === 'Collections' ? 'rotate(180deg)' : 'none',
-                  transition: 'transform 0.25s ease',
-                }}
+                size={18}
+                aria-hidden="true"
+                className={`${styles.chevron} ${
+                  mobileGroup === 'collections' ? styles.chevronOpen : ''
+                }`}
               />
             </button>
-            <div
-              className={styles.mobileSubList}
-              style={{ maxHeight: mobileGroup === 'Collections' ? 360 : 0 }}
-            >
-              <Link to="/collections" onClick={() => setMobileOpen(false)}>
-                All Jewellery
-              </Link>
-              <Link to="/collections/rings" onClick={() => setMobileOpen(false)}>
-                Rings & Solitaires
-              </Link>
-              <Link to="/collections/earrings" onClick={() => setMobileOpen(false)}>
-                Earrings & Studs
-              </Link>
-              <Link to="/collections/necklaces" onClick={() => setMobileOpen(false)}>
-                Necklaces & Chokers
-              </Link>
-              <Link to="/collections/pendants" onClick={() => setMobileOpen(false)}>
-                Pendants
-              </Link>
-              <Link to="/collections/bracelets" onClick={() => setMobileOpen(false)}>
-                Bracelets & Cuffs
-              </Link>
-            </div>
+            {mobileGroup === 'collections' && (
+              <div className={styles.drawerSubLinks}>
+                {MEGA_DATA.Shop.map((it) => (
+                  <Link
+                    key={it.name}
+                    to={it.href}
+                    className={styles.drawerSubLink}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {it.name}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
           <Link
-            className={styles.mobileLink}
             to="/exclusive-collection"
+            className={styles.drawerLink}
             onClick={() => setMobileOpen(false)}
           >
-            <span>Exclusive Collection</span>
-            <span className={styles.subBadge} style={{ marginLeft: 'auto' }}>1-OF-1</span>
+            Exclusive Collection
           </Link>
-
           <Link
-            className={styles.mobileLink}
             to="/craftsmanship"
+            className={styles.drawerLink}
             onClick={() => setMobileOpen(false)}
           >
-            <span>Craftsmanship</span>
+            Craftsmanship
           </Link>
-
           <Link
-            className={styles.mobileLink}
             to="/about"
+            className={styles.drawerLink}
             onClick={() => setMobileOpen(false)}
           >
-            <span>About Us</span>
+            About
           </Link>
-
           <Link
-            className={styles.mobileLink}
             to="/contact"
+            className={styles.drawerLink}
             onClick={() => setMobileOpen(false)}
           >
-            <span>Visit Atelier</span>
+            Visit Showroom
           </Link>
+        </nav>
 
-          <div style={{ marginTop: 'auto', paddingTop: 24, borderTop: '1px solid #ECE3D9' }}>
-            <a
-              href={directWhatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.mobileConciergeBtn}
-            >
-              <MessageCircle size={18} />
-              <span>Connect on WhatsApp</span>
-            </a>
-          </div>
+        <div className={styles.drawerFooter}>
+          <Link
+            to="/contact"
+            className={styles.drawerPrimaryBtn}
+            onClick={() => setMobileOpen(false)}
+          >
+            Book a visit
+          </Link>
+          <a
+            href={directWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.drawerSecondaryBtn}
+          >
+            <MessageCircle size={18} aria-hidden="true" />
+            <span>WhatsApp Concierge</span>
+          </a>
         </div>
       </div>
     </header>

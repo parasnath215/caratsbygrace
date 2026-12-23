@@ -1,20 +1,15 @@
 // src/pages/HomePage.jsx
-// Carats by Grace — Recreated Luxury Editorial Homepage
-// Cohesive alternating rhythm · Restrained 3D perspective banners · Zero clutter
+// Carats by Grace — Cohesive Editorial Homepage
+// Hero unchanged (scroll-linked 3D video opening); Sections 2–9 follow global 1280px/8px system
 
 import React, { useMemo, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Award,
-  Box,
-  CircleDollarSign,
-  ExternalLink,
+  ChevronLeft,
+  ChevronRight,
   MapPin,
-  MessageCircle,
   Phone,
-  RefreshCw,
-  ShieldCheck,
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { getStoredProducts } from '../data/products';
@@ -25,116 +20,157 @@ import {
   SHOWROOM_ADDRESS,
   SHOWROOM_PHONE,
 } from '../utils/whatsapp';
-import Tilt3DStage from '../components/home/Tilt3DStage';
+import ScrollReveal from '../components/ui/ScrollReveal';
 import styles from './HomePage.module.css';
 
+// Fixed unique product assignments so NO product appears in more than one section
+const BOTANICAL_IDS = ['cg-new-olive-leaf-ring', 'cg-new-petal-bypass-ring'];
+const ONE_OF_ONE_IDS = ['cg-new-dome-pave-bangle', 'cg-new-emerald-diamond-bracelet'];
+
+const CATEGORIES = [
+  { name: 'Rings', slug: 'rings', img: '/assets/categories/cat_rings.webp' },
+  { name: 'Bangles', slug: 'bangles', img: '/assets/categories/cat_bangles.webp' },
+  { name: 'Bracelets', slug: 'bracelets', img: '/assets/categories/cat_bracelets.webp' },
+  { name: 'Earrings', slug: 'earrings', img: '/assets/categories/cat_earrings.webp' },
+  { name: 'Necklaces', slug: 'necklaces', img: '/assets/categories/cat_necklaces.webp' },
+  { name: 'Pendants', slug: 'pendants', img: '/assets/categories/cat_pendants.webp' },
+];
+
 const FILTER_TABS = [
-  { key: 'all', label: 'All new pieces' },
+  { key: 'all', label: 'All' },
   { key: 'rings', label: 'Rings' },
   { key: 'bangles', label: 'Bangles' },
   { key: 'bracelets', label: 'Bracelets' },
   { key: 'earrings', label: 'Earrings' },
 ];
 
-const SILHOUETTES = [
-  { name: 'Rings', slug: 'rings', img: '/assets/model1/m1_8252_final.webp' },
-  { name: 'Bangles', slug: 'bangles', img: '/assets/model1/m1_8256_final.webp' },
-  { name: 'Bracelets', slug: 'bracelets', img: '/assets/model2/m2_8124.webp' },
-  { name: 'Earrings', slug: 'earrings', img: '/assets/model1/m1_8440_final.webp' },
-  { name: 'Necklaces', slug: 'necklaces', img: '/assets/model2/cg_jewellers8471.webp' },
-  { name: 'Pendants', slug: 'pendants', img: '/assets/model1/m1_8444_final.webp' },
+const PORTRAITS = [
+  { src: '/assets/model2/m2_8090.webp', caption: 'The Nocturne Edit', to: '/collections/the-nocturne-edit', cls: 'p1' },
+  { src: '/assets/model1/m1_8403_final.webp', caption: 'Evening Suites', to: '/collections/necklaces', cls: 'p2' },
+  { src: '/assets/model2/m2_8153.webp', caption: 'Sculpted Rings', to: '/collections/rings', cls: 'p3' },
+  { src: '/assets/model2/m2_8365.webp', caption: 'Emerald & Diamonds', to: '/collections/the-empress', cls: 'p4' },
+  { src: '/assets/model1/m1_8446_final.webp', caption: 'Bridal Layering', to: '/collections', cls: 'p5' },
 ];
 
-const LOOKBOOK_FRAMES = [
-  {
-    src: '/assets/model2/m2_8090.webp',
-    caption: 'The Nocturne Edit',
-    to: '/collections/the-nocturne-edit',
-    spanClass: 'lookA',
-  },
-  {
-    src: '/assets/model1/m1_8403_final.webp',
-    caption: 'Evenings in Rose & Gold',
-    to: '/collections/necklaces',
-    spanClass: 'lookB',
-  },
-  {
-    src: '/assets/model2/m2_8153.webp',
-    caption: 'Architectural Rings',
-    to: '/collections/rings',
-    spanClass: 'lookC',
-  },
-  {
-    src: '/assets/model2/m2_8365.webp',
-    caption: 'Emerald & Diamond Suites',
-    to: '/collections/the-empress',
-    spanClass: 'lookD',
-  },
-  {
-    src: '/assets/model1/m1_8446_final.webp',
-    caption: 'Signature Bridal Layering',
-    to: '/collections',
-    spanClass: 'lookE',
-  },
-];
-
-function StudioProductCard({ product }) {
+function ArrivalGalleryCard({ product }) {
   const images = product.images?.length ? product.images : [];
   const [angleIdx, setAngleIdx] = useState(0);
   const currentSrc = images[angleIdx] || images[0];
 
   return (
-    <Link
-      to={`/products/${product.slug}`}
-      className={styles.productCard}
+    <article
+      className={styles.arrivalCard}
       onMouseEnter={() => {
         if (images.length > 1) setAngleIdx(1);
       }}
       onMouseLeave={() => setAngleIdx(0)}
     >
-      <div className={styles.productMedia}>
+      <Link to={`/products/${product.slug}`} className={styles.arrivalMedia}>
         <img
           src={currentSrc}
           alt={product.name}
+          className={styles.arrivalImg}
+          loading="lazy"
+          decoding="async"
+          width="800"
+          height="1000"
+        />
+
+        {images.length > 1 && (
+          <span className={styles.arrivalViewsTag}>{images.length} views</span>
+        )}
+
+        {images.length > 1 && (
+          <div className={styles.arrivalBars} role="group" aria-label="Switch product angle">
+            {images.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                aria-label={`View angle ${idx + 1} of ${product.name}`}
+                aria-pressed={idx === angleIdx}
+                className={`${styles.arrivalBar} ${
+                  idx === angleIdx ? styles.arrivalBarActive : ''
+                }`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setAngleIdx(idx);
+                }}
+              />
+            ))}
+          </div>
+        )}
+      </Link>
+
+      <Link to={`/products/${product.slug}`} className={styles.arrivalBody}>
+        <span className={styles.arrivalEyebrow}>
+          {product.metal} · {product.diamondShape}
+        </span>
+        <h3 className={styles.arrivalTitle}>{product.name}</h3>
+        <span className={styles.arrivalAction}>
+          View piece
+          <ArrowRight size={15} strokeWidth={1.6} aria-hidden="true" />
+        </span>
+      </Link>
+    </article>
+  );
+}
+
+function ProductCard({ product, darkSurface = false }) {
+  const images = product.images?.length ? product.images : [];
+  const primary = images[0];
+  const secondary = images[1];
+
+  return (
+    <Link
+      to={`/products/${product.slug}`}
+      className={`${styles.cardLink} ${secondary ? styles.hasHover : ''}`}
+    >
+      <div className={`${styles.productMedia} ${darkSurface ? styles.productMediaDark : ''}`}>
+        <img
+          src={primary}
+          alt={product.name}
           className={styles.productImg}
           loading="lazy"
+          decoding="async"
+          width="800"
+          height="1000"
         />
-        {images.length > 1 && (
-          <>
-            <span className={styles.angleCountPill}>{images.length} angles</span>
-            <div className={styles.cardAngles}>
-              {images.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-label={`View angle ${idx + 1} of ${product.name}`}
-                  className={`${styles.cardAngleDot} ${
-                    idx === angleIdx ? styles.cardAngleDotActive : ''
-                  }`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setAngleIdx(idx);
-                  }}
-                />
-              ))}
-            </div>
-          </>
+        {secondary && (
+          <img
+            src={secondary}
+            alt=""
+            aria-hidden="true"
+            className={styles.productImgHover}
+            loading="lazy"
+            decoding="async"
+            width="800"
+            height="1000"
+          />
         )}
       </div>
 
-      <div className={styles.productInfo}>
-        <h3 className={styles.productName}>{product.name}</h3>
-        <p className={styles.productMeta}>
-          {product.metal} · {product.diamondShape}
-        </p>
+      <div className={styles.cardCaption}>
+        <h3 className={`${styles.cardTitle} ${darkSurface ? styles.cardTitleLight : ''}`}>
+          {product.name}
+        </h3>
+        <div className={styles.cardMetaRow}>
+          <p className={`${styles.cardMeta} ${darkSurface ? styles.cardMetaLight : ''}`}>
+            {product.metal} · {product.diamondShape}
+          </p>
+          {images.length > 1 && (
+            <span className={`${styles.angleCount} ${darkSurface ? styles.angleCountLight : ''}`}>
+              {images.length} views
+            </span>
+          )}
+        </div>
       </div>
     </Link>
   );
 }
 
 export default function HomePage() {
-  useDocumentTitle('Carats by Grace — Grown Diamond Fine Jewellery Atelier');
+  useDocumentTitle('Carats by Grace — Grown Diamond Fine Jewellery');
 
   const catalog = useMemo(() => getStoredProducts(), []);
   const newStudioProducts = useMemo(
@@ -142,14 +178,81 @@ export default function HomePage() {
     [catalog]
   );
 
-  const multiAngleProducts = useMemo(
-    () => newStudioProducts.filter((p) => (p.images?.length || 0) > 1),
-    [newStudioProducts]
+  // Strict non-overlapping pools
+  const reservedIds = useMemo(
+    () => new Set([...BOTANICAL_IDS, ...ONE_OF_ONE_IDS]),
+    []
+  );
+
+  const arrivalsPool = useMemo(
+    () => newStudioProducts.filter((p) => !reservedIds.has(p.id)),
+    [newStudioProducts, reservedIds]
+  );
+
+  const botanicalProducts = useMemo(
+    () => BOTANICAL_IDS.map((id) => catalog.find((p) => p.id === id)).filter(Boolean),
+    [catalog]
+  );
+
+  const oneOfOneProducts = useMemo(
+    () =>
+      ONE_OF_ONE_IDS.map((id) =>
+        catalog.find((p) => p.id === id && p.isOneOfOne)
+      ).filter(Boolean),
+    [catalog]
   );
 
   const [activeFilter, setActiveFilter] = useState('all');
-  const [selectedInspectIdx, setSelectedInspectIdx] = useState(0);
-  const [inspectAngleIdx, setInspectAngleIdx] = useState(0);
+  const arrivalsRowRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  const tabCounts = useMemo(() => {
+    const counts = { all: arrivalsPool.length };
+    arrivalsPool.forEach((p) => {
+      counts[p.category] = (counts[p.category] || 0) + 1;
+    });
+    return counts;
+  }, [arrivalsPool]);
+
+  const visibleArrivals = useMemo(() => {
+    return activeFilter === 'all'
+      ? arrivalsPool
+      : arrivalsPool.filter((p) => p.category === activeFilter);
+  }, [activeFilter, arrivalsPool]);
+
+  const updateScrollControls = () => {
+    const el = arrivalsRowRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft < maxScroll - 4);
+    setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, el.scrollLeft / maxScroll)) : 1);
+  };
+
+  useEffect(() => {
+    const el = arrivalsRowRef.current;
+    if (!el) return undefined;
+    el.scrollLeft = 0;
+    const id = requestAnimationFrame(updateScrollControls);
+    const onResize = () => updateScrollControls();
+    window.addEventListener('resize', onResize);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [activeFilter, visibleArrivals.length]);
+
+  const scrollArrivals = (dir) => {
+    const el = arrivalsRowRef.current;
+    if (!el) return;
+    const slide = el.querySelector(`.${styles.arrivalsSlide}`);
+    const step = slide ? slide.getBoundingClientRect().width + 24 : Math.round(el.clientWidth * 0.72);
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  // Hero state & scroll-linked 3D choreography (unchanged)
   const [isMobileHero, setIsMobileHero] = useState(() =>
     typeof window !== 'undefined' ? window.matchMedia('(max-width: 760px)').matches : false
   );
@@ -159,7 +262,6 @@ export default function HomePage() {
       : false
   );
 
-  // Scroll-linked 3D hero refs (updated directly via rAF for 60fps smoothness)
   const heroTrackRef = useRef(null);
   const heroBgRef = useRef(null);
   const heroScrimRef = useRef(null);
@@ -203,7 +305,6 @@ export default function HomePage() {
       const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
       const p = Math.max(0, Math.min(1, -rect.top / scrollable));
 
-      // Background subtle 3D zoom-back + scrim deepen
       if (heroBgRef.current) {
         const bgScale = 1 + p * 0.065;
         heroBgRef.current.style.transform = `translate3d(0, 0, 0) scale(${bgScale.toFixed(4)})`;
@@ -211,46 +312,34 @@ export default function HomePage() {
       if (heroScrimRef.current) {
         heroScrimRef.current.style.opacity = (seg(p, 0.04, 0.56) * 0.82).toFixed(3);
       }
-
-      // Scroll cue fades out right away
       if (heroCueRef.current) {
         const cueOut = seg(p, 0.0, 0.14);
         heroCueRef.current.style.opacity = (1 - cueOut).toFixed(3);
         heroCueRef.current.style.transform = `translate(-50%, ${(cueOut * 16).toFixed(1)}px)`;
       }
-
-      // Kicker enters from the left in 3D
       if (heroKickerRef.current) {
         const t = seg(p, 0.08, 0.42);
         const inv = 1 - t;
         heroKickerRef.current.style.opacity = t.toFixed(3);
         heroKickerRef.current.style.transform = `translate3d(${(-inv * 90).toFixed(1)}px, 0, ${(-inv * 110).toFixed(1)}px) rotateY(${(inv * 22).toFixed(2)}deg)`;
       }
-
-      // Main headline swings in powerfully from the left in 3D
       if (heroTitleRef.current) {
         const t = seg(p, 0.16, 0.54);
         const inv = 1 - t;
         heroTitleRef.current.style.opacity = t.toFixed(3);
         heroTitleRef.current.style.transform = `translate3d(${(-inv * 150).toFixed(1)}px, 0, ${(-inv * 180).toFixed(1)}px) rotateY(${(inv * 28).toFixed(2)}deg)`;
       }
-
-      // Champagne hairline expands from center
       if (heroRuleRef.current) {
         const t = seg(p, 0.34, 0.66);
         heroRuleRef.current.style.opacity = t.toFixed(3);
         heroRuleRef.current.style.transform = `scaleX(${t.toFixed(3)})`;
       }
-
-      // Subtitle swings in from the right in 3D
       if (heroSubRef.current) {
         const t = seg(p, 0.28, 0.64);
         const inv = 1 - t;
         heroSubRef.current.style.opacity = t.toFixed(3);
         heroSubRef.current.style.transform = `translate3d(${(inv * 150).toFixed(1)}px, 0, ${(-inv * 180).toFixed(1)}px) rotateY(${(-inv * 28).toFixed(2)}deg)`;
       }
-
-      // Action buttons tilt up forward in 3D and become clickable once revealed
       if (heroCtasRef.current) {
         const t = seg(p, 0.44, 0.78);
         const inv = 1 - t;
@@ -274,39 +363,10 @@ export default function HomePage() {
     };
   }, [reduceMotion]);
 
-  const filteredProducts = useMemo(() => {
-    if (activeFilter === 'all') return newStudioProducts;
-    return newStudioProducts.filter((p) => p.category === activeFilter);
-  }, [activeFilter, newStudioProducts]);
-
-  const duoRingA = catalog.find((p) => p.id === 'cg-new-olive-leaf-ring') || newStudioProducts[0];
-  const duoRingB = catalog.find((p) => p.id === 'cg-new-petal-bypass-ring') || newStudioProducts[1];
-
-  const vaultPieceA =
-    catalog.find((p) => p.id === 'cg-new-marquise-toi-et-moi-ring') || newStudioProducts[0];
-  const vaultPieceB =
-    catalog.find((p) => p.id === 'cg-new-emerald-diamond-bracelet') || newStudioProducts[1];
-
-  const atelierCardA =
-    catalog.find((p) => p.id === 'cg-new-dome-pave-bangle') || newStudioProducts[0];
-  const atelierCardB =
-    catalog.find((p) => p.id === 'cg-new-emerald-diamond-bracelet') || newStudioProducts[1];
-  const atelierCardC =
-    catalog.find((p) => p.id === 'cg-new-pear-floral-studs') || newStudioProducts[2];
-
-  const activeInspect = multiAngleProducts[selectedInspectIdx] || multiAngleProducts[0];
-  const activeInspectImages = activeInspect?.images || [];
-
-  const handleSelectInspect = (idx) => {
-    setSelectedInspectIdx(idx);
-    setInspectAngleIdx(0);
-  };
-
   return (
     <main className={styles.page}>
       {/* ============================================================
-          1. HERO — FULL-BLEED VIDEO WITH SCROLL-LINKED 3D TEXT REVEAL
-          (Pure video on load; no product card; text enters in 3D on scroll)
+          1. HERO (Unchanged)
           ============================================================ */}
       <section
         ref={heroTrackRef}
@@ -318,7 +378,7 @@ export default function HomePage() {
             {reduceMotion ? (
               <img
                 src={isMobileHero ? HERO_ASSETS.posterMobile : HERO_ASSETS.posterDesktop}
-                alt="Carats by Grace fine grown diamond jewellery"
+                alt="Carats by Grace grown diamond fine jewellery"
                 className={styles.heroBgImg}
               />
             ) : (
@@ -357,20 +417,19 @@ export default function HomePage() {
               className={`${styles.heroSub} ${styles.heroAnimItem}`}
             >
               Discover our newest studio release of IGI-certified grown diamond
-              rings, hinged bangles, bracelets, and floral studs — captured from
-              every angle and crafted in BIS-hallmarked 18KT gold.
+              rings, hinged bangles, bracelets, and floral studs — crafted in
+              BIS-hallmarked 18KT gold.
             </p>
             <div
               ref={heroCtasRef}
               className={`${styles.heroCtas} ${styles.heroAnimItem}`}
             >
-              <a href="#new-release" className={styles.btnGold}>
+              <a href="#new-arrivals" className={styles.btnPrimaryLight}>
                 Explore the new edit
-                <ArrowRight size={16} />
+                <ArrowRight size={16} aria-hidden="true" />
               </a>
-              <Link to="/atelier" className={styles.btnGhostLight}>
-                <Box size={16} />
-                Enter 3D Atelier
+              <Link to="/contact" className={styles.btnSecondaryLight}>
+                Book a visit
               </Link>
             </div>
           </div>
@@ -383,491 +442,318 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
-          2. NEW STUDIO ARRIVALS (All 13 Grouped New Creations)
+          2. EXPLORE BY CATEGORY (Ivory)
+          ============================================================ */}
+      <section className={`${styles.section} ${styles.ivory}`} aria-labelledby="cat-heading">
+        <div className={styles.container}>
+          <ScrollReveal className={styles.sectionHeader}>
+            <div className={styles.headerText}>
+              <p className={styles.eyebrow}>Categories</p>
+              <h2 id="cat-heading" className={styles.h2}>Explore by category</h2>
+              <p className={styles.body}>
+                Six core silhouettes, crafted in hallmarked 18KT gold with certified grown diamonds.
+              </p>
+            </div>
+            <Link to="/collections" className={`${styles.textLink} ${styles.headerAction}`}>
+              View all jewellery
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </ScrollReveal>
+
+          <div className={styles.categoryGrid}>
+            {CATEGORIES.map((cat, idx) => (
+              <ScrollReveal key={cat.slug} delay={idx * 80}>
+                <Link to={`/collections/${cat.slug}`} className={styles.cardLink}>
+                  <div className={styles.categoryMedia}>
+                    <img
+                      src={cat.img}
+                      alt={`${cat.name} fine diamond jewellery`}
+                      loading="lazy"
+                      decoding="async"
+                      width="600"
+                      height="800"
+                    />
+                  </div>
+                  <div className={styles.cardCaption}>
+                    <h3 className={`${styles.cardTitle} ${styles.categoryLabel}`}>{cat.name}</h3>
+                  </div>
+                </Link>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          3. NEW ARRIVALS (White, editorial gallery carousel)
           ============================================================ */}
       <section
-        id="new-release"
-        className={`${styles.section} ${styles.sectionIvory}`}
+        id="new-arrivals"
+        className={`${styles.section} ${styles.white}`}
+        aria-labelledby="arrivals-heading"
       >
-        <div className={styles.wrap}>
-          <div className={styles.sectionHeadRow}>
-            <div>
-              <span className={styles.kicker}>Atelier release</span>
-              <h2 className={styles.heading}>New studio arrivals</h2>
-              <p className={styles.lead}>
-                Thirteen newly photographed creations, with multi-angle studio
-                views grouped directly inside each piece.
+        <div className={styles.container}>
+          <ScrollReveal className={styles.sectionHeader}>
+            <div className={styles.headerText}>
+              <p className={styles.eyebrow}>Latest release</p>
+              <h2 id="arrivals-heading" className={styles.h2}>New arrivals</h2>
+              <p className={styles.body}>
+                Nine newly photographed pieces in hallmarked 18KT gold. Scroll across or switch angles inside any card.
               </p>
             </div>
-            <Link to="/collections" className={styles.btnOutline}>
+            <div className={styles.rowControls}>
+              <span className={styles.arrivalCounter} aria-live="polite">
+                {String(visibleArrivals.length).padStart(2, '0')} pieces
+              </span>
+              <button
+                type="button"
+                className={styles.scrollBtn}
+                onClick={() => scrollArrivals(-1)}
+                disabled={!canScrollLeft}
+                aria-label="Scroll new arrivals left"
+              >
+                <ChevronLeft size={20} strokeWidth={1.6} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className={styles.scrollBtn}
+                onClick={() => scrollArrivals(1)}
+                disabled={!canScrollRight}
+                aria-label="Scroll new arrivals right"
+              >
+                <ChevronRight size={20} strokeWidth={1.6} aria-hidden="true" />
+              </button>
+            </div>
+          </ScrollReveal>
+
+          <div className={styles.arrivalsToolbar}>
+            <div className={styles.filterBar} role="tablist" aria-label="Filter new arrivals">
+              {FILTER_TABS.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeFilter === tab.key}
+                  className={`${styles.filterTab} ${
+                    activeFilter === tab.key ? styles.filterTabActive : ''
+                  }`}
+                  onClick={() => setActiveFilter(tab.key)}
+                >
+                  <span>{tab.label}</span>
+                  <span className={styles.filterCount}>{tabCounts[tab.key] || 0}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div
+            ref={arrivalsRowRef}
+            className={styles.arrivalsRow}
+            onScroll={updateScrollControls}
+            role="region"
+            aria-label="New arrivals gallery"
+          >
+            {visibleArrivals.map((product) => (
+              <div key={product.id} className={styles.arrivalsSlide}>
+                <ArrivalGalleryCard product={product} />
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.arrivalsBottom}>
+            <div className={styles.progressTrack} aria-hidden="true">
+              <div
+                className={styles.progressFill}
+                style={{ width: `${Math.max(18, Math.round(scrollProgress * 100))}%` }}
+              />
+            </div>
+            <Link to="/collections" className={styles.btnSecondary}>
               Browse full catalogue
-              <ArrowRight size={15} />
             </Link>
           </div>
-
-          <div className={styles.filterTabs} role="tablist" aria-label="Filter new arrivals">
-            {FILTER_TABS.map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                role="tab"
-                aria-selected={activeFilter === tab.key}
-                className={`${styles.filterTab} ${
-                  activeFilter === tab.key ? styles.filterTabActive : ''
-                }`}
-                onClick={() => setActiveFilter(tab.key)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          <div className={styles.productGrid}>
-            {filteredProducts.map((product) => (
-              <StudioProductCard key={product.id} product={product} />
-            ))}
-          </div>
         </div>
       </section>
 
       {/* ============================================================
-          3. 3D COUTURE × STUDIO DUO BANNER
+          4. BOTANICAL COLLECTION (Ivory, 6-col model + 5-col copy & 2 products)
           ============================================================ */}
-      <section className={`${styles.section} ${styles.sectionWhite}`}>
-        <div className={styles.wrap}>
-          <div className={styles.duoGrid}>
-            <div className={styles.duoMediaStack}>
-              <Tilt3DStage className={styles.duoMainStage} maxTilt={5}>
-                <img
-                  src="/assets/model1/m1_8247_final.webp"
-                  alt="Model wearing Carats by Grace diamond suite in burgundy couture"
-                  className={styles.duoMainImg}
-                  loading="lazy"
-                />
-              </Tilt3DStage>
-              <Tilt3DStage className={styles.duoInset} maxTilt={6}>
-                <img
-                  src="/assets/model1/m1_8252_final.webp"
-                  alt="Close-up diamond cocktail ring and choker"
-                  loading="lazy"
-                />
-              </Tilt3DStage>
-            </div>
+      <section className={`${styles.section} ${styles.ivory}`} aria-labelledby="botanical-heading">
+        <div className={styles.container}>
+          <div className={styles.grid12}>
+            <ScrollReveal className={`${styles.col6} ${styles.botanicalMedia}`}>
+              <img
+                src="/assets/model1/m1_8247_final.webp"
+                alt="Model wearing diamond ring, bangle, and necklace in burgundy gown"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="1200"
+              />
+            </ScrollReveal>
 
-            <div>
-              <span className={styles.kicker}>Sculpted for movement</span>
-              <h2 className={styles.heading}>
-                Botanical light in 18KT gold.
-              </h2>
-              <p className={styles.lead}>
-                Balanced proportions and airy openwork galleries allow every
-                diamond to gather light naturally—whether worn quietly during
-                the day or layered beside couture silk at dusk.
-              </p>
-
-              <div className={styles.duoMiniProducts}>
-                {[duoRingA, duoRingB].filter(Boolean).map((ring) => (
-                  <Link
-                    key={ring.id}
-                    to={`/products/${ring.slug}`}
-                    className={styles.duoMiniCard}
-                  >
-                    <div className={styles.duoMiniImgWrap}>
-                      <img src={ring.images[0]} alt={ring.name} loading="lazy" />
-                    </div>
-                    <div className={styles.duoMiniBody}>
-                      <h3 className={styles.duoMiniTitle}>{ring.name}</h3>
-                      <p className={styles.duoMiniSub}>{ring.metal}</p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-
-              <Link to="/collections/rings" className={styles.btnSolid}>
-                Explore all rings
-                <ArrowRight size={15} />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          4. FULL-BLEED 3D WALKABLE ATELIER BANNER
-          ============================================================ */}
-      <section className={styles.atelierBanner} aria-label="Interactive 3D Atelier">
-        <img
-          src="/assets/model2/m2_8371.webp"
-          alt="Emerald and diamond high jewellery campaign"
-          className={styles.atelierBg}
-          loading="lazy"
-        />
-        <div className={styles.atelierScrim} aria-hidden="true" />
-
-        <div className={styles.atelierInner}>
-          <div className={styles.atelierCardsWrap}>
-            {atelierCardA && (
-              <Link
-                to={`/atelier?piece=${atelierCardA.id}`}
-                className={`${styles.atelierFloatCard} ${styles.floatA}`}
-              >
-                <img src={atelierCardA.images[0]} alt={atelierCardA.name} loading="lazy" />
-                <span className={styles.atelierFloatCaption}>Dome Pavé Bangle</span>
-              </Link>
-            )}
-            {atelierCardB && (
-              <Link
-                to={`/atelier?piece=${atelierCardB.id}`}
-                className={`${styles.atelierFloatCard} ${styles.floatB}`}
-              >
-                <img src={atelierCardB.images[0]} alt={atelierCardB.name} loading="lazy" />
-                <span className={styles.atelierFloatCaption}>Verdi Emerald Bracelet</span>
-              </Link>
-            )}
-            {atelierCardC && (
-              <Link
-                to={`/atelier?piece=${atelierCardC.id}`}
-                className={`${styles.atelierFloatCard} ${styles.floatC}`}
-              >
-                <img src={atelierCardC.images[0]} alt={atelierCardC.name} loading="lazy" />
-                <span className={styles.atelierFloatCaption}>Solaris Floral Studs</span>
-              </Link>
-            )}
-          </div>
-
-          <div className={styles.atelierCopy}>
-            <span className={`${styles.kicker} ${styles.kickerLight}`}>
-              Interactive virtual salon
-            </span>
-            <h2 className={`${styles.heading} ${styles.headingLight}`}>
-              Walk our diamond atelier in 3D.
-            </h2>
-            <p className={`${styles.lead} ${styles.leadLight}`}>
-              Step inside our digital boutique to explore every newly added ring,
-              hinged bangle, emerald tennis bracelet, and floral stud inside its
-              own glass vitrine—complete with multi-angle studio previews.
-            </p>
-            <div className={styles.atelierActions}>
-              <Link to="/atelier" className={styles.btnGold}>
-                <Box size={16} />
-                Enter 3D Atelier
-              </Link>
-              <Link to="/contact" className={styles.btnGhostLight}>
-                Book a private viewing
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          5. SHOP BY SILHOUETTE (Clean 6-Column Strip)
-          ============================================================ */}
-      <section className={`${styles.section} ${styles.sectionIvory}`}>
-        <div className={styles.wrap}>
-          <div style={{ textAlign: 'center', maxWidth: 620, margin: '0 auto' }}>
-            <span className={styles.kicker}>Curated silhouettes</span>
-            <h2 className={styles.heading}>Explore by category</h2>
-          </div>
-
-          <div className={styles.silhouetteGrid}>
-            {SILHOUETTES.map((item) => (
-              <Link
-                key={item.slug}
-                to={`/collections/${item.slug}`}
-                className={styles.silhouetteCard}
-              >
-                <div className={styles.silhouetteThumb}>
-                  <img src={item.img} alt={item.name} loading="lazy" />
-                </div>
-                <h3 className={styles.silhouetteName}>{item.name}</h3>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          6. MULTI-ANGLE 3D INSPECTION STAGE
-          ============================================================ */}
-      {activeInspect && (
-        <section className={`${styles.section} ${styles.sectionWhite}`}>
-          <div className={styles.wrap}>
-            <div className={styles.angleGrid}>
-              <div>
-                <span className={styles.kicker}>Every clasp and profile</span>
-                <h2 className={styles.heading}>Inspect from every angle.</h2>
-                <p className={styles.lead}>
-                  Select a creation below to tilt the studio plate in 3D and
-                  switch cleanly between front, standing profile, and open-clasp
-                  photographs.
+            <ScrollReveal delay={80} className={styles.colStart8}>
+              <div className={styles.splitCopy}>
+                <p className={styles.eyebrow}>Botanical collection</p>
+                <h2 id="botanical-heading" className={styles.h2}>
+                  Leaf and petal forms in 18KT gold
+                </h2>
+                <p className={styles.body}>
+                  Slim everyday rings shaped after olive leaves and flower petals, set with round brilliant diamonds.
                 </p>
-
-                <div className={styles.angleList}>
-                  {multiAngleProducts.map((piece, idx) => (
-                    <button
-                      key={piece.id}
-                      type="button"
-                      className={`${styles.angleListItem} ${
-                        idx === selectedInspectIdx ? styles.angleListItemActive : ''
-                      }`}
-                      onClick={() => handleSelectInspect(idx)}
-                    >
-                      <div>
-                        <span className={styles.angleItemName}>{piece.name}</span>
-                        <span className={styles.angleItemSub}>
-                          {piece.metal} · {piece.images.length} studio angles
-                        </span>
-                      </div>
-                      <ArrowRight size={16} />
-                    </button>
+                <div className={styles.duoProducts}>
+                  {botanicalProducts.map((product) => (
+                    <ProductCard key={product.id} product={product} />
                   ))}
                 </div>
-              </div>
-
-              <div className={styles.angleStageOuter}>
-                <Tilt3DStage
-                  className={styles.angleStageCard}
-                  maxTilt={9}
-                  perspective={1100}
-                  glareColor="rgba(198, 161, 91, 0.22)"
-                >
-                  <img
-                    src={activeInspectImages[inspectAngleIdx] || activeInspectImages[0]}
-                    alt={`${activeInspect.name} — angle ${inspectAngleIdx + 1}`}
-                    className={styles.angleStageImg}
-                  />
-                </Tilt3DStage>
-
-                <div className={styles.angleControls}>
-                  <div className={styles.angleThumbs}>
-                    {activeInspectImages.map((src, idx) => (
-                      <button
-                        key={src}
-                        type="button"
-                        aria-label={`Show angle ${idx + 1}`}
-                        className={`${styles.angleThumbBtn} ${
-                          idx === inspectAngleIdx ? styles.angleThumbBtnActive : ''
-                        }`}
-                        onClick={() => setInspectAngleIdx(idx)}
-                      >
-                        <img src={src} alt="" />
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className={styles.angleLinks}>
-                    <Link
-                      to={`/products/${activeInspect.slug}`}
-                      className={styles.textAction}
-                    >
-                      Open product page
-                      <ArrowRight size={14} />
-                    </Link>
-                    <Link
-                      to={`/atelier?piece=${activeInspect.id}`}
-                      className={styles.textAction}
-                    >
-                      View in 3D Atelier
-                      <Box size={14} />
-                    </Link>
-                  </div>
+                <div style={{ paddingTop: 16 }}>
+                  <Link to="/collections/rings" className={styles.btnPrimary}>
+                    View all rings
+                  </Link>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ============================================================
-          7. ONE-OF-ONE PRIVATE VAULT (Wine-Deep Band)
-          ============================================================ */}
-      <section className={`${styles.section} ${styles.sectionWine}`}>
-        <div className={styles.wrap}>
-          <div className={styles.vaultGrid}>
-            <div>
-              <span className={`${styles.kicker} ${styles.kickerLight}`}>
-                One design, one owner
-              </span>
-              <h2 className={`${styles.heading} ${styles.headingLight}`}>
-                Designs that never repeat.
-              </h2>
-              <p className={`${styles.lead} ${styles.leadLight}`}>
-                Our archive pieces are conceived as singular works of artistry.
-                Once a creation finds its owner, it is retired from our benches
-                permanently.
-              </p>
-              <blockquote className={styles.vaultQuote}>
-                “True luxury isn’t owning something rare—it’s owning something
-                no one else can.”
-              </blockquote>
-              <Link to="/exclusive-designs" className={styles.btnGold}>
-                Explore exclusive archive
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-
-            <div className={styles.vaultVisuals}>
-              <Tilt3DStage className={styles.vaultHeroStage} maxTilt={5}>
-                <img
-                  src="/assets/model1/m1_8306_final.webp"
-                  alt="One-of-one emerald and diamond haute joaillerie"
-                  loading="lazy"
-                />
-              </Tilt3DStage>
-
-              <div className={styles.vaultSideCol}>
-                {[vaultPieceA, vaultPieceB].filter(Boolean).map((piece) => (
-                  <Link
-                    key={piece.id}
-                    to={`/products/${piece.slug}`}
-                    className={styles.vaultPieceCard}
-                  >
-                    <img src={piece.images[0]} alt={piece.name} loading="lazy" />
-                    <span className={styles.vaultPieceName}>{piece.name}</span>
-                  </Link>
-                ))}
-              </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
       {/* ============================================================
-          8. THE ATELIER LOOKBOOK (Model 1 & Model 2 Portraits)
+          7. ONE-OF-ONE ARCHIVE (Maroon, genuine unique pieces only)
           ============================================================ */}
-      <section className={`${styles.section} ${styles.sectionIvory}`}>
-        <div className={styles.wrap}>
-          <div className={styles.sectionHeadRow}>
-            <div>
-              <span className={styles.kicker}>Editorial archive</span>
-              <h2 className={styles.heading}>Portraits of grace</h2>
-              <p className={styles.lead}>
-                A quiet look across our signature diamond campaigns—captured in
-                warm studio light.
+      <section className={`${styles.section} ${styles.maroon}`} aria-labelledby="archive-heading">
+        <div className={styles.container}>
+          <div className={styles.grid12}>
+            <ScrollReveal className={`${styles.col5} ${styles.splitCopy}`}>
+              <p className={`${styles.eyebrow} ${styles.eyebrowLight}`}>One-of-one archive</p>
+              <h2 id="archive-heading" className={`${styles.h2} ${styles.h2Light}`}>
+                Designs that never repeat
+              </h2>
+              <p className={`${styles.body} ${styles.bodyLight}`}>
+                Each piece in this archive is made once for a single owner and retired once sold.
+              </p>
+              <div className={styles.duoProducts}>
+                {oneOfOneProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} darkSurface />
+                ))}
+              </div>
+              <div style={{ paddingTop: 16 }}>
+                <Link to="/exclusive-designs" className={styles.btnPrimaryLight}>
+                  View the archive
+                </Link>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal scaleFrom={1.05} delay={80} className={`${styles.colStart7} ${styles.archiveMedia}`}>
+              <img
+                src="/assets/model1/m1_8306_final.webp"
+                alt="One-of-one emerald and diamond necklace, earrings, and ring"
+                loading="lazy"
+                decoding="async"
+                width="960"
+                height="1200"
+              />
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          8. PORTRAITS (Ivory, 5 asymmetric images, 16px gaps, aligned edges)
+          ============================================================ */}
+      <section className={`${styles.section} ${styles.ivory}`} aria-labelledby="portraits-heading">
+        <div className={styles.container}>
+          <ScrollReveal className={styles.sectionHeader}>
+            <div className={styles.headerText}>
+              <p className={styles.eyebrow}>Campaign</p>
+              <h2 id="portraits-heading" className={styles.h2}>Portraits</h2>
+              <p className={styles.body}>
+                Highlights from our latest diamond campaigns, styled for evening and bridal wear.
               </p>
             </div>
-            <Link to="/exclusive-collection" className={styles.btnOutline}>
-              View exclusive collection
-              <ArrowRight size={15} />
+            <Link to="/exclusive-collection" className={`${styles.textLink} ${styles.headerAction}`}>
+              See exclusive collection
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
-          </div>
+          </ScrollReveal>
 
-          <div className={styles.lookbookGrid}>
-            {LOOKBOOK_FRAMES.map((frame) => (
-              <Tilt3DStage
-                key={frame.src}
-                className={`${styles.lookTile} ${styles[frame.spanClass]}`}
-                maxTilt={4}
-                glareColor="rgba(255, 244, 222, 0.16)"
-              >
-                <Link
-                  to={frame.to}
-                  style={{ display: 'block', width: '100%', height: '100%' }}
-                >
-                  <img src={frame.src} alt={frame.caption} loading="lazy" />
-                  <span className={styles.lookCaption}>{frame.caption}</span>
+          <div className={styles.portraitsGrid}>
+            {PORTRAITS.map((item, idx) => (
+              <ScrollReveal key={item.src} delay={idx * 80} className={styles[item.cls]}>
+                <Link to={item.to} className={styles.portraitTile} style={{ height: '100%' }}>
+                  <img
+                    src={item.src}
+                    alt={item.caption}
+                    loading="lazy"
+                    decoding="async"
+                    width="800"
+                    height="1000"
+                  />
+                  <span className={styles.portraitCaption}>{item.caption}</span>
                 </Link>
-              </Tilt3DStage>
+              </ScrollReveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* ============================================================
-          9. ASSURANCE & FLAGSHIP SALON (Mahanagar, Lucknow)
+          9. SHOWROOM VISIT (White, text 5 cols, image 7 cols)
           ============================================================ */}
-      <section className={`${styles.section} ${styles.sectionWhite}`}>
-        <div className={styles.wrap}>
-          <div className={styles.assuranceRow}>
-            <div className={styles.assuranceItem}>
-              <Award size={22} className={styles.assuranceIcon} strokeWidth={1.6} />
-              <h3 className={styles.assuranceTitle}>IGI certified diamonds</h3>
-              <p className={styles.assuranceDesc}>
-                Independent grading verifying cut, VVS clarity, colour, and
-                origin on every centerpiece.
-              </p>
-            </div>
-            <div className={styles.assuranceItem}>
-              <ShieldCheck size={22} className={styles.assuranceIcon} strokeWidth={1.6} />
-              <h3 className={styles.assuranceTitle}>BIS hallmarked gold</h3>
-              <p className={styles.assuranceDesc}>
-                Crafted exclusively in verified 18KT yellow, rose, and white
-                gold with complete purity assurance.
-              </p>
-            </div>
-            <div className={styles.assuranceItem}>
-              <RefreshCw size={22} className={styles.assuranceIcon} strokeWidth={1.6} />
-              <h3 className={styles.assuranceTitle}>Lifetime exchange</h3>
-              <p className={styles.assuranceDesc}>
-                Evolve your collection gracefully with transparent atelier
-                exchange terms.
-              </p>
-            </div>
-            <div className={styles.assuranceItem}>
-              <CircleDollarSign size={22} className={styles.assuranceIcon} strokeWidth={1.6} />
-              <h3 className={styles.assuranceTitle}>Assured buyback</h3>
-              <p className={styles.assuranceDesc}>
-                Long-term confidence backed by clear buyback documentation on
-                every purchase.
-              </p>
-            </div>
-          </div>
-
-          <div className={styles.salonGrid}>
-            <div>
-              <span className={styles.kicker}>Flagship salon</span>
-              <h2 className={styles.heading}>Visit us in Mahanagar, Lucknow.</h2>
-              <p className={styles.lead}>
-                Experience our grown diamond creations in natural light with a
-                private consultation guided by founders Nishi and Prateek.
+      <section className={`${styles.section} ${styles.white}`} aria-labelledby="showroom-heading">
+        <div className={styles.container}>
+          <div className={styles.grid12}>
+            <ScrollReveal className={`${styles.col5} ${styles.splitCopy}`}>
+              <p className={styles.eyebrow}>Lucknow showroom</p>
+              <h2 id="showroom-heading" className={styles.h2}>Visit our showroom</h2>
+              <p className={styles.body}>
+                See our grown diamonds in natural light during a private appointment at Mahanagar, Lucknow.
               </p>
 
-              <div className={styles.salonMeta}>
-                <div className={styles.salonMetaItem}>
-                  <MapPin size={18} />
+              <div className={styles.showroomMeta}>
+                <div className={styles.showroomRow}>
+                  <MapPin size={18} strokeWidth={1.6} aria-hidden="true" />
                   <span>{SHOWROOM_ADDRESS}</span>
                 </div>
-                <div className={styles.salonMetaItem}>
-                  <Phone size={18} />
+                <div className={styles.showroomRow}>
+                  <Phone size={18} strokeWidth={1.6} aria-hidden="true" />
                   <a
                     href={`tel:${SHOWROOM_PHONE.replace(/\s+/g, '')}`}
-                    style={{ color: 'var(--burgundy)', fontWeight: 500 }}
+                    className={styles.showroomPhone}
                   >
                     {SHOWROOM_PHONE}
                   </a>
                 </div>
               </div>
 
-              <div className={styles.salonActions}>
+              <div className={styles.splitActions}>
                 <a
                   href={buildWhatsAppUrl({ type: 'consultation' })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.btnSolid}
+                  className={styles.btnPrimary}
                 >
-                  <MessageCircle size={16} />
                   Book private viewing
                 </a>
                 <a
                   href={GOOGLE_MAPS_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={styles.btnOutline}
+                  className={styles.btnSecondary}
                 >
-                  <ExternalLink size={15} />
                   Get directions
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
 
-            <Tilt3DStage className={styles.salonMedia} maxTilt={4}>
+            <ScrollReveal delay={80} className={`${styles.col7} ${styles.showroomMedia}`}>
               <img
                 src="/assets/model2/m2_8339.webp"
-                alt="Carats by Grace emerald and diamond high jewellery portrait"
+                alt="Carats by Grace emerald and diamond high jewellery campaign"
                 loading="lazy"
+                decoding="async"
+                width="1280"
+                height="800"
               />
-            </Tilt3DStage>
+            </ScrollReveal>
           </div>
         </div>
       </section>

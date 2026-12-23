@@ -423,10 +423,19 @@ const PDP_CSS = `
     grid-template-columns: 1fr;
   }
   .pd-thumbs {
-    display: none;
+    position: static;
+    order: 2;
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 10px;
+    padding-top: 8px;
+  }
+  .pd-thumb {
+    flex: 0 0 68px;
+    min-width: 68px;
   }
   .pd-dots {
-    display: flex;
+    display: none;
   }
 }
 `;
@@ -563,14 +572,6 @@ export default function ProductPage() {
               ? '/assets/model1/m1_8403_final.webp'
               : '/assets/model1/m1_8424_final.webp'
             : images[0]
-        }
-        rightSlot={
-          <Link
-            to={`/atelier?piece=${product.id}`}
-            className="ed-pill-btn"
-          >
-            <Sparkles size={14} color="#E0C88F" /> Inspect in 3D Vitrine
-          </Link>
         }
         showAtelierCta={false}
       />

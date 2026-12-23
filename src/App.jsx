@@ -19,7 +19,6 @@ const AdminPage           = lazy(() => import('./pages/AdminPage'));
 const CraftsmanshipPage   = lazy(() => import('./pages/CraftsmanshipPage'));
 const PurchasePolicyPage  = lazy(() => import('./pages/PurchasePolicyPage'));
 const TermsPage           = lazy(() => import('./pages/TermsPage'));
-const VirtualAtelierPage  = lazy(() => import('./pages/VirtualAtelierPage'));
 const SearchOverlay       = lazy(() => import('./components/search/SearchOverlay'));
 const ProductQuickViewModal = lazy(() => import('./components/product/ProductQuickViewModal'));
 const Header              = lazy(() => import('./components/layout/Header'));
@@ -68,9 +67,6 @@ function BrandedFallback() {
 
 function AppRoutes() {
   const location = useLocation();
-  const isImmersive3D = ['/atelier', '/virtual-atelier', '/3d-showroom'].includes(
-    location.pathname
-  );
 
   React.useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -78,12 +74,12 @@ function AppRoutes() {
 
   return (
     <>
-      {!isImmersive3D && <Header />}
+      <Header />
       <Routes>
         <Route path="/"                       element={<HomePage />} />
-        <Route path="/atelier"                element={<VirtualAtelierPage />} />
-        <Route path="/virtual-atelier"        element={<VirtualAtelierPage />} />
-        <Route path="/3d-showroom"            element={<VirtualAtelierPage />} />
+        <Route path="/atelier"                element={<Navigate to="/collections" replace />} />
+        <Route path="/virtual-atelier"        element={<Navigate to="/collections" replace />} />
+        <Route path="/3d-showroom"            element={<Navigate to="/collections" replace />} />
         <Route path="/collections"            element={<CollectionPage />} />
         <Route path="/collections/:slug"      element={<CollectionPage />} />
         <Route path="/products/:slug"         element={<ProductPage />} />
@@ -109,8 +105,8 @@ function AppRoutes() {
         <Route path="/terms"                  element={<TermsPage />} />
         <Route path="/terms-of-service"       element={<TermsPage />} />
       </Routes>
-      {!isImmersive3D && <Footer />}
-      {!isImmersive3D && <FloatingWhatsApp />}
+      <Footer />
+      <FloatingWhatsApp />
     </>
   );
 }

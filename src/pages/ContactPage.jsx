@@ -33,7 +33,7 @@ export default function ContactPage() {
         eyebrow="FLAGSHIP BOUTIQUE · MAHANAGAR, LUCKNOW"
         title="EXPERIENCE THE"
         italicWord="brilliance"
-        subtitle="Step into an intimate private salon setting for curated one-on-one viewing, IGI loupe inspection, and bespoke consultations — or walk the 3D Atelier right now."
+        subtitle="Step into an intimate private showroom setting for curated one-on-one viewing, IGI loupe inspection, and bespoke consultations."
         crumbs={[{ label: 'Showroom' }]}
         bgImage="/assets/model2/cg_jewellers8593.webp"
         rightSlot={

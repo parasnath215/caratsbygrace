@@ -213,7 +213,7 @@ export default function AccountPage() {
         eyebrow="CLIENT ATELIER PORTAL"
         title="YOUR ATELIER"
         italicWord="concierge"
-        subtitle="Manage your bespoke diamond commissions, 3D Atelier Private Viewing passes, and saved vault."
+        subtitle="Manage your bespoke diamond commissions, private viewing passes, and saved vault."
         crumbs={[{ label: 'Client Portal' }]}
         bgImage="/assets/model1/m1_8252_final.webp"
         rightSlot={
@@ -329,7 +329,7 @@ export default function AccountPage() {
                   Private Viewings &amp; Consultations
                 </h2>
                 <p style={{ color: 'var(--muted)', fontSize: '0.88rem', marginBottom: 24 }}>
-                  Your reserved 3D Atelier viewing passes and personal gemologist appointments in Mahanagar, Lucknow.
+                  Your reserved viewing passes and personal gemologist appointments in Mahanagar, Lucknow.
                 </p>
 
                 {savedViewings.length > 0 && (
@@ -353,10 +353,10 @@ export default function AccountPage() {
 
                 <div style={{ padding: '32px', background: 'var(--ivory)', border: '1px solid var(--line)', textAlign: 'center' }}>
                   <p style={{ fontSize: '1rem', fontFamily: 'var(--serif)', margin: '0 0 16px' }}>
-                    Walk our 3D Diamond Atelier to reserve a private IGI loupe inspection.
+                    Schedule a private showroom visit for a personal IGI loupe inspection.
                   </p>
-                  <Link to="/atelier" className="ac-btn ac-btn--solid">
-                    Enter 3D Atelier
+                  <Link to="/contact" className="ac-btn ac-btn--solid">
+                    Book Showroom Visit
                   </Link>
                 </div>
               </div>

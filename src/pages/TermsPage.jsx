@@ -181,7 +181,7 @@ export default function TermsPage() {
         eyebrow="ATELIER TRANSPARENCY & GOVERNANCE"
         title="TERMS &"
         italicWord="conditions"
-        subtitle="Terms governing your digital exploration, 3D Atelier private viewing passes, and direct WhatsApp Concierge commissions at Carats by Grace."
+        subtitle="Terms governing your digital exploration, private showroom appointments, and direct WhatsApp Concierge commissions at Carats by Grace."
         crumbs={[{ label: 'Terms & Conditions' }]}
       />
 
