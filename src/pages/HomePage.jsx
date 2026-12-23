@@ -19,20 +19,12 @@ import {
   SHOWROOM_PHONE,
 } from '../utils/whatsapp';
 import ScrollReveal from '../components/ui/ScrollReveal';
+import AtelierFilmStage from '../components/editorial3d/AtelierFilmStage';
 import styles from './HomePage.module.css';
 
 // Fixed unique product assignments so NO product appears in more than one section
 const BOTANICAL_IDS = ['cg-new-olive-leaf-ring', 'cg-new-petal-bypass-ring'];
 const ONE_OF_ONE_IDS = ['cg-new-dome-pave-bangle', 'cg-new-emerald-diamond-bracelet'];
-
-const CATEGORIES = [
-  { name: 'Rings', slug: 'rings', img: '/assets/categories/cat_rings.webp' },
-  { name: 'Bangles', slug: 'bangles', img: '/assets/categories/cat_bangles.webp' },
-  { name: 'Bracelets', slug: 'bracelets', img: '/assets/categories/cat_bracelets.webp' },
-  { name: 'Earrings', slug: 'earrings', img: '/assets/categories/cat_earrings.webp' },
-  { name: 'Necklaces', slug: 'necklaces', img: '/assets/categories/cat_necklaces.webp' },
-  { name: 'Pendants', slug: 'pendants', img: '/assets/categories/cat_pendants.webp' },
-];
 
 const FILTER_TABS = [
   { key: 'all', label: 'All' },
@@ -409,47 +401,9 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
-          2. EXPLORE BY CATEGORY (Ivory)
+          2. FEEL THE FIRE × EXPLORE BY CATEGORY (Combined Film Stage)
           ============================================================ */}
-      <section className={`${styles.section} ${styles.ivory}`} aria-labelledby="cat-heading">
-        <div className={styles.container}>
-          <ScrollReveal className={styles.sectionHeader}>
-            <div className={styles.headerText}>
-              <p className={styles.eyebrow}>Categories</p>
-              <h2 id="cat-heading" className={styles.h2}>Explore by category</h2>
-              <p className={styles.body}>
-                Six core silhouettes, crafted in hallmarked 18KT gold with certified grown diamonds.
-              </p>
-            </div>
-            <Link to="/collections" className={`${styles.textLink} ${styles.headerAction}`}>
-              View all jewellery
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </ScrollReveal>
-
-          <div className={styles.categoryGrid}>
-            {CATEGORIES.map((cat, idx) => (
-              <ScrollReveal key={cat.slug} delay={idx * 80}>
-                <Link to={`/collections/${cat.slug}`} className={styles.cardLink}>
-                  <div className={styles.categoryMedia}>
-                    <img
-                      src={cat.img}
-                      alt={`${cat.name} fine diamond jewellery`}
-                      loading="lazy"
-                      decoding="async"
-                      width="600"
-                      height="800"
-                    />
-                  </div>
-                  <div className={styles.cardCaption}>
-                    <h3 className={`${styles.cardTitle} ${styles.categoryLabel}`}>{cat.name}</h3>
-                  </div>
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
+      <AtelierFilmStage showCategories />
 
       {/* ============================================================
           3. NEW ARRIVALS (White, clean editorial gallery carousel)
@@ -640,7 +594,7 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
-          9. SHOWROOM VISIT (White, text 5 cols, image 7 cols)
+          7. SHOWROOM VISIT (White, text 5 cols, image 7 cols)
           ============================================================ */}
       <section className={`${styles.section} ${styles.white}`} aria-labelledby="showroom-heading">
         <div className={styles.container}>
