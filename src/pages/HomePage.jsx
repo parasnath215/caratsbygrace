@@ -1,937 +1,491 @@
 // src/pages/HomePage.jsx
-// Carats by Grace — Luxury Digital Catalogue & Brand Showcase
-// Official Brand Color: Burgundy #5D0A24 · Mahanagar, Lucknow
-// No e-commerce / No online payments — Direct WhatsApp ordering and private consultation booking
+// Carats by Grace — Recreated Luxury Editorial Homepage
+// Cohesive alternating rhythm · Restrained 3D perspective banners · Zero clutter
 
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useMemo, useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  ShieldCheck,
-  Award,
-  Gem,
-  Compass,
   ArrowRight,
-  MessageCircle,
-  MapPin,
-  Phone,
-  Clock,
-  ExternalLink,
-  ChevronDown,
-  Menu,
-  X,
-  Search,
-  Heart,
-  User,
-  Star,
-  CheckCircle2,
+  Award,
+  Box,
   CircleDollarSign,
+  ExternalLink,
+  MapPin,
+  MessageCircle,
+  Phone,
   RefreshCw,
-  Truck,
-  Crown,
+  ShieldCheck,
 } from 'lucide-react';
-import BrandLogo from '../components/ui/BrandLogo';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useWishlist } from '../context/WishlistContext';
-import { useUI } from '../context/UIContext';
-import {
-  CATEGORIES,
-  COLLECTIONS,
-  TESTIMONIALS,
-  DIAMOND_SHAPES,
-  getStoredProducts,
-} from '../data/products';
+import { getStoredProducts } from '../data/products';
+import { HERO_ASSETS } from '../data/assets';
 import {
   buildWhatsAppUrl,
+  GOOGLE_MAPS_LINK,
   SHOWROOM_ADDRESS,
   SHOWROOM_PHONE,
-  GOOGLE_MAPS_LINK,
-  INSTAGRAM_LINK,
 } from '../utils/whatsapp';
-import ExclusiveSwipableSection from '../components/exclusive/ExclusiveSwipableSection';
-import Atelier3DShowcaseSection from '../components/home/Atelier3DShowcaseSection';
-import PedestalHeroStage from '../components/editorial3d/PedestalHeroStage';
-import DiamondAnatomyAndSwirl from '../components/editorial3d/DiamondAnatomyAndSwirl';
-import DiamondMuseArcSection from '../components/editorial3d/DiamondMuseArcSection';
-import AtelierFilmStage from '../components/editorial3d/AtelierFilmStage';
-import DiamondSwatchBar from '../components/editorial3d/DiamondSwatchBar';
-import DiamondTryOnFinder from '../components/editorial3d/DiamondTryOnFinder';
-import DiamondReelsCoverflow from '../components/editorial3d/DiamondReelsCoverflow';
-import TheEditPedestals from '../components/editorial3d/TheEditPedestals';
+import Tilt3DStage from '../components/home/Tilt3DStage';
+import styles from './HomePage.module.css';
 
-/* ===========================================================================
-   1. BRAND TOKENS & LUXURY EDITORIAL STYLES
-=========================================================================== */
-const HOME_CSS = `
-:root {
-  --white: #FFFFFF;
-  --ivory: #FAF6F1;
-  --burgundy: #5D0A24;
-  --wine: #3D0617;
-  --wine-deep: #25030E;
-  --gold: #C6A15B;
-  --gold-light: #E0C88F;
-  --ink: #17120F;
-  --muted: #7A6F70;
-  --line: #E9E1D8;
-  --blush: #F1E3DC;
-  --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --sans: "Jost", "Inter", system-ui, -apple-system, sans-serif;
-  --ease: cubic-bezier(.22, .61, .36, 1);
-  --pad-x: clamp(20px, 5vw, 80px);
-}
+const FILTER_TABS = [
+  { key: 'all', label: 'All new pieces' },
+  { key: 'rings', label: 'Rings' },
+  { key: 'bangles', label: 'Bangles' },
+  { key: 'bracelets', label: 'Bracelets' },
+  { key: 'earrings', label: 'Earrings' },
+];
 
-.cg-page { background: var(--white); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
-.cg-wrap { max-width: 1400px; margin: 0 auto; padding-inline: var(--pad-x); }
-.cg-wrap-narrow { max-width: 980px; margin: 0 auto; padding-inline: var(--pad-x); }
+const SILHOUETTES = [
+  { name: 'Rings', slug: 'rings', img: '/assets/model1/m1_8252_final.webp' },
+  { name: 'Bangles', slug: 'bangles', img: '/assets/model1/m1_8256_final.webp' },
+  { name: 'Bracelets', slug: 'bracelets', img: '/assets/model2/m2_8124.webp' },
+  { name: 'Earrings', slug: 'earrings', img: '/assets/model1/m1_8440_final.webp' },
+  { name: 'Necklaces', slug: 'necklaces', img: '/assets/model2/cg_jewellers8471.webp' },
+  { name: 'Pendants', slug: 'pendants', img: '/assets/model1/m1_8444_final.webp' },
+];
 
-.cg-eyebrow {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
-  color: var(--gold); font-weight: 500; margin-bottom: 14px;
-}
-.cg-eyebrow-light { color: rgba(250, 246, 241, 0.78); }
+const LOOKBOOK_FRAMES = [
+  {
+    src: '/assets/model2/m2_8090.webp',
+    caption: 'The Nocturne Edit',
+    to: '/collections/the-nocturne-edit',
+    spanClass: 'lookA',
+  },
+  {
+    src: '/assets/model1/m1_8403_final.webp',
+    caption: 'Evenings in Rose & Gold',
+    to: '/collections/necklaces',
+    spanClass: 'lookB',
+  },
+  {
+    src: '/assets/model2/m2_8153.webp',
+    caption: 'Architectural Rings',
+    to: '/collections/rings',
+    spanClass: 'lookC',
+  },
+  {
+    src: '/assets/model2/m2_8365.webp',
+    caption: 'Emerald & Diamond Suites',
+    to: '/collections/the-empress',
+    spanClass: 'lookD',
+  },
+  {
+    src: '/assets/model1/m1_8446_final.webp',
+    caption: 'Signature Bridal Layering',
+    to: '/collections',
+    spanClass: 'lookE',
+  },
+];
 
-.cg-display {
-  font-family: var(--serif); font-weight: 400; line-height: 1.08;
-  letter-spacing: -0.01em; margin: 0 0 18px; color: var(--ink);
-}
-.cg-display-light { color: var(--ivory); }
-
-.cg-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 50px; padding: 0 28px; border-radius: 1px; font-size: 0.75rem;
-  letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
-  transition: all 0.3s var(--ease); cursor: pointer; text-decoration: none;
-  white-space: nowrap; box-sizing: border-box;
-}
-.cg-btn-solid {
-  background: var(--burgundy); color: var(--ivory); border: 1px solid var(--burgundy);
-}
-.cg-btn-solid:hover {
-  background: var(--wine); border-color: var(--wine); transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(93, 10, 36, 0.25);
-}
-.cg-btn-gold {
-  background: linear-gradient(135deg, #C6A15B 0%, #E2C98F 50%, #B8934A 100%);
-  color: #17120F;
-  border: 1px solid #EAD5A5;
-  letter-spacing: 0.22em;
-  font-weight: 600;
-  box-shadow: 0 6px 24px rgba(198, 161, 91, 0.4);
-}
-.cg-btn-gold:hover {
-  background: linear-gradient(135deg, #D4B26F 0%, #F0D7A0 50%, #C6A15B 100%);
-  border-color: #FFFFFF;
-  color: #120D0A;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 32px rgba(198, 161, 91, 0.55);
-}
-.cg-btn-luxury-concierge {
-  background: rgba(37, 3, 14, 0.75);
-  color: var(--ivory);
-  border: 1px solid rgba(198, 161, 91, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  letter-spacing: 0.2em;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-.cg-btn-luxury-concierge:hover {
-  background: var(--burgundy);
-  border-color: var(--gold-light);
-  color: #FFFFFF;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 32px rgba(93, 10, 36, 0.45);
-}
-.cg-btn-ghost-light {
-  background: rgba(255, 255, 255, 0.08); color: var(--ivory);
-  border: 1px solid rgba(250, 246, 241, 0.45); backdrop-filter: blur(4px);
-}
-.cg-btn-ghost-light:hover {
-  background: var(--ivory); color: var(--wine-deep); border-color: var(--ivory); transform: translateY(-2px);
-}
-.cg-btn-outline {
-  background: transparent; color: var(--ink); border: 1px solid var(--ink);
-}
-.cg-btn-outline:hover {
-  background: var(--ink); color: var(--ivory); transform: translateY(-2px);
-}
-.cg-btn-whatsapp {
-  background: linear-gradient(135deg, #133D2A 0%, #1A5238 100%);
-  color: #FFFFFF;
-  border: 1px solid rgba(198, 161, 91, 0.6);
-  box-shadow: 0 6px 20px rgba(19, 61, 42, 0.3);
-  letter-spacing: 0.18em;
-}
-.cg-btn-whatsapp:hover {
-  background: linear-gradient(135deg, #194D35 0%, #226445 100%);
-  border-color: var(--gold);
-  color: #FFFFFF;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 26px rgba(19, 61, 42, 0.45);
-}
-
-/* Announcement */
-.cg-ann {
-  background: var(--burgundy); color: var(--ivory); font-size: 0.68rem;
-  letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
-  text-align: center; padding: 8px var(--pad-x); border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Header */
-.cg-header {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--line);
-  transition: all 0.3s ease;
-}
-.cg-header__inner {
-  display: grid; grid-template-columns: auto 1fr auto;
-  align-items: center; min-height: 76px; gap: 20px;
-}
-.cg-nav-desktop {
-  display: flex; gap: 24px; align-items: center; justify-content: center;
-}
-.cg-nav-link {
-  font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--ink); font-weight: 500; position: relative; padding: 6px 0;
-  transition: color 0.2s ease;
-}
-.cg-nav-link::after {
-  content: ""; position: absolute; left: 0; bottom: 0;
-  height: 1px; width: 0; background: var(--burgundy);
-  transition: width 0.3s var(--ease);
-}
-.cg-nav-link:hover::after, .cg-nav-link.active::after { width: 100%; }
-.cg-nav-link:hover { color: var(--burgundy); }
-
-.cg-header-actions {
-  display: flex; align-items: center; gap: 14px;
-}
-.cg-icon-btn {
-  width: 40px; height: 40px; display: grid; place-items: center;
-  color: var(--ink); border-radius: 50%; transition: all 0.2s ease;
-  position: relative;
-}
-.cg-icon-btn:hover { color: var(--burgundy); background: var(--ivory); }
-.cg-badge {
-  position: absolute; top: 4px; right: 4px; background: var(--burgundy);
-  color: var(--ivory); font-size: 0.6rem; border-radius: 999px;
-  width: 16px; height: 16px; display: grid; place-items: center; font-weight: 600;
-}
-.cg-burger { display: none; width: 40px; height: 40px; place-items: center; cursor: pointer; border: 0; background: none; }
-
-/* Mobile Menu */
-.cg-mobile-menu {
-  position: fixed; inset: 0; z-index: 150; background: var(--white);
-  padding: 32px var(--pad-x); display: flex; flex-direction: column;
-  overflow-y: auto; transform: translateX(-100%); transition: transform 0.35s var(--ease);
-}
-.cg-mobile-menu.open { transform: translateX(0); }
-.cg-mobile-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; }
-.cg-mobile-links { display: flex; flex-direction: column; gap: 20px; }
-.cg-mobile-link { font-family: var(--serif); font-size: 1.45rem; color: var(--ink); text-transform: uppercase; }
-
-/* ── Hero Banner ── */
-.cg-hero {
-  position: relative; min-height: 88vh; display: flex; align-items: center;
-  justify-content: center; text-align: center; color: var(--ivory);
-  overflow: hidden; background: #17120F;
-}
-.cg-hero-media {
-  position: absolute; inset: 0; z-index: 1;
-}
-.cg-hero-media video,
-.cg-hero-media img {
-  width: 100%; height: 100%; object-fit: cover; object-position: center;
-}
-.cg-hero-overlay {
-  position: absolute; inset: 0; z-index: 2;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 12, 14, 0.32) 0%,
-    rgba(18, 12, 14, 0.18) 35%,
-    rgba(18, 12, 14, 0.22) 65%,
-    rgba(18, 12, 14, 0.42) 100%
-  );
-  pointer-events: none;
-}
-.cg-hero-content {
-  position: relative; z-index: 3; max-width: 960px; padding: 60px var(--pad-x);
-}
-.cg-hero-title {
-  font-family: var(--serif); font-size: clamp(2.8rem, 6.5vw, 5.2rem);
-  font-weight: 400; line-height: 1.05; letter-spacing: -0.015em;
-  margin: 12px 0 24px; color: var(--ivory);
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.75), 0 1px 4px rgba(0, 0, 0, 0.5);
-}
-.cg-hero-sub {
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.75;
-  color: rgba(250, 246, 241, 0.96); max-width: 680px; margin: 0 auto 36px;
-  font-weight: 300;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.7);
-}
-.cg-hero-ctas {
-  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
-}
-
-/* ── Shop by Category ── */
-.cg-section { padding-block: clamp(64px, 8vw, 110px); }
-.cg-cat-grid {
-  display: grid; grid-template-columns: repeat(6, 1fr);
-  gap: 20px; margin-top: 36px;
-}
-.cg-cat-card {
-  display: flex; flex-direction: column; align-items: center;
-  text-decoration: none; group: hover;
-}
-.cg-cat-thumb {
-  width: 100%; aspect-ratio: 1/1.2; overflow: hidden;
-  border-radius: 2px; background: #F0EAE4; margin-bottom: 14px;
-  border: 1px solid var(--line); transition: all 0.35s var(--ease);
-}
-.cg-cat-thumb img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform 0.6s var(--ease);
-}
-.cg-cat-card:hover .cg-cat-thumb {
-  border-color: var(--burgundy); transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(93, 10, 36, 0.12);
-}
-.cg-cat-card:hover .cg-cat-thumb img { transform: scale(1.06); }
-.cg-cat-name {
-  font-family: var(--serif); font-size: 1.15rem; color: var(--ink);
-  margin: 0; text-align: center; transition: color 0.2s ease;
-}
-.cg-cat-card:hover .cg-cat-name { color: var(--burgundy); }
-
-/* ── Featured Collections ── */
-.cg-coll-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 28px; margin-top: 40px;
-}
-.cg-coll-card {
-  background: var(--ivory); border: 1px solid var(--line);
-  border-radius: 2px; overflow: hidden; display: flex; flex-direction: column;
-  transition: all 0.3s ease;
-}
-.cg-coll-card:hover {
-  border-color: var(--gold); transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(0,0,0,0.06);
-}
-.cg-coll-img {
-  aspect-ratio: 4/5; overflow: hidden; background: #EAE3DA;
-}
-.cg-coll-img img {
-  width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;
-}
-.cg-coll-card:hover .cg-coll-img img { transform: scale(1.05); }
-.cg-coll-body { padding: 26px; display: flex; flex-direction: column; flex-grow: 1; }
-.cg-coll-title { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 8px; }
-.cg-coll-desc { font-size: 0.9rem; line-height: 1.6; color: var(--muted); margin-bottom: 20px; flex-grow: 1; }
-
-/* ── DESIGNS THAT NEVER REPEAT (Section 7) ── */
-.cg-excl-section {
-  background: linear-gradient(180deg, #1C030B 0%, #300512 40%, #5D0A24 100%);
-  color: var(--ivory); position: relative; overflow: hidden;
-}
-.cg-excl-section::after {
-  content: ''; position: absolute; inset: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(198, 161, 91, 0.12) 0%, transparent 60%);
-  pointer-events: none;
-}
-.cg-excl-inner {
-  display: grid; grid-template-columns: 1fr 1.15fr;
-  gap: clamp(40px, 6vw, 84px); align-items: center;
-}
-.cg-excl-copy { max-width: 540px; }
-.cg-excl-highlight-box {
-  background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(198, 161, 91, 0.35);
-  padding: 24px; border-radius: 2px; margin: 24px 0; backdrop-filter: blur(6px);
-}
-.cg-excl-highlight-box p {
-  font-family: var(--serif); font-size: 1.3rem; font-style: italic;
-  color: var(--gold-light); margin: 0; line-height: 1.5;
-}
-.cg-excl-gallery {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
-}
-.cg-excl-card {
-  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(250, 246, 241, 0.15);
-  border-radius: 2px; overflow: hidden; transition: all 0.3s ease; position: relative;
-}
-.cg-excl-card:hover { transform: translateY(-4px); border-color: var(--gold); }
-.cg-excl-img { aspect-ratio: 4/5; overflow: hidden; position: relative; }
-.cg-excl-img img { width: 100%; height: 100%; object-fit: cover; }
-.cg-one-badge {
-  position: absolute; top: 12px; left: 12px;
-  background: var(--burgundy); color: #FFF; font-size: 0.62rem;
-  letter-spacing: 0.2em; text-transform: uppercase; padding: 4px 10px;
-  font-weight: 600; border-radius: 1px;
-}
-.cg-excl-details { padding: 18px; }
-.cg-excl-details h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 6px; }
-.cg-excl-details span { font-size: 0.76rem; color: var(--gold-light); display: block; }
-
-/* ── The Art of Grown Diamonds ── */
-.cg-science-section { background: var(--ivory); }
-.cg-science-grid {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: clamp(40px, 6vw, 80px); align-items: center;
-}
-.cg-comp-pills { display: flex; flex-direction: column; gap: 12px; margin: 28px 0; }
-.cg-comp-pill {
-  background: var(--white); border: 1px solid var(--line);
-  padding: 16px 20px; border-radius: 2px; display: flex; justify-content: space-between;
-  align-items: center; font-size: 0.9rem;
-}
-.cg-comp-pill strong { color: var(--burgundy); }
-
-/* ── Why Carats by Grace ── */
-.cg-why-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 24px; margin-top: 44px; text-align: center;
-}
-.cg-why-card {
-  padding: 32px 20px 28px; background: var(--ivory); border: 1px solid var(--line);
-  border-radius: 2px; display: flex; flex-direction: column; align-items: center;
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.cg-why-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--gold);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
-}
-.cg-why-icon {
-  width: 50px; height: 50px; border-radius: 50%;
-  background: rgba(198, 161, 91, 0.12); color: var(--burgundy);
-  display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
-  transition: background 0.3s ease, color 0.3s ease;
-}
-.cg-why-card:hover .cg-why-icon {
-  background: var(--burgundy);
-  color: var(--ivory);
-}
-.cg-why-title {
-  font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
-  font-weight: 600; margin: 0 0 10px; color: var(--ink); line-height: 1.45;
-}
-.cg-why-desc { font-size: 0.84rem; line-height: 1.55; color: var(--muted); margin: 0; }
-
-/* ── Showroom Experience ── */
-.cg-showroom-grid {
-  display: grid; grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(40px, 6vw, 80px); align-items: center;
-}
-.cg-showroom-card {
-  background: var(--ivory); border: 1px solid var(--line);
-  padding: clamp(24px, 4vw, 36px); border-radius: 2px;
-}
-
-/* ── Testimonials ── */
-.cg-testi-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 24px; margin-top: 36px;
-}
-.cg-testi-card {
-  background: var(--white); border: 1px solid var(--line);
-  padding: 30px; border-radius: 2px; display: flex; flex-direction: column;
-}
-.cg-testi-quote {
-  font-family: var(--serif); font-size: 1.15rem; font-style: italic;
-  line-height: 1.6; color: #2B2423; flex-grow: 1; margin-bottom: 20px;
-}
-
-/* ── Instagram Grid ── */
-.cg-insta-grid {
-  display: grid; grid-template-columns: repeat(6, 1fr);
-  gap: 12px; margin: 36px 0;
-}
-.cg-insta-item {
-  aspect-ratio: 1/1; overflow: hidden; border-radius: 2px; position: relative;
-}
-.cg-insta-item img {
-  width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
-}
-.cg-insta-item:hover img { transform: scale(1.08); }
-
-/* ── Certified Authenticity ── */
-.cg-cert-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: clamp(40px, 6vw, 80px);
-  align-items: center;
-}
-.cg-cert-card {
-  background: var(--ivory);
-  border: 1px solid var(--line);
-  padding: clamp(20px, 4vw, 32px);
-  border-radius: 2px;
-  text-align: center;
-}
-.cg-cert-img {
-  width: 100%;
-  height: clamp(180px, 30vw, 240px);
-  object-fit: cover;
-  border-radius: 2px;
-  display: block;
-}
-
-/* ── Brand Philosophy ── */
-.cg-philosophy-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(40px, 6vw, 84px);
-  align-items: center;
-}
-.cg-philosophy-img-wrap {
-  border-radius: 2px;
-  overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
-}
-.cg-philosophy-img {
-  width: 100%;
-  height: clamp(280px, 45vw, 520px);
-  object-fit: cover;
-  display: block;
-}
-
-/* Responsive */
-@media (max-width: 1100px) {
-  .cg-cat-grid { grid-template-columns: repeat(3, 1fr); }
-  .cg-why-grid { grid-template-columns: repeat(2, 1fr); }
-  .cg-testi-grid { grid-template-columns: 1fr; }
-  .cg-coll-grid { grid-template-columns: 1fr; }
-  .cg-insta-grid { grid-template-columns: repeat(3, 1fr); }
-}
-
-@media (max-width: 860px) {
-  .cg-nav-desktop { display: none; }
-  .cg-burger { display: grid; }
-  .cg-excl-inner,
-  .cg-science-grid,
-  .cg-cert-grid,
-  .cg-philosophy-grid,
-  .cg-showroom-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .cg-excl-gallery { grid-template-columns: 1fr; }
-  .cg-why-grid { grid-template-columns: repeat(2, 1fr); }
-  .cg-cat-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 600px) {
-  .cg-why-grid { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 540px) {
-  .cg-cert-grid .cg-btn,
-  .cg-philosophy-grid .cg-btn {
-    width: 100%;
-    justify-content: center;
-    box-sizing: border-box;
-  }
-  .cg-cert-card {
-    padding: 20px 16px;
-  }
-  .cg-philosophy-img {
-    height: 300px;
-  }
-}
-`;
-
-export default function HomePage() {
-  useDocumentTitle('Your Grown Diamond Destination · Premium Fine Jewellery');
-  const navigate = useNavigate();
-  const { items: wishlistItems } = useWishlist();
-  const { toggleSearch } = useUI();
-
-
-  const productsList = useMemo(() => getStoredProducts(), []);
-  const exclusiveShowcase = useMemo(() => {
-    return productsList.filter((p) => p.isOneOfOne || p.collection === 'the-empress').slice(0, 4);
-  }, [productsList]);
-
+function StudioProductCard({ product }) {
+  const images = product.images?.length ? product.images : [];
+  const [angleIdx, setAngleIdx] = useState(0);
+  const currentSrc = images[angleIdx] || images[0];
 
   return (
-    <div className="cg-page">
-      <style>{HOME_CSS}</style>
-
-      {/* ============================================================
-          1. HERO — SPOTLIT 3D PEDESTAL STAGE (ideas 2 · 01-sale-hero)
-          ============================================================ */}
-      <PedestalHeroStage />
-
-      {/* ============================================================
-          2. 4-CHAPTER 3D DIAMOND ANATOMY & CHAMPAGNE RIBBON SWIRL
-          ============================================================ */}
-      <DiamondAnatomyAndSwirl />
-
-      {/* ============================================================
-          3. INTERACTIVE 3D WALKABLE ATELIER PORTAL (ideas 1)
-          ============================================================ */}
-      <Atelier3DShowcaseSection />
-
-      {/* ============================================================
-          PART 2: SECTION 5 — SHOP BY CATEGORY
-          ============================================================ */}
-      <section className="cg-section" aria-label="Shop by Category">
-        <div className="cg-wrap">
-          <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto' }}>
-            <span className="cg-eyebrow">Explore Our Silhouettes</span>
-            <h2 className="cg-display" style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)' }}>
-              Curated by Category
-            </h2>
-          </div>
-
-          <div className="cg-cat-grid">
-            {CATEGORIES.map((cat) => (
-              <Link key={cat.slug} to={`/collections/${cat.slug}`} className="cg-cat-card">
-                <div className="cg-cat-thumb">
-                  <img src={cat.image} alt={cat.name} loading="lazy" />
-                </div>
-                <h3 className="cg-cat-name">{cat.name}</h3>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          THE EXCLUSIVE COLLECTION (Swipable Section with View More Card)
-          Placed just above Featured Collections
-          ============================================================ */}
-      <ExclusiveSwipableSection />
-
-      {/* ============================================================
-          PART 2: SECTION 6 — FEATURED COLLECTIONS
-          ============================================================ */}
-      <section className="cg-section" style={{ background: 'var(--ivory)', borderTop: '1px solid var(--line)' }}>
-        <div className="cg-wrap">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 16, marginBottom: 36 }}>
-            <div>
-              <span className="cg-eyebrow">Atelier Signatures</span>
-              <h2 className="cg-display" style={{ fontSize: 'clamp(2rem, 4vw, 3.2rem)', margin: 0 }}>
-                Featured Collections
-              </h2>
-            </div>
-            <Link to="/collections" className="cg-btn cg-btn-outline" style={{ minHeight: 42, padding: '0 20px' }}>
-              View All Edits <ArrowRight size={15} />
-            </Link>
-          </div>
-
-          <div className="cg-coll-grid">
-            {COLLECTIONS.slice(0, 3).map((coll) => (
-              <article key={coll.slug} className="cg-coll-card">
-                <div className="cg-coll-img">
-                  <img src={coll.heroImage} alt={coll.name} loading="lazy" />
-                </div>
-                <div className="cg-coll-body">
-                  <span style={{ fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--gold)', fontWeight: 600, marginBottom: 6 }}>
-                    {coll.tagline}
-                  </span>
-                  <h3 className="cg-coll-title">{coll.name}</h3>
-                  <p className="cg-coll-desc">{coll.description}</p>
-                  <div style={{ display: 'flex', gap: 10, marginTop: 'auto' }}>
-                    <Link to={`/collections/${coll.slug}`} className="cg-btn cg-btn-solid" style={{ flexGrow: 1, minHeight: 44, padding: '0 16px', fontSize: '0.72rem' }}>
-                      DISCOVER COLLECTION
-                    </Link>
-                    <a
-                      href={buildWhatsAppUrl({
-                        type: 'general',
-                        customMessage: `Hello Carats by Grace! I am interested in exploring ${coll.name} collection. Please share designs.`,
-                      })}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="cg-btn cg-btn-outline"
-                      style={{ minHeight: 44, padding: '0 14px' }}
-                      title="Enquire on WhatsApp"
-                    >
-                      <MessageCircle size={16} />
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          PART 2: SECTION 7 — NEW SECTION: DESIGNS THAT NEVER REPEAT
-          ============================================================ */}
-      <section className="cg-section cg-excl-section" aria-label="Designs That Never Repeat">
-        <div className="cg-wrap">
-          <div className="cg-excl-inner">
-            <div className="cg-excl-copy">
-              <span className="cg-eyebrow cg-eyebrow-light">
-                The Ultimate Expression of Exclusivity
-              </span>
-              <h2 className="cg-display cg-display-light" style={{ fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)' }}>
-                DESIGNS THAT NEVER REPEAT.
-              </h2>
-              <div style={{ fontFamily: 'var(--serif)', fontSize: '1.4rem', color: 'var(--gold-light)', fontStyle: 'italic', marginBottom: 20 }}>
-                One Design. One Owner. Forever Yours.
-              </div>
-
-              <p style={{ color: 'rgba(250, 246, 241, 0.88)', lineHeight: 1.8, fontSize: '1rem' }}>
-                Some things are too special to be made twice. Every exclusive
-                design at Carats by Grace is thoughtfully envisioned to stand
-                apart. Created as a one-time expression of artistry, each design
-                is available for a single purchase only. Once it finds its
-                owner, it will never be recreated.
-              </p>
-
-              <div className="cg-excl-highlight-box">
-                <p>
-                  "Because true exclusivity isn't about owning something rare.
-                  It's about owning something no one else can."
-                </p>
-              </div>
-
-              <Link to="/exclusive-designs" className="cg-btn cg-btn-gold">
-                DISCOVER EXCLUSIVE DESIGNS
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-
-            {/* Exclusive Pieces Visual Mini-Grid */}
-            <div className="cg-excl-gallery">
-              {exclusiveShowcase.slice(0, 2).map((piece) => (
-                <div key={piece.id} className="cg-excl-card">
-                  <div className="cg-excl-img">
-                    <img src={piece.images[0]} alt={piece.name} loading="lazy" />
-                    <span className="cg-one-badge">ONE OF ONE</span>
-                  </div>
-                  <div className="cg-excl-details">
-                    <h3>{piece.name}</h3>
-                    <div style={{ marginTop: 12 }}>
-                      <Link
-                        to={`/products/${piece.slug}`}
-                        style={{ fontSize: '0.72rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: '#FFF', textDecoration: 'underline' }}
-                      >
-                        Explore Creation →
-                      </Link>
-                    </div>
-                  </div>
-                </div>
+    <Link
+      to={`/products/${product.slug}`}
+      className={styles.productCard}
+      onMouseEnter={() => {
+        if (images.length > 1) setAngleIdx(1);
+      }}
+      onMouseLeave={() => setAngleIdx(0)}
+    >
+      <div className={styles.productMedia}>
+        <img
+          src={currentSrc}
+          alt={product.name}
+          className={styles.productImg}
+          loading="lazy"
+        />
+        {images.length > 1 && (
+          <>
+            <span className={styles.angleCountPill}>{images.length} angles</span>
+            <div className={styles.cardAngles}>
+              {images.map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`View angle ${idx + 1} of ${product.name}`}
+                  className={`${styles.cardAngleDot} ${
+                    idx === angleIdx ? styles.cardAngleDotActive : ''
+                  }`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setAngleIdx(idx);
+                  }}
+                />
               ))}
             </div>
+          </>
+        )}
+      </div>
+
+      <div className={styles.productInfo}>
+        <h3 className={styles.productName}>{product.name}</h3>
+        <p className={styles.productMeta}>
+          {product.metal} · {product.diamondShape}
+        </p>
+      </div>
+    </Link>
+  );
+}
+
+export default function HomePage() {
+  useDocumentTitle('Carats by Grace — Grown Diamond Fine Jewellery Atelier');
+
+  const catalog = useMemo(() => getStoredProducts(), []);
+  const newStudioProducts = useMemo(
+    () => catalog.filter((p) => p.isStudioNew),
+    [catalog]
+  );
+
+  const multiAngleProducts = useMemo(
+    () => newStudioProducts.filter((p) => (p.images?.length || 0) > 1),
+    [newStudioProducts]
+  );
+
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [selectedInspectIdx, setSelectedInspectIdx] = useState(0);
+  const [inspectAngleIdx, setInspectAngleIdx] = useState(0);
+  const [isMobileHero, setIsMobileHero] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 760px)').matches : false
+  );
+  const [reduceMotion, setReduceMotion] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+
+  // Scroll-linked 3D hero refs (updated directly via rAF for 60fps smoothness)
+  const heroTrackRef = useRef(null);
+  const heroBgRef = useRef(null);
+  const heroScrimRef = useRef(null);
+  const heroCueRef = useRef(null);
+  const heroKickerRef = useRef(null);
+  const heroTitleRef = useRef(null);
+  const heroRuleRef = useRef(null);
+  const heroSubRef = useRef(null);
+  const heroCtasRef = useRef(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    const mqMobile = window.matchMedia('(max-width: 760px)');
+    const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const onMobile = (e) => setIsMobileHero(e.matches);
+    const onReduce = (e) => setReduceMotion(e.matches);
+    mqMobile.addEventListener?.('change', onMobile);
+    mqReduce.addEventListener?.('change', onReduce);
+    return () => {
+      mqMobile.removeEventListener?.('change', onMobile);
+      mqReduce.removeEventListener?.('change', onReduce);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || reduceMotion) return undefined;
+
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const seg = (p, start, end) => {
+      const raw = (p - start) / (end - start);
+      return easeOutCubic(Math.max(0, Math.min(1, raw)));
+    };
+
+    let rafId = null;
+    const update = () => {
+      rafId = null;
+      const track = heroTrackRef.current;
+      if (!track) return;
+
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+      const p = Math.max(0, Math.min(1, -rect.top / scrollable));
+
+      // Background subtle 3D zoom-back + scrim deepen
+      if (heroBgRef.current) {
+        const bgScale = 1 + p * 0.065;
+        heroBgRef.current.style.transform = `translate3d(0, 0, 0) scale(${bgScale.toFixed(4)})`;
+      }
+      if (heroScrimRef.current) {
+        heroScrimRef.current.style.opacity = (seg(p, 0.04, 0.56) * 0.82).toFixed(3);
+      }
+
+      // Scroll cue fades out right away
+      if (heroCueRef.current) {
+        const cueOut = seg(p, 0.0, 0.14);
+        heroCueRef.current.style.opacity = (1 - cueOut).toFixed(3);
+        heroCueRef.current.style.transform = `translate(-50%, ${(cueOut * 16).toFixed(1)}px)`;
+      }
+
+      // Kicker enters from the left in 3D
+      if (heroKickerRef.current) {
+        const t = seg(p, 0.08, 0.42);
+        const inv = 1 - t;
+        heroKickerRef.current.style.opacity = t.toFixed(3);
+        heroKickerRef.current.style.transform = `translate3d(${(-inv * 90).toFixed(1)}px, 0, ${(-inv * 110).toFixed(1)}px) rotateY(${(inv * 22).toFixed(2)}deg)`;
+      }
+
+      // Main headline swings in powerfully from the left in 3D
+      if (heroTitleRef.current) {
+        const t = seg(p, 0.16, 0.54);
+        const inv = 1 - t;
+        heroTitleRef.current.style.opacity = t.toFixed(3);
+        heroTitleRef.current.style.transform = `translate3d(${(-inv * 150).toFixed(1)}px, 0, ${(-inv * 180).toFixed(1)}px) rotateY(${(inv * 28).toFixed(2)}deg)`;
+      }
+
+      // Champagne hairline expands from center
+      if (heroRuleRef.current) {
+        const t = seg(p, 0.34, 0.66);
+        heroRuleRef.current.style.opacity = t.toFixed(3);
+        heroRuleRef.current.style.transform = `scaleX(${t.toFixed(3)})`;
+      }
+
+      // Subtitle swings in from the right in 3D
+      if (heroSubRef.current) {
+        const t = seg(p, 0.28, 0.64);
+        const inv = 1 - t;
+        heroSubRef.current.style.opacity = t.toFixed(3);
+        heroSubRef.current.style.transform = `translate3d(${(inv * 150).toFixed(1)}px, 0, ${(-inv * 180).toFixed(1)}px) rotateY(${(-inv * 28).toFixed(2)}deg)`;
+      }
+
+      // Action buttons tilt up forward in 3D and become clickable once revealed
+      if (heroCtasRef.current) {
+        const t = seg(p, 0.44, 0.78);
+        const inv = 1 - t;
+        heroCtasRef.current.style.opacity = t.toFixed(3);
+        heroCtasRef.current.style.transform = `translate3d(0, ${(inv * 56).toFixed(1)}px, ${(-inv * 120).toFixed(1)}px) rotateX(${(inv * 24).toFixed(2)}deg)`;
+        heroCtasRef.current.style.pointerEvents = t > 0.35 ? 'auto' : 'none';
+      }
+    };
+
+    const onScrollOrResize = () => {
+      if (rafId === null) rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize);
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
+  }, [reduceMotion]);
+
+  const filteredProducts = useMemo(() => {
+    if (activeFilter === 'all') return newStudioProducts;
+    return newStudioProducts.filter((p) => p.category === activeFilter);
+  }, [activeFilter, newStudioProducts]);
+
+  const duoRingA = catalog.find((p) => p.id === 'cg-new-olive-leaf-ring') || newStudioProducts[0];
+  const duoRingB = catalog.find((p) => p.id === 'cg-new-petal-bypass-ring') || newStudioProducts[1];
+
+  const vaultPieceA =
+    catalog.find((p) => p.id === 'cg-new-marquise-toi-et-moi-ring') || newStudioProducts[0];
+  const vaultPieceB =
+    catalog.find((p) => p.id === 'cg-new-emerald-diamond-bracelet') || newStudioProducts[1];
+
+  const atelierCardA =
+    catalog.find((p) => p.id === 'cg-new-dome-pave-bangle') || newStudioProducts[0];
+  const atelierCardB =
+    catalog.find((p) => p.id === 'cg-new-emerald-diamond-bracelet') || newStudioProducts[1];
+  const atelierCardC =
+    catalog.find((p) => p.id === 'cg-new-pear-floral-studs') || newStudioProducts[2];
+
+  const activeInspect = multiAngleProducts[selectedInspectIdx] || multiAngleProducts[0];
+  const activeInspectImages = activeInspect?.images || [];
+
+  const handleSelectInspect = (idx) => {
+    setSelectedInspectIdx(idx);
+    setInspectAngleIdx(0);
+  };
+
+  return (
+    <main className={styles.page}>
+      {/* ============================================================
+          1. HERO — FULL-BLEED VIDEO WITH SCROLL-LINKED 3D TEXT REVEAL
+          (Pure video on load; no product card; text enters in 3D on scroll)
+          ============================================================ */}
+      <section
+        ref={heroTrackRef}
+        className={`${styles.heroTrack} ${reduceMotion ? styles.heroReduced : ''}`}
+        aria-label="Carats by Grace featured film"
+      >
+        <div className={styles.heroSticky}>
+          <div ref={heroBgRef} className={styles.heroBgWrap}>
+            {reduceMotion ? (
+              <img
+                src={isMobileHero ? HERO_ASSETS.posterMobile : HERO_ASSETS.posterDesktop}
+                alt="Carats by Grace fine grown diamond jewellery"
+                className={styles.heroBgImg}
+              />
+            ) : (
+              <video
+                key={isMobileHero ? 'hero-mobile' : 'hero-desktop'}
+                src={isMobileHero ? HERO_ASSETS.videoMobile : HERO_ASSETS.videoDesktop}
+                poster={isMobileHero ? HERO_ASSETS.posterMobile : HERO_ASSETS.posterDesktop}
+                className={styles.heroBgImg}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                aria-hidden="true"
+              />
+            )}
+          </div>
+          <div ref={heroScrimRef} className={styles.heroScrim} aria-hidden="true" />
+
+          <div className={styles.heroRevealStage}>
+            <span
+              ref={heroKickerRef}
+              className={`${styles.heroKicker} ${styles.heroAnimItem}`}
+            >
+              Mahanagar, Lucknow · Certified Grown Diamonds
+            </span>
+            <h1
+              ref={heroTitleRef}
+              className={`${styles.heroTitle} ${styles.heroAnimItem}`}
+            >
+              Quiet radiance, sculpted to endure.
+            </h1>
+            <div ref={heroRuleRef} className={styles.heroRule} aria-hidden="true" />
+            <p
+              ref={heroSubRef}
+              className={`${styles.heroSub} ${styles.heroAnimItem}`}
+            >
+              Discover our newest studio release of IGI-certified grown diamond
+              rings, hinged bangles, bracelets, and floral studs — captured from
+              every angle and crafted in BIS-hallmarked 18KT gold.
+            </p>
+            <div
+              ref={heroCtasRef}
+              className={`${styles.heroCtas} ${styles.heroAnimItem}`}
+            >
+              <a href="#new-release" className={styles.btnGold}>
+                Explore the new edit
+                <ArrowRight size={16} />
+              </a>
+              <Link to="/atelier" className={styles.btnGhostLight}>
+                <Box size={16} />
+                Enter 3D Atelier
+              </Link>
+            </div>
+          </div>
+
+          <div ref={heroCueRef} className={styles.scrollCue} aria-hidden="true">
+            <span>Scroll</span>
+            <span className={styles.scrollCueLine} />
           </div>
         </div>
       </section>
 
       {/* ============================================================
-          MUSE ARC — DRIFTING CURVED PORTRAITS (ideas 2 · 05-muse-arc)
+          2. NEW STUDIO ARRIVALS (All 13 Grouped New Creations)
           ============================================================ */}
-      <DiamondMuseArcSection />
-
-      {/* ============================================================
-          ATELIER FILM STAGE — BLURRED HALO & STILLS (ideas 2 · 06)
-          ============================================================ */}
-      <AtelierFilmStage />
-
-      {/* ============================================================
-          TILTED DIAMOND BAR CAROUSEL (ideas 2 · 07-swatch-bar)
-          ============================================================ */}
-      <DiamondSwatchBar />
-
-      {/* ============================================================
-          INTERACTIVE SVG TRY-ON & CUT FINDER (ideas 2 · 10)
-          ============================================================ */}
-      <DiamondTryOnFinder />
-
-      {/* ============================================================
-          TOP 7 SIGNATURE EDIT PEDESTALS (ideas 2 · 11-the-edit)
-          ============================================================ */}
-      <TheEditPedestals />
-
-      {/* ============================================================
-          PART 2: SECTION 10 — WHY CHOOSE CARATS BY GRACE?
-          ============================================================ */}
-      <section className="cg-section" style={{ background: '#FAF6F1', borderTop: '1px solid var(--line)' }}>
-        <div className="cg-wrap">
-          <div style={{ textAlign: 'center', maxWidth: 680, margin: '0 auto' }}>
-            <span className="cg-eyebrow">The Atelier Distinction</span>
-            <h2 className="cg-display" style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)', fontStyle: 'italic', textTransform: 'uppercase' }}>
-              Why Choose Carats by Grace?
-            </h2>
-            <p style={{ fontSize: '1.05rem', color: 'var(--muted)', marginTop: '-6px', marginBottom: '8px', lineHeight: 1.6 }}>
-              The assurance behind every brilliant creation.
-            </p>
-          </div>
-
-          <div className="cg-why-grid">
-            <div className="cg-why-card">
-              <div className="cg-why-icon"><Award size={22} /></div>
-              <h3 className="cg-why-title">01. IGI CERTIFIED DIAMONDS</h3>
-              <p className="cg-why-desc">Every diamond comes with trusted IGI certification and verified authenticity.</p>
+      <section
+        id="new-release"
+        className={`${styles.section} ${styles.sectionIvory}`}
+      >
+        <div className={styles.wrap}>
+          <div className={styles.sectionHeadRow}>
+            <div>
+              <span className={styles.kicker}>Atelier release</span>
+              <h2 className={styles.heading}>New studio arrivals</h2>
+              <p className={styles.lead}>
+                Thirteen newly photographed creations, with multi-angle studio
+                views grouped directly inside each piece.
+              </p>
             </div>
-
-            <div className="cg-why-card">
-              <div className="cg-why-icon"><Gem size={22} /></div>
-              <h3 className="cg-why-title">02. VVS CLARITY DIAMONDS</h3>
-              <p className="cg-why-desc">Exceptional brilliance, superior clarity and exquisite sparkle.</p>
-            </div>
-
-            <div className="cg-why-card">
-              <div className="cg-why-icon"><ShieldCheck size={22} /></div>
-              <h3 className="cg-why-title">03. BIS HALLMARKED GOLD</h3>
-              <p className="cg-why-desc">Gold jewellery crafted with BIS-hallmarked gold, assuring verified purity.</p>
-            </div>
-
-            <div className="cg-why-card">
-              <div className="cg-why-icon"><CircleDollarSign size={22} /></div>
-              <h3 className="cg-why-title">04. ASSURED BUYBACK</h3>
-              <p className="cg-why-desc">Enjoy the confidence of an assured buyback policy.</p>
-            </div>
-
-            <div className="cg-why-card">
-              <div className="cg-why-icon"><RefreshCw size={22} /></div>
-              <h3 className="cg-why-title">05. LIFETIME EXCHANGE</h3>
-              <p className="cg-why-desc">The flexibility to exchange your jewellery with our lifetime exchange benefit.</p>
-            </div>
-
-            <div className="cg-why-card">
-              <div className="cg-why-icon"><Truck size={22} /></div>
-              <h3 className="cg-why-title">06. PAN INDIA DELIVERY</h3>
-              <p className="cg-why-desc">Bringing exceptional brilliance right to your doorstep, across India.</p>
-            </div>
-
-            <div className="cg-why-card">
-              <div className="cg-why-icon"><Crown size={22} /></div>
-              <h3 className="cg-why-title">07. EXCLUSIVE ONE-TIME DESIGNS</h3>
-              <p className="cg-why-desc">Distinctive creations, designed to be yours alone. No repeats, just exclusivity.</p>
-            </div>
-
-            <div className="cg-why-card">
-              <div className="cg-why-icon"><Compass size={22} /></div>
-              <h3 className="cg-why-title">08. BESPOKE CUSTOMISATION</h3>
-              <p className="cg-why-desc">Personalise your diamonds with designs crafted around your vision.</p>
-            </div>
-          </div>
-
-          <div style={{ textAlign: 'center', marginTop: 36 }}>
-            <Link
-              to="/purchase-policy"
-              style={{
-                fontSize: '0.76rem',
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                color: 'var(--burgundy)',
-                fontWeight: 600,
-                textDecoration: 'underline',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-              }}
-            >
-              <span>Explore Full Lifetime Exchange &amp; Buy Back Terms</span>
-              <ArrowRight size={14} />
+            <Link to="/collections" className={styles.btnOutline}>
+              Browse full catalogue
+              <ArrowRight size={15} />
             </Link>
           </div>
+
+          <div className={styles.filterTabs} role="tablist" aria-label="Filter new arrivals">
+            {FILTER_TABS.map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === tab.key}
+                className={`${styles.filterTab} ${
+                  activeFilter === tab.key ? styles.filterTabActive : ''
+                }`}
+                onClick={() => setActiveFilter(tab.key)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <div className={styles.productGrid}>
+            {filteredProducts.map((product) => (
+              <StudioProductCard key={product.id} product={product} />
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ============================================================
-          PART 2: SECTION 11 — IGI CERTIFICATION & QUALITY ASSURANCE
+          3. 3D COUTURE × STUDIO DUO BANNER
           ============================================================ */}
-      <section className="cg-section" style={{ background: 'var(--white)' }}>
-        <div className="cg-wrap">
-          <div className="cg-cert-grid">
+      <section className={`${styles.section} ${styles.sectionWhite}`}>
+        <div className={styles.wrap}>
+          <div className={styles.duoGrid}>
+            <div className={styles.duoMediaStack}>
+              <Tilt3DStage className={styles.duoMainStage} maxTilt={5}>
+                <img
+                  src="/assets/model1/m1_8247_final.webp"
+                  alt="Model wearing Carats by Grace diamond suite in burgundy couture"
+                  className={styles.duoMainImg}
+                  loading="lazy"
+                />
+              </Tilt3DStage>
+              <Tilt3DStage className={styles.duoInset} maxTilt={6}>
+                <img
+                  src="/assets/model1/m1_8252_final.webp"
+                  alt="Close-up diamond cocktail ring and choker"
+                  loading="lazy"
+                />
+              </Tilt3DStage>
+            </div>
+
             <div>
-              <span className="cg-eyebrow">
-                <ShieldCheck size={14} /> Certified Authenticity
-              </span>
-              <h2 className="cg-display" style={{ fontSize: 'clamp(2rem, 3.8vw, 3.4rem)' }}>
-                BRILLIANCE, BACKED BY CERTIFICATION.
+              <span className={styles.kicker}>Sculpted for movement</span>
+              <h2 className={styles.heading}>
+                Botanical light in 18KT gold.
               </h2>
-              <p style={{ fontSize: '1rem', lineHeight: 1.8, color: '#4A3E3D' }}>
-                Every centre stone grown diamond in our collection is
-                independently certified by the International Gemological
-                Institute (IGI). Our gemologists ensure precision evaluation of
-                Cut, Colour, Clarity, and Carat weight, giving you complete
-                transparency.
+              <p className={styles.lead}>
+                Balanced proportions and airy openwork galleries allow every
+                diamond to gather light naturally—whether worn quietly during
+                the day or layered beside couture silk at dusk.
               </p>
 
-              <div style={{ margin: '24px 0', display: 'flex', flexDirection: 'column', gap: 12 }}>
-                <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                  <CheckCircle2 size={18} color="var(--gold)" />
-                  <span style={{ fontSize: '0.92rem' }}>100% Type IIa Optical Purity</span>
-                </div>
-                <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                  <CheckCircle2 size={18} color="var(--gold)" />
-                  <span style={{ fontSize: '0.92rem' }}>Unique Girdle Laser Inscription</span>
-                </div>
-                <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-                  <CheckCircle2 size={18} color="var(--gold)" />
-                  <span style={{ fontSize: '0.92rem' }}>Zero Conflict · Responsible Modern Origin</span>
-                </div>
+              <div className={styles.duoMiniProducts}>
+                {[duoRingA, duoRingB].filter(Boolean).map((ring) => (
+                  <Link
+                    key={ring.id}
+                    to={`/products/${ring.slug}`}
+                    className={styles.duoMiniCard}
+                  >
+                    <div className={styles.duoMiniImgWrap}>
+                      <img src={ring.images[0]} alt={ring.name} loading="lazy" />
+                    </div>
+                    <div className={styles.duoMiniBody}>
+                      <h3 className={styles.duoMiniTitle}>{ring.name}</h3>
+                      <p className={styles.duoMiniSub}>{ring.metal}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
 
-              <Link to="/grown-diamonds" className="cg-btn cg-btn-solid">
-                KNOW YOUR DIAMOND
-                <ArrowRight size={16} />
-              </Link>
-            </div>
-
-            <div className="cg-cert-card">
-              <span style={{ display: 'inline-block', padding: '6px 16px', background: 'var(--burgundy)', color: '#FFF', fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 18 }}>
-                Independent IGI Laboratory Report
-              </span>
-              <h4 style={{ fontFamily: 'var(--serif)', fontSize: '1.4rem', margin: '0 0 10px' }}>
-                Verified Diamond Documentation
-              </h4>
-              <p style={{ fontSize: '0.85rem', color: 'var(--muted)', margin: '0 0 20px' }}>
-                Every diamond is delivered with authentic grading documentation.
-              </p>
-              <img
-                src="/assets/categories/cat_pendants.webp"
-                alt="Diamond Inspection"
-                className="cg-cert-img"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          PART 2: SECTION 12 — ABOUT US / BRAND STORY
-          ============================================================ */}
-      <section className="cg-section" style={{ background: 'var(--burgundy)', color: 'var(--ivory)' }}>
-        <div className="cg-wrap">
-          <div className="cg-philosophy-grid">
-            <div className="cg-philosophy-img-wrap">
-              <img
-                src="/assets/model1/m1_8446_final.webp"
-                alt="Carats by Grace Craftsmanship and Heritage"
-                loading="lazy"
-                className="cg-philosophy-img"
-              />
-            </div>
-
-            <div>
-              <span className="cg-eyebrow cg-eyebrow-light">
-                The Brand Philosophy
-              </span>
-              <h2 className="cg-display cg-display-light" style={{ fontSize: 'clamp(2rem, 4vw, 3.4rem)' }}>
-                WHERE EVERY DIAMOND FINDS ITS STORY.
-              </h2>
-              <p style={{ color: 'rgba(250, 246, 241, 0.88)', lineHeight: 1.8, fontSize: '1rem', marginBottom: 18 }}>
-                Carats by Grace was born from a shared vision of bringing a fresh
-                perspective to the world of fine jewellery — one that celebrates
-                grown diamonds, distinctive design and the beauty of
-                individuality.
-              </p>
-              <p style={{ color: 'rgba(250, 246, 241, 0.88)', lineHeight: 1.8, fontSize: '1rem', marginBottom: 28 }}>
-                Founded by Nishi and Prateek, we create more than jewellery; we
-                create an invitation to celebrate your own radiance without
-                convention.
-              </p>
-              <Link to="/about" className="cg-btn cg-btn-ghost-light">
-                READ OUR STORY
-                <ArrowRight size={16} />
+              <Link to="/collections/rings" className={styles.btnSolid}>
+                Explore all rings
+                <ArrowRight size={15} />
               </Link>
             </div>
           </div>
@@ -939,111 +493,384 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
-          PART 2: SECTION 13 — SHOWROOM EXPERIENCE
+          4. FULL-BLEED 3D WALKABLE ATELIER BANNER
           ============================================================ */}
-      <section className="cg-section" style={{ background: 'var(--white)' }}>
-        <div className="cg-wrap">
-          <div className="cg-showroom-grid">
-            <div className="cg-showroom-card">
-              <span className="cg-eyebrow">
-                <MapPin size={14} /> Flagship Boutique
-              </span>
-              <h2 className="cg-display" style={{ fontSize: 'clamp(2.2rem, 4vw, 3.2rem)' }}>
-                EXPERIENCE THE BRILLIANCE.
-              </h2>
-              <p style={{ fontSize: '1.02rem', lineHeight: 1.75, color: '#4A3E3D', marginBottom: 24 }}>
-                Discover your next treasured piece at Carats by Grace,
-                Mahanagar, Lucknow.
-              </p>
+      <section className={styles.atelierBanner} aria-label="Interactive 3D Atelier">
+        <img
+          src="/assets/model2/m2_8371.webp"
+          alt="Emerald and diamond high jewellery campaign"
+          className={styles.atelierBg}
+          loading="lazy"
+        />
+        <div className={styles.atelierScrim} aria-hidden="true" />
 
-              <div style={{ marginBottom: 20 }}>
-                <strong style={{ display: 'block', fontSize: '0.8rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 4 }}>
-                  Showroom Address
-                </strong>
-                <p style={{ margin: 0, fontSize: '0.96rem', color: 'var(--ink)' }}>
-                  {SHOWROOM_ADDRESS}
+        <div className={styles.atelierInner}>
+          <div className={styles.atelierCardsWrap}>
+            {atelierCardA && (
+              <Link
+                to={`/atelier?piece=${atelierCardA.id}`}
+                className={`${styles.atelierFloatCard} ${styles.floatA}`}
+              >
+                <img src={atelierCardA.images[0]} alt={atelierCardA.name} loading="lazy" />
+                <span className={styles.atelierFloatCaption}>Dome Pavé Bangle</span>
+              </Link>
+            )}
+            {atelierCardB && (
+              <Link
+                to={`/atelier?piece=${atelierCardB.id}`}
+                className={`${styles.atelierFloatCard} ${styles.floatB}`}
+              >
+                <img src={atelierCardB.images[0]} alt={atelierCardB.name} loading="lazy" />
+                <span className={styles.atelierFloatCaption}>Verdi Emerald Bracelet</span>
+              </Link>
+            )}
+            {atelierCardC && (
+              <Link
+                to={`/atelier?piece=${atelierCardC.id}`}
+                className={`${styles.atelierFloatCard} ${styles.floatC}`}
+              >
+                <img src={atelierCardC.images[0]} alt={atelierCardC.name} loading="lazy" />
+                <span className={styles.atelierFloatCaption}>Solaris Floral Studs</span>
+              </Link>
+            )}
+          </div>
+
+          <div className={styles.atelierCopy}>
+            <span className={`${styles.kicker} ${styles.kickerLight}`}>
+              Interactive virtual salon
+            </span>
+            <h2 className={`${styles.heading} ${styles.headingLight}`}>
+              Walk our diamond atelier in 3D.
+            </h2>
+            <p className={`${styles.lead} ${styles.leadLight}`}>
+              Step inside our digital boutique to explore every newly added ring,
+              hinged bangle, emerald tennis bracelet, and floral stud inside its
+              own glass vitrine—complete with multi-angle studio previews.
+            </p>
+            <div className={styles.atelierActions}>
+              <Link to="/atelier" className={styles.btnGold}>
+                <Box size={16} />
+                Enter 3D Atelier
+              </Link>
+              <Link to="/contact" className={styles.btnGhostLight}>
+                Book a private viewing
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          5. SHOP BY SILHOUETTE (Clean 6-Column Strip)
+          ============================================================ */}
+      <section className={`${styles.section} ${styles.sectionIvory}`}>
+        <div className={styles.wrap}>
+          <div style={{ textAlign: 'center', maxWidth: 620, margin: '0 auto' }}>
+            <span className={styles.kicker}>Curated silhouettes</span>
+            <h2 className={styles.heading}>Explore by category</h2>
+          </div>
+
+          <div className={styles.silhouetteGrid}>
+            {SILHOUETTES.map((item) => (
+              <Link
+                key={item.slug}
+                to={`/collections/${item.slug}`}
+                className={styles.silhouetteCard}
+              >
+                <div className={styles.silhouetteThumb}>
+                  <img src={item.img} alt={item.name} loading="lazy" />
+                </div>
+                <h3 className={styles.silhouetteName}>{item.name}</h3>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          6. MULTI-ANGLE 3D INSPECTION STAGE
+          ============================================================ */}
+      {activeInspect && (
+        <section className={`${styles.section} ${styles.sectionWhite}`}>
+          <div className={styles.wrap}>
+            <div className={styles.angleGrid}>
+              <div>
+                <span className={styles.kicker}>Every clasp and profile</span>
+                <h2 className={styles.heading}>Inspect from every angle.</h2>
+                <p className={styles.lead}>
+                  Select a creation below to tilt the studio plate in 3D and
+                  switch cleanly between front, standing profile, and open-clasp
+                  photographs.
                 </p>
+
+                <div className={styles.angleList}>
+                  {multiAngleProducts.map((piece, idx) => (
+                    <button
+                      key={piece.id}
+                      type="button"
+                      className={`${styles.angleListItem} ${
+                        idx === selectedInspectIdx ? styles.angleListItemActive : ''
+                      }`}
+                      onClick={() => handleSelectInspect(idx)}
+                    >
+                      <div>
+                        <span className={styles.angleItemName}>{piece.name}</span>
+                        <span className={styles.angleItemSub}>
+                          {piece.metal} · {piece.images.length} studio angles
+                        </span>
+                      </div>
+                      <ArrowRight size={16} />
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <div style={{ marginBottom: 20 }}>
-                <strong style={{ display: 'block', fontSize: '0.8rem', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--muted)', marginBottom: 4 }}>
-                  Telephone & Enquiries
-                </strong>
-                <p style={{ margin: 0, fontSize: '0.96rem', color: 'var(--ink)' }}>
-                  <a href={`tel:${SHOWROOM_PHONE.replace(/\s+/g, '')}`} style={{ color: 'var(--burgundy)', textDecoration: 'underline' }}>
+              <div className={styles.angleStageOuter}>
+                <Tilt3DStage
+                  className={styles.angleStageCard}
+                  maxTilt={9}
+                  perspective={1100}
+                  glareColor="rgba(198, 161, 91, 0.22)"
+                >
+                  <img
+                    src={activeInspectImages[inspectAngleIdx] || activeInspectImages[0]}
+                    alt={`${activeInspect.name} — angle ${inspectAngleIdx + 1}`}
+                    className={styles.angleStageImg}
+                  />
+                </Tilt3DStage>
+
+                <div className={styles.angleControls}>
+                  <div className={styles.angleThumbs}>
+                    {activeInspectImages.map((src, idx) => (
+                      <button
+                        key={src}
+                        type="button"
+                        aria-label={`Show angle ${idx + 1}`}
+                        className={`${styles.angleThumbBtn} ${
+                          idx === inspectAngleIdx ? styles.angleThumbBtnActive : ''
+                        }`}
+                        onClick={() => setInspectAngleIdx(idx)}
+                      >
+                        <img src={src} alt="" />
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className={styles.angleLinks}>
+                    <Link
+                      to={`/products/${activeInspect.slug}`}
+                      className={styles.textAction}
+                    >
+                      Open product page
+                      <ArrowRight size={14} />
+                    </Link>
+                    <Link
+                      to={`/atelier?piece=${activeInspect.id}`}
+                      className={styles.textAction}
+                    >
+                      View in 3D Atelier
+                      <Box size={14} />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ============================================================
+          7. ONE-OF-ONE PRIVATE VAULT (Wine-Deep Band)
+          ============================================================ */}
+      <section className={`${styles.section} ${styles.sectionWine}`}>
+        <div className={styles.wrap}>
+          <div className={styles.vaultGrid}>
+            <div>
+              <span className={`${styles.kicker} ${styles.kickerLight}`}>
+                One design, one owner
+              </span>
+              <h2 className={`${styles.heading} ${styles.headingLight}`}>
+                Designs that never repeat.
+              </h2>
+              <p className={`${styles.lead} ${styles.leadLight}`}>
+                Our archive pieces are conceived as singular works of artistry.
+                Once a creation finds its owner, it is retired from our benches
+                permanently.
+              </p>
+              <blockquote className={styles.vaultQuote}>
+                “True luxury isn’t owning something rare—it’s owning something
+                no one else can.”
+              </blockquote>
+              <Link to="/exclusive-designs" className={styles.btnGold}>
+                Explore exclusive archive
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+
+            <div className={styles.vaultVisuals}>
+              <Tilt3DStage className={styles.vaultHeroStage} maxTilt={5}>
+                <img
+                  src="/assets/model1/m1_8306_final.webp"
+                  alt="One-of-one emerald and diamond haute joaillerie"
+                  loading="lazy"
+                />
+              </Tilt3DStage>
+
+              <div className={styles.vaultSideCol}>
+                {[vaultPieceA, vaultPieceB].filter(Boolean).map((piece) => (
+                  <Link
+                    key={piece.id}
+                    to={`/products/${piece.slug}`}
+                    className={styles.vaultPieceCard}
+                  >
+                    <img src={piece.images[0]} alt={piece.name} loading="lazy" />
+                    <span className={styles.vaultPieceName}>{piece.name}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          8. THE ATELIER LOOKBOOK (Model 1 & Model 2 Portraits)
+          ============================================================ */}
+      <section className={`${styles.section} ${styles.sectionIvory}`}>
+        <div className={styles.wrap}>
+          <div className={styles.sectionHeadRow}>
+            <div>
+              <span className={styles.kicker}>Editorial archive</span>
+              <h2 className={styles.heading}>Portraits of grace</h2>
+              <p className={styles.lead}>
+                A quiet look across our signature diamond campaigns—captured in
+                warm studio light.
+              </p>
+            </div>
+            <Link to="/exclusive-collection" className={styles.btnOutline}>
+              View exclusive collection
+              <ArrowRight size={15} />
+            </Link>
+          </div>
+
+          <div className={styles.lookbookGrid}>
+            {LOOKBOOK_FRAMES.map((frame) => (
+              <Tilt3DStage
+                key={frame.src}
+                className={`${styles.lookTile} ${styles[frame.spanClass]}`}
+                maxTilt={4}
+                glareColor="rgba(255, 244, 222, 0.16)"
+              >
+                <Link
+                  to={frame.to}
+                  style={{ display: 'block', width: '100%', height: '100%' }}
+                >
+                  <img src={frame.src} alt={frame.caption} loading="lazy" />
+                  <span className={styles.lookCaption}>{frame.caption}</span>
+                </Link>
+              </Tilt3DStage>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          9. ASSURANCE & FLAGSHIP SALON (Mahanagar, Lucknow)
+          ============================================================ */}
+      <section className={`${styles.section} ${styles.sectionWhite}`}>
+        <div className={styles.wrap}>
+          <div className={styles.assuranceRow}>
+            <div className={styles.assuranceItem}>
+              <Award size={22} className={styles.assuranceIcon} strokeWidth={1.6} />
+              <h3 className={styles.assuranceTitle}>IGI certified diamonds</h3>
+              <p className={styles.assuranceDesc}>
+                Independent grading verifying cut, VVS clarity, colour, and
+                origin on every centerpiece.
+              </p>
+            </div>
+            <div className={styles.assuranceItem}>
+              <ShieldCheck size={22} className={styles.assuranceIcon} strokeWidth={1.6} />
+              <h3 className={styles.assuranceTitle}>BIS hallmarked gold</h3>
+              <p className={styles.assuranceDesc}>
+                Crafted exclusively in verified 18KT yellow, rose, and white
+                gold with complete purity assurance.
+              </p>
+            </div>
+            <div className={styles.assuranceItem}>
+              <RefreshCw size={22} className={styles.assuranceIcon} strokeWidth={1.6} />
+              <h3 className={styles.assuranceTitle}>Lifetime exchange</h3>
+              <p className={styles.assuranceDesc}>
+                Evolve your collection gracefully with transparent atelier
+                exchange terms.
+              </p>
+            </div>
+            <div className={styles.assuranceItem}>
+              <CircleDollarSign size={22} className={styles.assuranceIcon} strokeWidth={1.6} />
+              <h3 className={styles.assuranceTitle}>Assured buyback</h3>
+              <p className={styles.assuranceDesc}>
+                Long-term confidence backed by clear buyback documentation on
+                every purchase.
+              </p>
+            </div>
+          </div>
+
+          <div className={styles.salonGrid}>
+            <div>
+              <span className={styles.kicker}>Flagship salon</span>
+              <h2 className={styles.heading}>Visit us in Mahanagar, Lucknow.</h2>
+              <p className={styles.lead}>
+                Experience our grown diamond creations in natural light with a
+                private consultation guided by founders Nishi and Prateek.
+              </p>
+
+              <div className={styles.salonMeta}>
+                <div className={styles.salonMetaItem}>
+                  <MapPin size={18} />
+                  <span>{SHOWROOM_ADDRESS}</span>
+                </div>
+                <div className={styles.salonMetaItem}>
+                  <Phone size={18} />
+                  <a
+                    href={`tel:${SHOWROOM_PHONE.replace(/\s+/g, '')}`}
+                    style={{ color: 'var(--burgundy)', fontWeight: 500 }}
+                  >
                     {SHOWROOM_PHONE}
                   </a>
-                </p>
+                </div>
               </div>
 
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
-                <a
-                  href={GOOGLE_MAPS_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cg-btn cg-btn-outline"
-                >
-                  <ExternalLink size={15} />
-                  GET DIRECTIONS
-                </a>
+              <div className={styles.salonActions}>
                 <a
                   href={buildWhatsAppUrl({ type: 'consultation' })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cg-btn cg-btn-solid"
+                  className={styles.btnSolid}
                 >
-                  <MessageCircle size={15} />
-                  BOOK A VISIT
+                  <MessageCircle size={16} />
+                  Book private viewing
+                </a>
+                <a
+                  href={GOOGLE_MAPS_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.btnOutline}
+                >
+                  <ExternalLink size={15} />
+                  Get directions
                 </a>
               </div>
             </div>
 
-            <div style={{ borderRadius: 2, overflow: 'hidden', boxShadow: '0 16px 40px rgba(0,0,0,0.1)' }}>
+            <Tilt3DStage className={styles.salonMedia} maxTilt={4}>
               <img
                 src="/assets/model2/m2_8339.webp"
-                alt="Carats by Grace Mahanagar Lucknow Atelier"
+                alt="Carats by Grace emerald and diamond high jewellery portrait"
                 loading="lazy"
               />
-            </div>
+            </Tilt3DStage>
           </div>
         </div>
       </section>
-
-      {/* ============================================================
-          PART 2: SECTION 14 — TESTIMONIALS
-          ============================================================ */}
-      <section className="cg-section" style={{ background: '#FAF6F1', borderTop: '1px solid var(--line)' }}>
-        <div className="cg-wrap">
-          <div style={{ textAlign: 'center', maxWidth: 640, margin: '0 auto' }}>
-            <span className="cg-eyebrow">Client Reflections</span>
-            <h2 className="cg-display" style={{ fontSize: 'clamp(2rem, 3.8vw, 3rem)' }}>
-              Voices of Grace
-            </h2>
-          </div>
-
-          <div className="cg-testi-grid">
-            {TESTIMONIALS.slice(0, 3).map((t, idx) => (
-              <div key={idx} className="cg-testi-card">
-                <div style={{ display: 'flex', gap: 4, color: 'var(--gold)', marginBottom: 14 }}>
-                  {[...Array(t.rating)].map((_, i) => (
-                    <Star key={i} size={15} fill="currentColor" />
-                  ))}
-                </div>
-                <p className="cg-testi-quote">"{t.quote}"</p>
-                <div>
-                  <strong style={{ display: 'block', fontSize: '0.92rem', color: 'var(--ink)' }}>{t.name}</strong>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>{t.city} · {t.piece}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
-          ATELIER REELS COVERFLOW & STORIES VIEWER (ideas 2 · 08-09)
-          ============================================================ */}
-      <DiamondReelsCoverflow />
-    </div>
+    </main>
   );
 }

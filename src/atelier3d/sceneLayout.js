@@ -65,10 +65,10 @@ export const BOUTIQUE_ZONES = [
 
 // Curated showcase placements linking real Carats by Grace SKU IDs to 3D vitrine coordinates
 const SHOWCASE_SLOTS = [
-  // Zone 1: Grand Solitaire Rotunda
+  // Zone 1: Grand Solitaire Rotunda (New 2026 Studio Rings)
   {
     slotId: 'vitrine-01',
-    productId: 'cg-24p009432',
+    productId: 'cg-new-wishbone-solitaire-ring',
     zoneId: 'rotunda',
     position: [-2.1, 0, -0.8],
     facingAngle: Math.PI * 0.2,
@@ -78,7 +78,7 @@ const SHOWCASE_SLOTS = [
   },
   {
     slotId: 'vitrine-02',
-    productId: 'cg-24p009705',
+    productId: 'cg-new-marquise-toi-et-moi-ring',
     zoneId: 'rotunda',
     position: [2.1, 0, -0.8],
     facingAngle: -Math.PI * 0.2,
@@ -88,7 +88,7 @@ const SHOWCASE_SLOTS = [
   },
   {
     slotId: 'vitrine-03',
-    productId: 'cg-24p008588',
+    productId: 'cg-new-petal-bypass-ring',
     zoneId: 'rotunda',
     position: [-2.1, 0, 2.2],
     facingAngle: Math.PI * 0.78,
@@ -98,7 +98,7 @@ const SHOWCASE_SLOTS = [
   },
   {
     slotId: 'vitrine-04',
-    productId: 'cg-23p000489',
+    productId: 'cg-new-marquise-quatrefoil-ring',
     zoneId: 'rotunda',
     position: [2.1, 0, 2.2],
     facingAngle: -Math.PI * 0.78,
@@ -107,45 +107,45 @@ const SHOWCASE_SLOTS = [
     status: 'available',
   },
 
-  // Zone 2: 1-of-1 Exclusive Vault (Left Wing)
+  // Zone 2: 1-of-1 Exclusive Vault (Left Wing — New Rings & Hinged Bangles)
   {
     slotId: 'vitrine-05',
-    productId: 'cg-26p006210',
+    productId: 'cg-new-olive-leaf-ring',
     zoneId: 'exclusive-vault',
     position: [-8.6, 0, 3.4],
     facingAngle: Math.PI * 0.5,
     pedestalStyle: 'vault',
     displayType: 'ring',
-    status: 'exclusive',
+    status: 'available',
   },
   {
     slotId: 'vitrine-06',
-    productId: 'cg-24p006031',
+    productId: 'cg-new-floral-cluster-ring',
     zoneId: 'exclusive-vault',
     position: [-8.6, 0, 0.8],
     facingAngle: Math.PI * 0.5,
     pedestalStyle: 'vault',
     displayType: 'ring',
-    status: 'exclusive',
+    status: 'available',
   },
   {
     slotId: 'vitrine-07',
-    productId: 'cg-24p009223',
+    productId: 'cg-new-dome-pave-bangle',
     zoneId: 'exclusive-vault',
     position: [-8.6, 0, -1.8],
     facingAngle: Math.PI * 0.5,
     pedestalStyle: 'vault',
-    displayType: 'ring',
+    displayType: 'bracelet',
     status: 'exclusive',
   },
   {
     slotId: 'vitrine-08',
-    productId: 'cg-26p009956',
+    productId: 'cg-new-screw-motif-bangle',
     zoneId: 'exclusive-vault',
     position: [-6.4, 0, -3.8],
     facingAngle: Math.PI * 0.22,
     pedestalStyle: 'vault',
-    displayType: 'ring',
+    displayType: 'bracelet',
     status: 'exclusive',
   },
 
@@ -194,7 +194,7 @@ const SHOWCASE_SLOTS = [
   // Zone 4: Earrings & Tennis Gallery (Right Wing)
   {
     slotId: 'vitrine-13',
-    productId: 'cg-24p008478',
+    productId: 'cg-new-pear-floral-studs',
     zoneId: 'gallery',
     position: [8.6, 0, -2.0],
     facingAngle: -Math.PI * 0.5,
@@ -224,7 +224,7 @@ const SHOWCASE_SLOTS = [
   },
   {
     slotId: 'vitrine-16',
-    productId: 'cg-24p002198',
+    productId: 'cg-new-emerald-diamond-bracelet',
     zoneId: 'gallery',
     position: [5.6, 0, 1.8],
     facingAngle: -Math.PI * 0.6,
@@ -234,44 +234,44 @@ const SHOWCASE_SLOTS = [
   },
   {
     slotId: 'vitrine-17',
-    productId: 'cg-24p005903',
+    productId: 'cg-new-quad-link-bangle',
     zoneId: 'gallery',
     position: [5.6, 0, -1.2],
     facingAngle: -Math.PI * 0.4,
     pedestalStyle: 'gallery',
     displayType: 'bracelet',
-    status: 'exclusive',
+    status: 'available',
   },
 
   // Zone 5: IGI Gemology & Bespoke Bar (Front Corners)
   {
     slotId: 'vitrine-18',
-    productId: 'cg-25p011467',
+    productId: 'cg-new-rope-circle-bracelet',
     zoneId: 'igi-lounge',
     position: [4.8, 0, 6.0],
     facingAngle: -Math.PI * 0.85,
     pedestalStyle: 'lounge',
-    displayType: 'pendant',
-    status: 'exclusive',
+    displayType: 'bracelet',
+    status: 'available',
   },
   {
     slotId: 'vitrine-19',
-    productId: 'cg-25p014930',
+    productId: 'cg-new-pear-charm-bracelet',
     zoneId: 'igi-lounge',
     position: [-4.8, 0, 6.0],
     facingAngle: Math.PI * 0.85,
     pedestalStyle: 'lounge',
-    displayType: 'pendant',
+    displayType: 'bracelet',
     status: 'available',
   },
   {
     slotId: 'vitrine-20',
-    productId: 'cg-25p011474',
+    productId: 'cg-25p011467',
     zoneId: 'igi-lounge',
     position: [8.2, 0, 6.0],
     facingAngle: Math.PI,
     pedestalStyle: 'lounge',
-    displayType: 'bracelet',
+    displayType: 'pendant',
     status: 'exclusive',
   },
 ];

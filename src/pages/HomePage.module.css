@@ -1,0 +1,1233 @@
+/* ============================================================
+   CARATS BY GRACE — Recreated Luxury Homepage Styles
+   Calm alternating surfaces · Restrained 3D banner depth · Zero clutter
+   ============================================================ */
+
+.page {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+.wrap {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 5vw, 72px);
+}
+
+/* ── Shared Typography ─────────────────────────────────────── */
+.kicker {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.kickerLight {
+  color: #E5CFA0;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 3.8vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+
+.headingLight {
+  color: var(--ivory);
+}
+
+.lead {
+  font-size: 1rem;
+  line-height: 1.72;
+  color: #544A49;
+  max-width: 56ch;
+  margin: 0;
+  font-weight: 300;
+}
+
+.leadLight {
+  color: rgba(250, 246, 241, 0.84);
+}
+
+/* ── Shared Buttons ────────────────────────────────────────── */
+.btnSolid,
+.btnGold,
+.btnGhostLight,
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 26px;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 240ms var(--ease), background 240ms var(--ease), border-color 240ms var(--ease), color 240ms var(--ease), box-shadow 240ms var(--ease);
+}
+
+.btnSolid {
+  background: var(--burgundy);
+  color: var(--ivory);
+  border: 1px solid var(--burgundy);
+}
+.btnSolid:hover {
+  background: var(--wine);
+  border-color: var(--wine);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(93, 10, 36, 0.22);
+}
+
+.btnGold {
+  background: linear-gradient(135deg, #C6A15B 0%, #E3CA92 52%, #B99249 100%);
+  color: #17120F;
+  border: 1px solid #EAD7AB;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(198, 161, 91, 0.3);
+}
+.btnGold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(198, 161, 91, 0.45);
+}
+
+.btnGhostLight {
+  background: rgba(250, 246, 241, 0.08);
+  color: var(--ivory);
+  border: 1px solid rgba(250, 246, 241, 0.42);
+  backdrop-filter: blur(8px);
+}
+.btnGhostLight:hover {
+  background: var(--ivory);
+  color: #24040F;
+  border-color: var(--ivory);
+  transform: translateY(-2px);
+}
+
+.btnOutline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(23, 18, 15, 0.28);
+}
+.btnOutline:hover {
+  border-color: var(--burgundy);
+  color: var(--burgundy);
+  transform: translateY(-2px);
+}
+
+.section {
+  padding-block: clamp(68px, 8.5vw, 120px);
+}
+
+.sectionIvory {
+  background: var(--ivory);
+}
+
+.sectionWhite {
+  background: var(--white);
+}
+
+.sectionWine {
+  background: linear-gradient(145deg, #47081C 0%, #24040F 100%);
+  color: var(--ivory);
+}
+
+/* ============================================================
+   1. HERO — FULL-BLEED VIDEO WITH SCROLL-LINKED 3D TEXT REVEAL
+   ============================================================ */
+.heroTrack {
+  position: relative;
+  height: 220vh;
+  background: #14080C;
+}
+
+.heroSticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #14080C;
+  perspective: 1400px;
+}
+
+.heroBgWrap {
+  position: absolute;
+  inset: -16px;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.heroBgImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at center, rgba(24, 6, 12, 0.56) 0%, rgba(16, 4, 9, 0.84) 100%),
+    linear-gradient(180deg, rgba(16, 4, 9, 0.35) 0%, rgba(16, 4, 9, 0.55) 100%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.heroRevealStage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(92px, 13vh, 136px) clamp(22px, 5vw, 64px) 48px;
+  text-align: center;
+  transform-style: preserve-3d;
+  perspective: 1400px;
+}
+
+.heroAnimItem {
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.heroKicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #E8D2A4;
+  font-weight: 500;
+  margin-bottom: 18px;
+  opacity: 0;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 6.2vw, 5.6rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+  margin: 0 auto;
+  max-width: 15ch;
+  opacity: 0;
+  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.58);
+}
+
+.heroRule {
+  width: 84px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #E0C88F, transparent);
+  margin: 24px auto;
+  transform: scaleX(0);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.heroSub {
+  font-size: clamp(1rem, 1.32vw, 1.18rem);
+  line-height: 1.75;
+  color: rgba(250, 246, 241, 0.92);
+  max-width: 54ch;
+  margin: 0 auto 36px;
+  font-weight: 300;
+  opacity: 0;
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.62);
+}
+
+.heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: clamp(22px, 4vh, 38px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(250, 246, 241, 0.88);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  pointer-events: none;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+  will-change: opacity, transform;
+}
+
+.scrollCueLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, rgba(250, 246, 241, 0.85), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+  transform-origin: top;
+}
+
+@keyframes scrollPulse {
+  0%, 100% {
+    transform: scaleY(0.65);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* Reduced motion static hero */
+.heroReduced {
+  height: auto;
+  min-height: 76vh;
+}
+
+.heroReduced .heroSticky {
+  position: relative;
+  height: auto;
+  min-height: 76vh;
+}
+
+.heroReduced .heroScrim {
+  opacity: 0.72;
+}
+
+.heroReduced .heroKicker,
+.heroReduced .heroTitle,
+.heroReduced .heroRule,
+.heroReduced .heroSub,
+.heroReduced .heroCtas {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.heroReduced .scrollCue {
+  display: none;
+}
+
+/* ============================================================
+   2. NEW STUDIO ARRIVALS (All 13 Grouped Products)
+   ============================================================ */
+.sectionHeadRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.filterTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0;
+  margin-bottom: 38px;
+}
+
+.filterTab {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 12px 18px 14px;
+  font-size: 0.86rem;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.filterTab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--burgundy);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease);
+}
+
+.filterTab:hover {
+  color: var(--ink);
+}
+
+.filterTabActive {
+  color: var(--burgundy);
+  font-weight: 500;
+}
+
+.filterTabActive::after {
+  transform: scaleX(1);
+}
+
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(18px, 2.2vw, 28px);
+}
+
+.productCard {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  group: true;
+}
+
+.productMedia {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: clamp(14px, 2vw, 24px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 280ms var(--ease), box-shadow 320ms var(--ease), transform 320ms var(--ease);
+}
+
+.productCard:hover .productMedia {
+  border-color: rgba(93, 10, 36, 0.35);
+  box-shadow: 0 18px 40px rgba(23, 18, 15, 0.07);
+  transform: translateY(-4px);
+}
+
+.productImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 520ms var(--ease), opacity 320ms var(--ease);
+}
+
+.productCard:hover .productImg {
+  transform: scale(1.05);
+}
+
+.angleCountPill {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(250, 246, 241, 0.94);
+  border: 1px solid var(--line);
+  font-size: 0.7rem;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.cardAngles {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: flex;
+  gap: 5px;
+  z-index: 2;
+}
+
+.cardAngleDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(93, 10, 36, 0.35);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.cardAngleDotActive {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  transform: scale(1.18);
+}
+
+.productInfo {
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.productName {
+  font-family: var(--font-serif);
+  font-size: 1.24rem;
+  line-height: 1.24;
+  color: var(--ink);
+  font-weight: 500;
+  margin: 0;
+}
+
+.productMeta {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ============================================================
+   3. 3D COUTURE × STUDIO DUO BANNER
+   ============================================================ */
+.duoGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: center;
+}
+
+.duoMediaStack {
+  position: relative;
+  padding: 0 36px 40px 0;
+}
+
+.duoMainStage {
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 28px 60px rgba(23, 18, 15, 0.14);
+}
+
+.duoMainImg {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 18%;
+}
+
+.duoInset {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44%;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 6px solid var(--white);
+  box-shadow: 0 20px 44px rgba(23, 18, 15, 0.18);
+}
+
+.duoInset img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+.duoMiniProducts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 30px 0 32px;
+}
+
+.duoMiniCard {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--ivory);
+  overflow: hidden;
+  transition: border-color 240ms var(--ease), transform 240ms var(--ease);
+}
+
+.duoMiniCard:hover {
+  border-color: var(--burgundy);
+  transform: translateY(-3px);
+}
+
+.duoMiniImgWrap {
+  background: #FFFFFF;
+  aspect-ratio: 4 / 3;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.duoMiniImgWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.duoMiniBody {
+  padding: 12px 14px;
+}
+
+.duoMiniTitle {
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 2px;
+}
+
+.duoMiniSub {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ============================================================
+   4. FULL-BLEED 3D VIRTUAL ATELIER BANNER
+   ============================================================ */
+.atelierBanner {
+  position: relative;
+  min-height: clamp(500px, 68vh, 680px);
+  overflow: hidden;
+  background: #140D0B;
+  display: flex;
+  align-items: center;
+}
+
+.atelierBg {
+  position: absolute;
+  inset: -16px;
+  width: calc(100% + 32px);
+  height: calc(100% + 32px);
+  object-fit: cover;
+  object-position: 28% 24%;
+  filter: brightness(0.72);
+  pointer-events: none;
+}
+
+.atelierScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(270deg, rgba(19, 8, 12, 0.94) 0%, rgba(19, 8, 12, 0.78) 46%, rgba(19, 8, 12, 0.25) 78%, rgba(19, 8, 12, 0.45) 100%),
+    linear-gradient(180deg, rgba(19, 8, 12, 0.22) 0%, rgba(19, 8, 12, 0.48) 100%);
+  pointer-events: none;
+}
+
+.atelierInner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(64px, 7vw, 100px) clamp(20px, 5vw, 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(36px, 5vw, 72px);
+  align-items: center;
+}
+
+.atelierCardsWrap {
+  position: relative;
+  min-height: 390px;
+  perspective: 1200px;
+}
+
+.atelierFloatCard {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(224, 200, 143, 0.65);
+  border-radius: 3px;
+  padding: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: 0 28px 54px rgba(0, 0, 0, 0.45);
+  transition: transform 360ms var(--ease), box-shadow 360ms var(--ease);
+}
+
+.atelierFloatCard:hover {
+  box-shadow: 0 34px 66px rgba(0, 0, 0, 0.58);
+  z-index: 5;
+}
+
+.atelierFloatCard img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+}
+
+.atelierFloatCaption {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--ink);
+  text-align: center;
+}
+
+.floatA {
+  width: 210px;
+  top: 10px;
+  left: 0;
+  transform: rotateY(10deg) rotateZ(-2deg);
+}
+.floatA:hover {
+  transform: rotateY(0deg) rotateZ(0deg) translateY(-6px);
+}
+
+.floatB {
+  width: 230px;
+  top: 70px;
+  left: 31%;
+  z-index: 2;
+  transform: translateZ(40px) rotateY(-4deg);
+}
+.floatB:hover {
+  transform: translateZ(60px) rotateY(0deg) translateY(-6px);
+}
+
+.floatC {
+  width: 190px;
+  bottom: 0;
+  right: 4%;
+  transform: rotateY(-12deg) rotateZ(2.5deg);
+}
+.floatC:hover {
+  transform: rotateY(0deg) rotateZ(0deg) translateY(-6px);
+}
+
+.atelierCopy {
+  max-width: 500px;
+  justify-self: end;
+}
+
+.atelierActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+/* ============================================================
+   5. SHOP BY SILHOUETTE (Clean 6-Col Portrait Strip)
+   ============================================================ */
+.silhouetteGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+  margin-top: 36px;
+}
+
+.silhouetteCard {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.silhouetteThumb {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #ECE4DC;
+  border: 1px solid var(--line);
+  transition: transform 360ms var(--ease), border-color 300ms var(--ease), box-shadow 360ms var(--ease);
+}
+
+.silhouetteThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  transition: transform 560ms var(--ease);
+}
+
+.silhouetteCard:hover .silhouetteThumb {
+  border-color: var(--burgundy);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(93, 10, 36, 0.12);
+}
+
+.silhouetteCard:hover .silhouetteThumb img {
+  transform: scale(1.06);
+}
+
+.silhouetteName {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  color: var(--ink);
+  font-weight: 500;
+  margin: 0;
+}
+
+/* ============================================================
+   6. MULTI-ANGLE 3D INSPECTION SHOWCASE
+   ============================================================ */
+.angleGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(32px, 5vw, 76px);
+  align-items: center;
+}
+
+.angleList {
+  display: flex;
+  flex-direction: column;
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.angleListItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 6px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  transition: padding-left 220ms var(--ease), color 220ms var(--ease), background 220ms var(--ease);
+}
+
+.angleListItem:hover {
+  padding-left: 12px;
+  color: var(--burgundy);
+}
+
+.angleListItemActive {
+  padding-left: 14px;
+  color: var(--burgundy);
+  background: rgba(250, 246, 241, 0.85);
+}
+
+.angleItemName {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  display: block;
+}
+
+.angleItemSub {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.angleStageOuter {
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: clamp(20px, 3vw, 36px);
+}
+
+.angleStageCard {
+  background: #FFFFFF;
+  border-radius: 3px;
+  border: 1px solid rgba(23, 18, 15, 0.06);
+  aspect-ratio: 4 / 3;
+  padding: clamp(20px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 22px 50px rgba(23, 18, 15, 0.08);
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.angleStageImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: translateZ(28px);
+  transition: transform 420ms var(--ease);
+}
+
+.angleControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.angleThumbs {
+  display: flex;
+  gap: 10px;
+}
+
+.angleThumbBtn {
+  width: 56px;
+  height: 56px;
+  padding: 5px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+
+.angleThumbBtn:hover,
+.angleThumbBtnActive {
+  opacity: 1;
+  border-color: var(--burgundy);
+  transform: translateY(-2px);
+}
+
+.angleThumbBtn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.angleLinks {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.textAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--burgundy);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(93, 10, 36, 0.28);
+  padding-bottom: 2px;
+  transition: border-color 200ms ease, gap 200ms ease;
+}
+
+.textAction:hover {
+  border-color: var(--burgundy);
+  gap: 10px;
+}
+
+/* ============================================================
+   7. ONE-OF-ONE PRIVATE VAULT (Wine Band)
+   ============================================================ */
+.vaultGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+}
+
+.vaultQuote {
+  border-left: 2px solid var(--gold);
+  padding-left: 18px;
+  margin: 26px 0 32px;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: #ECD9AD;
+}
+
+.vaultVisuals {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.vaultHeroStage {
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid rgba(224, 200, 143, 0.28);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, 0.4);
+}
+
+.vaultHeroStage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.vaultSideCol {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+}
+
+.vaultPieceCard {
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 3px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 280ms var(--ease), box-shadow 280ms var(--ease);
+}
+
+.vaultPieceCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.vaultPieceCard img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+.vaultPieceName {
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+/* ============================================================
+   8. EDITORIAL LOOKBOOK GALLERY (Model 1 & Model 2)
+   ============================================================ */
+.lookbookGrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+  margin-top: 36px;
+}
+
+.lookTile {
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #23181A;
+  text-decoration: none;
+  display: block;
+}
+
+.lookTile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transition: transform 650ms var(--ease);
+}
+
+.lookTile:hover img {
+  transform: scale(1.045);
+}
+
+.lookCaption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 28px 18px 16px;
+  background: linear-gradient(180deg, transparent 0%, rgba(19, 8, 12, 0.78) 100%);
+  color: var(--ivory);
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  letter-spacing: 0.01em;
+}
+
+.lookA { grid-column: span 4; aspect-ratio: 3 / 4; }
+.lookB { grid-column: span 8; aspect-ratio: 16 / 10; }
+.lookC { grid-column: span 4; aspect-ratio: 4 / 5; }
+.lookD { grid-column: span 4; aspect-ratio: 4 / 5; }
+.lookE { grid-column: span 4; aspect-ratio: 4 / 5; }
+
+/* ============================================================
+   9. ASSURANCE & FLAGSHIP SALON (Mahanagar, Lucknow)
+   ============================================================ */
+.assuranceRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-bottom: clamp(48px, 6vw, 76px);
+  margin-bottom: clamp(48px, 6vw, 76px);
+  border-bottom: 1px solid var(--line);
+}
+
+.assuranceItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.assuranceIcon {
+  color: var(--burgundy);
+}
+
+.assuranceTitle {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  margin: 0;
+  color: var(--ink);
+}
+
+.assuranceDesc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.salonGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.salonMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 26px 0 32px;
+}
+
+.salonMetaItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.94rem;
+  color: #463B3A;
+  line-height: 1.55;
+}
+
+.salonMetaItem svg {
+  color: var(--burgundy);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.salonActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.salonMedia {
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 24px 54px rgba(23, 18, 15, 0.12);
+}
+
+.salonMedia img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+@media (max-width: 1120px) {
+  .productGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .silhouetteGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .atelierInner,
+  .duoGrid,
+  .angleGrid,
+  .vaultGrid,
+  .salonGrid {
+    grid-template-columns: 1fr;
+  }
+  .atelierCopy {
+    justify-self: start;
+  }
+  .atelierCardsWrap {
+    min-height: 300px;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 760px) {
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .silhouetteGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .assuranceRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .duoMediaStack {
+    padding: 0 20px 26px 0;
+  }
+  .atelierCardsWrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    min-height: auto;
+  }
+  .atelierFloatCard {
+    position: static;
+    width: auto;
+    transform: none !important;
+    padding: 8px;
+  }
+  .atelierFloatCaption {
+    font-size: 0.78rem;
+  }
+  .vaultVisuals {
+    grid-template-columns: 1fr;
+  }
+  .vaultSideCol {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .lookA, .lookB, .lookC, .lookD, .lookE {
+    grid-column: span 12;
+    aspect-ratio: 4 / 3;
+  }
+  .heroTrack {
+    height: 185vh;
+  }
+  .heroBgImg {
+    object-position: center;
+  }
+  .heroTitle {
+    max-width: 13ch;
+  }
+  .productMedia {
+    padding: 12px;
+  }
+  .duoMiniProducts {
+    grid-template-columns: 1fr;
+  }
+}

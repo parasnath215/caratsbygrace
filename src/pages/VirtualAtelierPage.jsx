@@ -91,7 +91,12 @@ export default function VirtualAtelierPage() {
 
   const [hovered, setHovered] = useState(null); // { showcase, x, y }
   const [selectedShowcase, setSelectedShowcase] = useState(null);
+  const [selectedAngleIdx, setSelectedAngleIdx] = useState(0);
   const [zonePins, setZonePins] = useState([]);
+
+  useEffect(() => {
+    setSelectedAngleIdx(0);
+  }, [selectedShowcase?.slotId]);
 
   const [bookingPrefs, setBookingPrefs] = useState({
     date: getTomorrowIso(),
@@ -454,11 +459,36 @@ export default function VirtualAtelierPage() {
           </button>
 
           {selectedShowcase.product.images?.[0] && (
-            <img
-              src={selectedShowcase.product.images[0]}
-              alt={selectedShowcase.product.name}
-              className="cbg-bar-thumb"
-            />
+            <div className="cbg-bar-media">
+              <img
+                src={
+                  selectedShowcase.product.images[selectedAngleIdx] ||
+                  selectedShowcase.product.images[0]
+                }
+                alt={selectedShowcase.product.name}
+                className={`cbg-bar-thumb ${
+                  selectedShowcase.product.isStudioNew ? 'is-studio' : ''
+                }`}
+              />
+              {selectedShowcase.product.images.length > 1 && (
+                <div className="cbg-bar-angles" aria-label="Product angles">
+                  {selectedShowcase.product.images.map((imgSrc, idx) => (
+                    <button
+                      key={imgSrc}
+                      type="button"
+                      className={`cbg-bar-angle-btn ${
+                        idx === selectedAngleIdx ? 'active' : ''
+                      }`}
+                      onClick={() => setSelectedAngleIdx(idx)}
+                      title={`View angle ${idx + 1}`}
+                      aria-label={`View angle ${idx + 1}`}
+                    >
+                      <img src={imgSrc} alt="" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           )}
 
           <div className="cbg-bar-info">

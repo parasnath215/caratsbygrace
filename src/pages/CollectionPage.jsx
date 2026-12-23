@@ -470,13 +470,33 @@ function FilterDropdown({ label, open, onToggle, onClose, children, activeCount 
    5. PRODUCT CARD
 =========================================================================== */
 function ProductCard({ p, index, saved, onToggleSave, onEnquire }) {
+  const isStudio = Boolean(p.img && p.img.includes('cg-new-'));
+  const studioImgStyle = isStudio
+    ? { objectFit: 'contain', padding: '18px', background: '#FFFFFF' }
+    : undefined;
   return (
     <article className="cp-card" style={{ animationDelay: `${(index % 8) * 40}ms` }}>
-      <div className="cp-card__media">
-        <img className="cp-card__img--main" src={p.img}
-          alt={`${p.name} — Carats by Grace`} loading="lazy" decoding="async" />
-        <img className="cp-card__img--hover" src={p.hover || p.img}
-          alt="" aria-hidden="true" loading="lazy" decoding="async" />
+      <div
+        className="cp-card__media"
+        style={isStudio ? { background: '#FFFFFF', border: '1px solid var(--line)' } : undefined}
+      >
+        <img
+          className="cp-card__img--main"
+          src={p.img}
+          alt={`${p.name} — Carats by Grace`}
+          loading="lazy"
+          decoding="async"
+          style={studioImgStyle}
+        />
+        <img
+          className="cp-card__img--hover"
+          src={p.hover || p.img}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          style={studioImgStyle}
+        />
         
         {/* Exclusivity Badges */}
         {(p.isOneOfOne || p.isExclusiveCollection) && (

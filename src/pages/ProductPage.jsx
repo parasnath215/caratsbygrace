@@ -482,11 +482,21 @@ export default function ProductPage() {
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
   const stageRef = useRef(null);
 
+  useEffect(() => {
+    setActiveImg(0);
+    setZoomed(false);
+    setZoomPos({ x: 50, y: 50 });
+  }, [slug]);
+
   const images = useMemo(() => {
     if (product.images && product.images.length > 0) return product.images;
     if (product.img) return [product.img, product.hover].filter(Boolean);
     return ['/assets/model1/m1_8252_final.webp'];
   }, [product]);
+
+  const isStudioPhoto = Boolean(
+    product.isStudioNew || (images[activeImg] && images[activeImg].includes('cg-new-'))
+  );
 
   const saved = isWishlisted(product.name);
   const isOneOfOne = Boolean(
@@ -545,7 +555,15 @@ export default function ProductPage() {
             : []),
           { label: product.itemNo || 'Dossier' },
         ]}
-        bgImage={images[0]}
+        bgImage={
+          isStudioPhoto
+            ? product.category === 'bracelets'
+              ? '/assets/model2/m2_8371.webp'
+              : product.category === 'earrings'
+              ? '/assets/model1/m1_8403_final.webp'
+              : '/assets/model1/m1_8424_final.webp'
+            : images[0]
+        }
         rightSlot={
           <Link
             to={`/atelier?piece=${product.id}`}
@@ -568,8 +586,14 @@ export default function ProductPage() {
                 onClick={() => setActiveImg(i)}
                 aria-label={`View angle ${i + 1}`}
                 type="button"
+                style={src.includes('cg-new-') ? { background: '#FFFFFF', padding: 4 } : undefined}
               >
-                <img src={src} alt="" loading="lazy" />
+                <img
+                  src={src}
+                  alt={`Angle ${i + 1}`}
+                  loading="lazy"
+                  style={src.includes('cg-new-') ? { objectFit: 'contain' } : undefined}
+                />
               </button>
             ))}
           </div>
@@ -586,11 +610,14 @@ export default function ProductPage() {
               onMouseMove={handleMouseMove}
               role="region"
               aria-label="High resolution photography viewer"
+              style={isStudioPhoto ? { background: '#FFFFFF', border: '1px solid #E9E1D8' } : undefined}
             >
               <img
                 src={images[activeImg] || images[0]}
                 alt={`${product.name} — Fine grown diamond jewellery`}
                 style={{
+                  objectFit: isStudioPhoto ? 'contain' : 'cover',
+                  padding: isStudioPhoto ? 'clamp(16px, 3vw, 36px)' : 0,
                   transform: zoomed ? 'scale(2)' : 'scale(1)',
                   transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
                 }}
@@ -598,6 +625,24 @@ export default function ProductPage() {
               <span className="pd-stage__zoom" aria-hidden="true">
                 <ZoomIn size={16} />
               </span>
+              {images.length > 1 && (
+                <span
+                  style={{
+                    position: 'absolute',
+                    bottom: 14,
+                    left: 14,
+                    padding: '5px 12px',
+                    borderRadius: 999,
+                    background: 'rgba(23, 18, 15, 0.72)',
+                    color: '#FAF6F1',
+                    fontSize: '0.68rem',
+                    letterSpacing: '0.14em',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  Angle {activeImg + 1} / {images.length}
+                </span>
+              )}
             </div>
 
             <div className="pd-dots">
@@ -704,7 +749,13 @@ export default function ProductPage() {
               </div>
               <div className="pd-spec-item">
                 <span className="pd-spec-label">Diamond Pieces</span>
-                <span className="pd-spec-val">{product.diamondPcs > 0 ? `${product.diamondPcs} pcs` : '1 pc'}</span>
+                <span className="pd-spec-val">
+                  {product.diamondPcsLabel
+                    ? product.diamondPcsLabel
+                    : product.diamondPcs > 0
+                    ? `${product.diamondPcs} pcs`
+                    : 'Certified Setting'}
+                </span>
               </div>
               <div className="pd-spec-item">
                 <span className="pd-spec-label">Diamond Shape &amp; Cut</span>
