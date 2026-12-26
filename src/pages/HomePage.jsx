@@ -21,6 +21,7 @@ import {
 import ScrollReveal from '../components/ui/ScrollReveal';
 import MiraScrollHero from '../components/editorial3d/MiraScrollHero';
 import AtelierFilmStage from '../components/editorial3d/AtelierFilmStage';
+import InstagramReelsSection from '../components/home/InstagramReelsSection';
 import styles from './HomePage.module.css';
 
 // Fixed unique product assignments so NO product appears in more than one section
@@ -1067,6 +1068,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ============================================================
+          8. INSTAGRAM REELS (Ivory, 6 embedded reels just before Footer)
+          ============================================================ */}
+      <InstagramReelsSection />
     </main>
   );
 }

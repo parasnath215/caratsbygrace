@@ -1,461 +1,270 @@
 // src/components/home/InstagramReelsSection.jsx
-// Carats by Grace — Live Instagram Reels Section ("Follow The Story")
-// Features the original reel (https://www.instagram.com/reel/DfzguqvyChA/) in authentic 9:16 reel format
-// with interactive audio, authentic reel actions, captions, and direct Instagram links.
+// Carats by Grace — Center-Stage Instagram Reels Coverflow
+// Placed at the end of HomePage just before Footer; the center reel autoplays when in view.
 
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
-  Instagram,
-  Volume2,
-  VolumeX,
-  Play,
-  Heart,
-  MessageCircle,
-  Share2,
-  ExternalLink,
   ChevronLeft,
   ChevronRight,
-  Music,
+  ExternalLink,
+  Instagram,
+  Play,
 } from 'lucide-react';
 import { INSTAGRAM_LINK } from '../../utils/whatsapp';
+import SectionReveal from '../ui/ScrollReveal';
 import styles from './InstagramReelsSection.module.css';
 
-const ORIGINAL_REEL_URL =
-  'https://www.instagram.com/reel/DfzguqvyChA/?utm_source=ig_web_copy_link';
-const EMBED_REEL_URL = 'https://www.instagram.com/reel/DfzguqvyChA/embed/';
-
-const REELS = [
+const INSTAGRAM_REELS = [
   {
-    id: 'reel-original',
-    isOriginal: true,
-    videoSrc: '/video/reel-carats-original.mp4',
-    poster: '/video/reel-carats-original-poster.jpg',
-    url: ORIGINAL_REEL_URL,
-    title: '0% Making Charges · Live Studio Reveal',
-    caption:
-      'Going live on insta on Wednesday on 0% making charges. Whatsapp us on 9120530531 for more queries 😍 Lucknow #labgrowndiamonds',
-    audioTrack: 'Original Audio · caratsbygrace',
-    views: '65.4K',
-    likes: '4,820',
-    comments: '9',
-    shares: '412',
-    badge: 'ORIGINAL REEL',
+    id: 'DhXwQsayP90',
+    label: 'Reel 01',
+    url: 'https://www.instagram.com/reel/DhXwQsayP90/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
   },
   {
-    id: 'reel-embed',
-    isEmbed: true,
-    embedSrc: EMBED_REEL_URL,
-    url: ORIGINAL_REEL_URL,
-    title: 'Official Instagram Post Embed',
-    caption: 'Official Instagram reel player directly from @caratsbygrace',
-    badge: 'LIVE ON INSTAGRAM',
+    id: 'DhVVTdjSoer',
+    label: 'Reel 02',
+    url: 'https://www.instagram.com/reel/DhVVTdjSoer/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
   },
   {
-    id: 'reel-bench',
-    videoSrc: '/video/reel-1.mp4',
-    poster: '/assets/model1/m1_8403_final.webp',
-    url: INSTAGRAM_LINK,
-    title: 'Behind the Atelier Bench',
-    caption:
-      'Setting a 4.10 ct Radiant Solitaire in 18K Solid Gold · Handcrafted at our Lucknow bench.',
-    audioTrack: 'Atelier Bench Acoustic · caratsbygrace',
-    views: '24.8K',
-    likes: '1,840',
-    comments: '14',
-    shares: '128',
-    badge: 'ATELIER BENCH',
+    id: 'DhU3-WgSYdJ',
+    label: 'Reel 03',
+    url: 'https://www.instagram.com/reel/DhU3-WgSYdJ/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA==',
   },
   {
-    id: 'reel-suite',
-    videoSrc: '/video/reel-2.mp4',
-    poster: '/assets/model2/cg_jewellers8471.webp',
-    url: INSTAGRAM_LINK,
-    title: 'The Empress Suite in Motion',
-    caption:
-      '7.50 ct TW of IGI-certified Type IIa grown diamonds. Unrepeatable singular masterwork.',
-    audioTrack: 'Graceful Symphony · caratsbygrace',
-    views: '38.2K',
-    likes: '3,120',
-    comments: '28',
-    shares: '246',
-    badge: 'MASTER SUITE',
+    id: 'DhSES07yvGm',
+    label: 'Reel 04',
+    url: 'https://www.instagram.com/reel/DhSES07yvGm/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+  },
+  {
+    id: 'DhNjnywyT_q',
+    label: 'Reel 05',
+    url: 'https://www.instagram.com/reel/DhNjnywyT_q/?utm_source=ig_web_copy_link&cnvx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
+  },
+  {
+    id: 'DhLJWIRyfNg',
+    label: 'Reel 06',
+    url: 'https://www.instagram.com/reel/DhLJWIRyfNg/?utm_source=ig_web_copy_link&lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==',
   },
 ];
 
+function getCircularOffset(index, activeIndex, total) {
+  let diff = index - activeIndex;
+  if (diff > total / 2) diff -= total;
+  if (diff < -total / 2) diff += total;
+  return diff;
+}
+
 export default function InstagramReelsSection() {
-  const [mutedStates, setMutedStates] = useState({
-    'reel-original': true,
-    'reel-bench': true,
-    'reel-suite': true,
-  });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef(null);
+  const touchStartX = useRef(null);
 
-  const [pausedStates, setPausedStates] = useState({});
-  const [likedStates, setLikedStates] = useState({});
-  const [copiedLink, setCopiedLink] = useState(false);
-  const videoRefs = useRef({});
-  const scrollContainerRef = useRef(null);
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return undefined;
+    }
 
-  const toggleSound = (e, reelId) => {
-    e.preventDefault();
-    e.stopPropagation();
-    const video = videoRefs.current[reelId];
-    if (!video) return;
-
-    const newMuted = !mutedStates[reelId];
-    video.muted = newMuted;
-    setMutedStates((prev) => ({ ...prev, [reelId]: newMuted }));
-
-    // Unmuting one reel mutes all others to avoid sound clash
-    if (!newMuted) {
-      Object.keys(videoRefs.current).forEach((key) => {
-        if (key !== reelId && videoRefs.current[key]) {
-          videoRefs.current[key].muted = true;
-          setMutedStates((prev) => ({ ...prev, [key]: true }));
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
         }
-      });
-    }
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const total = INSTAGRAM_REELS.length;
+  const activeReel = INSTAGRAM_REELS[activeIndex];
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + total) % total);
   };
 
-  const togglePlay = (reelId) => {
-    const video = videoRefs.current[reelId];
-    if (!video) return;
-
-    if (video.paused) {
-      video.play().catch(() => {});
-      setPausedStates((prev) => ({ ...prev, [reelId]: false }));
-    } else {
-      video.pause();
-      setPausedStates((prev) => ({ ...prev, [reelId]: true }));
-    }
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % total);
   };
 
-  const toggleLike = (e, reelId) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setLikedStates((prev) => ({ ...prev, [reelId]: !prev[reelId] }));
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
   };
 
-  const handleShare = async (e, url) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'Carats by Grace — Instagram Reel',
-          url,
-        });
-        return;
-      } catch (err) {
-        // Fallback to clipboard
-      }
-    }
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(url);
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2200);
-    }
-  };
-
-  const scrollLeft = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: -340, behavior: 'smooth' });
-    }
-  };
-
-  const scrollRight = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollBy({ left: 340, behavior: 'smooth' });
-    }
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const delta = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(delta) < 40) return;
+    if (delta > 0) handlePrev();
+    else handleNext();
   };
 
   return (
-    <section className={styles.section} aria-label="Follow The Story on Instagram Reels">
+    <section
+      ref={sectionRef}
+      className={styles.section}
+      aria-labelledby="instagram-reels-heading"
+    >
       <div className={styles.container}>
-        {/* Section Header */}
-        <header className={styles.header}>
-          <div className={styles.headerTop}>
+        <SectionReveal direction="up" distance={28} className={styles.header}>
+          <div className={styles.headerText}>
+            <p className={styles.eyebrow}>@caratsbygrace · Reels</p>
+            <h2 id="instagram-reels-heading" className={styles.h2}>
+              From our Instagram atelier
+            </h2>
+            <p className={styles.body}>
+              Explore our latest diamond reveals, close-up craftsmanship, and styling moments straight from @caratsbygrace.
+            </p>
+          </div>
+
+          <div className={styles.headerControls}>
             <a
-              href={ORIGINAL_REEL_URL}
+              href={INSTAGRAM_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.handleBadge}
-              title="Watch Original Reel on Instagram"
+              className={styles.headerLink}
             >
-              <Instagram size={14} />
-              <span>@caratsbygrace · REELS</span>
+              <Instagram size={16} aria-hidden="true" />
+              <span>Follow @caratsbygrace</span>
             </a>
+
+            <div className={styles.arrowGroup} aria-label="Reels navigation">
+              <button
+                type="button"
+                className={styles.navBtn}
+                onClick={handlePrev}
+                aria-label="Previous reel"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                className={styles.navBtn}
+                onClick={handleNext}
+                aria-label="Next reel"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
           </div>
+        </SectionReveal>
 
-          <h2 className={styles.title}>Follow The Story</h2>
+        {/* Center-Stage Coverflow Track */}
+        <div
+          className={styles.stage}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Instagram Reels Showcase"
+        >
+          {INSTAGRAM_REELS.map((reel, index) => {
+            const offset = getCircularOffset(index, activeIndex, total);
+            const isCenter = offset === 0;
+            const isVisible = Math.abs(offset) <= 2;
 
-          <p className={styles.subtitle}>
-            Live atelier reveals, master diamond craftsmanship, and behind-the-scenes
-            moments from our private Lucknow showroom.
-          </p>
-
-          {/* Carousel Arrows on Desktop */}
-          <div className={styles.carouselControls}>
-            <button
-              type="button"
-              className={styles.carouselArrow}
-              onClick={scrollLeft}
-              aria-label="Scroll reels left"
-            >
-              <ChevronLeft size={20} />
-            </button>
-            <button
-              type="button"
-              className={styles.carouselArrow}
-              onClick={scrollRight}
-              aria-label="Scroll reels right"
-            >
-              <ChevronRight size={20} />
-            </button>
-          </div>
-        </header>
-
-        {copiedLink && (
-          <div className={styles.copiedToast}>
-            <span>Reel link copied to clipboard!</span>
-          </div>
-        )}
-
-        {/* Reels Track / Grid */}
-        <div ref={scrollContainerRef} className={styles.reelsGrid}>
-          {REELS.map((reel) => {
-            // Render Official Instagram Embed Iframe for reel-embed
-            if (reel.isEmbed) {
-              return (
-                <article
-                  key={reel.id}
-                  className={`${styles.reelCard} ${styles.embedCard}`}
-                >
-                  <div className={styles.embedHeader}>
-                    <span className={styles.reelBadge}>
-                      <span className={styles.livePulseDot} />
-                      <span>{reel.badge}</span>
-                    </span>
-                    <a
-                      href={reel.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.embedDirectLink}
-                      title="Open in Instagram App"
-                    >
-                      <span>Open App</span>
-                      <ExternalLink size={12} />
-                    </a>
-                  </div>
-                  <div className={styles.iframeWrapper}>
-                    <iframe
-                      src={reel.embedSrc}
-                      title="Instagram Reel Embed"
-                      className={styles.instagramIframe}
-                      frameBorder="0"
-                      scrolling="no"
-                      allowTransparency="true"
-                      allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                    />
-                  </div>
-                </article>
-              );
-            }
-
-            const isMuted = mutedStates[reel.id] ?? true;
-            const isPaused = pausedStates[reel.id] ?? false;
-            const isLiked = likedStates[reel.id] ?? false;
+            // Only autoplay the centered reel once the section enters the viewport
+            const embedSrc =
+              isCenter && inView
+                ? `https://www.instagram.com/reel/${reel.id}/embed/?autoplay=1`
+                : `https://www.instagram.com/reel/${reel.id}/embed/`;
 
             return (
               <article
                 key={reel.id}
-                className={`${styles.reelCard} ${
-                  reel.isOriginal ? styles.originalReelCard : ''
+                className={`${styles.card} ${isCenter ? styles.cardCenter : ''} ${
+                  !isVisible ? styles.cardHidden : ''
                 }`}
+                style={{
+                  '--offset': offset,
+                  '--abs-offset': Math.abs(offset),
+                  zIndex: 10 - Math.abs(offset) * 2,
+                }}
+                aria-hidden={!isVisible}
               >
-                <div
-                  className={styles.reelVideoWrapper}
-                  onClick={() => togglePlay(reel.id)}
-                >
-                  <video
-                    ref={(el) => {
-                      if (el) videoRefs.current[reel.id] = el;
-                    }}
-                    src={reel.videoSrc}
-                    poster={reel.poster}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    className={styles.reelVideo}
+                <div className={styles.cardTopBar}>
+                  <span className={styles.reelLabel}>
+                    {isCenter && <span className={styles.liveDot} aria-hidden="true" />}
+                    {reel.label}
+                  </span>
+                  <a
+                    href={reel.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.openLink}
+                    title={`Open ${reel.label} on Instagram`}
+                  >
+                    <span>Instagram</span>
+                    <ExternalLink size={12} aria-hidden="true" />
+                  </a>
+                </div>
+
+                <div className={styles.iframeWrapper}>
+                  <iframe
+                    key={isCenter && inView ? `${reel.id}-active` : reel.id}
+                    src={embedSrc}
+                    title={`Carats by Grace Instagram ${reel.label}`}
+                    className={styles.instagramIframe}
+                    loading={Math.abs(offset) <= 1 ? 'eager' : 'lazy'}
+                    frameBorder="0"
+                    scrolling="no"
+                    allowTransparency="true"
+                    allowFullScreen
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                   />
 
-                  {/* Gradient Overlay for high-contrast reel typography */}
-                  <div className={styles.videoOverlay} />
-
-                  {/* Top Bar: Badge + Audio Toggle */}
-                  <div className={styles.reelTopBar}>
-                    <span
-                      className={`${styles.reelBadge} ${
-                        reel.isOriginal ? styles.originalBadge : ''
-                      }`}
-                    >
-                      <span className={styles.livePulseDot} />
-                      <span>{reel.badge}</span>
-                    </span>
-
+                  {!isCenter && (
                     <button
                       type="button"
-                      className={styles.soundBtn}
-                      onClick={(e) => toggleSound(e, reel.id)}
-                      title={isMuted ? 'Tap to unmute sound' : 'Mute audio'}
-                      aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                      className={styles.sideSelectOverlay}
+                      onClick={() => setActiveIndex(index)}
+                      aria-label={`Center and play ${reel.label}`}
                     >
-                      {isMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-                    </button>
-                  </div>
-
-                  {/* Center Paused Indicator */}
-                  {isPaused && (
-                    <div className={styles.pausedIndicator}>
-                      <Play size={26} fill="currentColor" />
-                    </div>
-                  )}
-
-                  {/* Right-Side Authentic Reel Action Bar */}
-                  <aside className={styles.reelActionBar}>
-                    <button
-                      type="button"
-                      className={`${styles.actionBtn} ${isLiked ? styles.liked : ''}`}
-                      onClick={(e) => toggleLike(e, reel.id)}
-                      title="Like reel"
-                      aria-label="Like reel"
-                    >
-                      <Heart
-                        size={20}
-                        fill={isLiked ? '#ff3b30' : 'none'}
-                        color={isLiked ? '#ff3b30' : '#ffffff'}
-                      />
-                      <span className={styles.actionCount}>
-                        {isLiked ? 'Liked' : reel.likes}
+                      <span className={styles.sidePlayBadge}>
+                        <Play size={18} fill="currentColor" aria-hidden="true" />
                       </span>
                     </button>
-
-                    <a
-                      href={reel.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.actionBtn}
-                      onClick={(e) => e.stopPropagation()}
-                      title="View comments on Instagram"
-                      aria-label="View comments"
-                    >
-                      <MessageCircle size={20} />
-                      <span className={styles.actionCount}>{reel.comments}</span>
-                    </a>
-
-                    <button
-                      type="button"
-                      className={styles.actionBtn}
-                      onClick={(e) => handleShare(e, reel.url)}
-                      title="Share reel"
-                      aria-label="Share reel"
-                    >
-                      <Share2 size={20} />
-                      <span className={styles.actionCount}>{reel.shares}</span>
-                    </button>
-
-                    <a
-                      href={reel.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${styles.actionBtn} ${styles.instaLogoBtn}`}
-                      onClick={(e) => e.stopPropagation()}
-                      title="Open in Instagram"
-                      aria-label="Open reel in Instagram"
-                    >
-                      <Instagram size={20} />
-                    </a>
-                  </aside>
-
-                  {/* Bottom Bar: Profile Handle, Caption, Audio Ticker */}
-                  <div className={styles.reelBottomBar}>
-                    {/* Profile Header Row */}
-                    <div className={styles.reelUserRow}>
-                      <div className={styles.avatarMini}>
-                        <span>CG</span>
-                      </div>
-                      <a
-                        href={reel.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.usernameLink}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        caratsbygrace
-                      </a>
-                      <a
-                        href={reel.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={styles.followPill}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        Watch
-                      </a>
-                    </div>
-
-                    {/* Title & Caption */}
-                    <h3 className={styles.reelTitle}>{reel.title}</h3>
-                    <p className={styles.reelCaption}>{reel.caption}</p>
-
-                    {/* Audio Track Ticker */}
-                    <div className={styles.audioTickerRow}>
-                      <Music size={12} className={styles.musicIcon} />
-                      <span className={styles.audioTickerText}>{reel.audioTrack}</span>
-                    </div>
-
-                    {/* Watch on Instagram CTA */}
-                    <a
-                      href={reel.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={styles.watchOnInstaLink}
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <span>Watch Full Reel on Instagram</span>
-                      <ExternalLink size={12} />
-                    </a>
-                  </div>
+                  )}
                 </div>
               </article>
             );
           })}
         </div>
 
-        {/* Global Section Action Button */}
-        <div className={styles.actionsRow}>
-          <a
-            href={ORIGINAL_REEL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.followBtnPrimary}
-            title="Watch Original Reel on Instagram"
-          >
-            <Instagram size={17} />
-            <span>WATCH ORIGINAL REEL ON INSTAGRAM</span>
-          </a>
+        {/* Dots + Active Reel Action Row */}
+        <div className={styles.bottomBar}>
+          <div className={styles.dots} role="tablist" aria-label="Select a reel">
+            {INSTAGRAM_REELS.map((reel, index) => (
+              <button
+                key={reel.id}
+                type="button"
+                role="tab"
+                aria-selected={index === activeIndex}
+                aria-label={`Show ${reel.label}`}
+                className={`${styles.dot} ${
+                  index === activeIndex ? styles.dotActive : ''
+                }`}
+                onClick={() => setActiveIndex(index)}
+              />
+            ))}
+          </div>
 
-          <a
-            href={INSTAGRAM_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.followBtnOutline}
-            title="Follow Carats by Grace on Instagram"
-          >
-            <span>VIEW ALL @CARATSBYGRACE REELS</span>
-            <ExternalLink size={14} />
-          </a>
+          <div className={styles.ctaRow}>
+            <a
+              href={activeReel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.followBtn}
+            >
+              <Instagram size={16} aria-hidden="true" />
+              <span>Watch {activeReel.label} on Instagram</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
