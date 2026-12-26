@@ -243,6 +243,17 @@ const PAGE_CSS = `
 @keyframes cpIn{to{opacity:1;transform:none}}
 .cp-card__media{position:relative;aspect-ratio:4/5;overflow:hidden;
   background:var(--blush)}
+.cp-card__media::after{content:'';position:absolute;inset:10px;
+  pointer-events:none;z-index:2;
+  background:
+    linear-gradient(to right,rgba(143,109,46,.45),rgba(143,109,46,.45)) top left/14px 1px no-repeat,
+    linear-gradient(to bottom,rgba(143,109,46,.45),rgba(143,109,46,.45)) top left/1px 14px no-repeat,
+    linear-gradient(to left,rgba(143,109,46,.45),rgba(143,109,46,.45)) top right/14px 1px no-repeat,
+    linear-gradient(to bottom,rgba(143,109,46,.45),rgba(143,109,46,.45)) top right/1px 14px no-repeat,
+    linear-gradient(to right,rgba(143,109,46,.45),rgba(143,109,46,.45)) bottom left/14px 1px no-repeat,
+    linear-gradient(to top,rgba(143,109,46,.45),rgba(143,109,46,.45)) bottom left/1px 14px no-repeat,
+    linear-gradient(to left,rgba(143,109,46,.45),rgba(143,109,46,.45)) bottom right/14px 1px no-repeat,
+    linear-gradient(to top,rgba(143,109,46,.45),rgba(143,109,46,.45)) bottom right/1px 14px no-repeat}
 .cp-card__media img{position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;transition:opacity .55s var(--ease),transform .8s var(--ease)}
 .cp-card__cover{position:absolute;inset:0;z-index:1;padding:0;
@@ -251,12 +262,6 @@ const PAGE_CSS = `
 .cp-card:hover .cp-card__img--hover{opacity:1}
 .cp-card:hover .cp-card__img--main{opacity:0}
 .cp-card:hover .cp-card__media img{transform:scale(1.04)}
-.cp-card__wish{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;
-  display:grid;place-items:center;background:rgba(250,246,241,.92);
-  border-radius:999px;color:var(--ink);opacity:0;transform:translateY(-6px);
-  transition:all .3s var(--ease)}
-.cp-card:hover .cp-card__wish,.cp-card__wish.is-saved{opacity:1;transform:none}
-.cp-card__wish.is-saved{color:var(--ruby)}
 .cp-card__add{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;
   min-height:42px;background:rgba(250,246,241,.96);color:var(--ink);
   font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;
@@ -298,7 +303,6 @@ html, body {
 @media (max-width:1024px){
   .cp-grid{grid-template-columns:repeat(3,1fr)}
   .cp-filter__panel{min-width:220px}
-  .cp-card__wish{opacity:1;transform:none}
   .cp-card__add{opacity:1;transform:none}
 }
 @media (max-width:768px){
@@ -320,7 +324,6 @@ html, body {
   .cp-grid{grid-template-columns:repeat(2,1fr);gap:14px 8px}
   .cp-card__name{font-size:.92rem}
   .cp-card__price{font-size:.82rem}
-  .cp-card__wish{width:34px;height:34px}
   .cp-card__add{min-height:36px;font-size:.62rem;letter-spacing:.14em}
 }
 `;
@@ -470,7 +473,7 @@ function FilterDropdown({ label, open, onToggle, onClose, children, activeCount 
 /* ===========================================================================
    5. PRODUCT CARD
 =========================================================================== */
-function ProductCard({ p, index, saved, onToggleSave, onEnquire }) {
+function ProductCard({ p, index, onEnquire }) {
   const isStudio = Boolean(p.img && p.img.includes('cg-new-'));
   const studioImgStyle = isStudio
     ? { objectFit: 'contain', padding: '18px', background: '#FFFFFF' }
@@ -551,16 +554,6 @@ function ProductCard({ p, index, saved, onToggleSave, onEnquire }) {
           aria-label={`Enquire about ${p.name}`}
           onClick={() => onEnquire(p)}
         />
-        <button
-          className={`cp-card__wish ${saved ? "is-saved" : ""}`}
-          aria-pressed={saved}
-          aria-label={saved ? `Remove ${p.name} from wishlist` : `Add ${p.name} to wishlist`}
-          onClick={(e) => {
-            e.stopPropagation();
-            onToggleSave(p.id);
-          }}>
-          <Icon name="heart" size={16} />
-        </button>
         <button className="cp-card__add" type="button" onClick={() => onEnquire(p)}>
           {p.status === 'sold' ? 'Inquire' : 'Enquire'}
         </button>
@@ -1008,19 +1001,7 @@ export default function CollectionPage() {
                 distance={32}
                 delay={(i % 4) * 60}
               >
-                <ProductCard p={p} index={i}
-                  saved={isWishlisted(p.name)}
-                  onToggleSave={() => toggleWishlist({
-                    id: p.id,
-                    name: p.name,
-                    cat: p.cat,
-                    spec: p.spec,
-                    price: p.price,
-                    img: p.img,
-                    hover: p.hover,
-                    inStock: true,
-                  })}
-                  onEnquire={openQuickView} />
+                <ProductCard p={p} index={i} onEnquire={openQuickView} />
               </SectionReveal>
             ))}
           </div>

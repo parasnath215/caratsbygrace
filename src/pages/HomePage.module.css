@@ -317,6 +317,23 @@
   box-shadow: 0 24px 56px rgba(0, 0, 0, 0.28);
 }
 
+.productMedia:not(.productMediaDark)::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(to right, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) top left / 14px 1px no-repeat,
+    linear-gradient(to bottom, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) top left / 1px 14px no-repeat,
+    linear-gradient(to left, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) top right / 14px 1px no-repeat,
+    linear-gradient(to bottom, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) top right / 1px 14px no-repeat,
+    linear-gradient(to right, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) bottom left / 14px 1px no-repeat,
+    linear-gradient(to top, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) bottom left / 1px 14px no-repeat,
+    linear-gradient(to left, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) bottom right / 14px 1px no-repeat,
+    linear-gradient(to top, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) bottom right / 1px 14px no-repeat;
+}
+
 .cardLink:hover .productMediaDark {
   border-color: rgba(223, 194, 130, 0.8);
   box-shadow: 0 28px 64px rgba(0, 0, 0, 0.38);
@@ -742,6 +759,23 @@
   background: #FFFFFF;
   overflow: hidden;
   text-decoration: none;
+}
+
+.arrivalMedia::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(to right, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) top left / 14px 1px no-repeat,
+    linear-gradient(to bottom, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) top left / 1px 14px no-repeat,
+    linear-gradient(to left, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) top right / 14px 1px no-repeat,
+    linear-gradient(to bottom, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) top right / 1px 14px no-repeat,
+    linear-gradient(to right, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) bottom left / 14px 1px no-repeat,
+    linear-gradient(to top, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) bottom left / 1px 14px no-repeat,
+    linear-gradient(to left, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) bottom right / 14px 1px no-repeat,
+    linear-gradient(to top, rgba(143, 109, 46, 0.45), rgba(143, 109, 46, 0.45)) bottom right / 1px 14px no-repeat;
 }
 
 .arrivalImg {
