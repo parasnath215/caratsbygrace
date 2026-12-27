@@ -4,9 +4,9 @@ import SectionReveal from '../ui/SectionReveal';
 import styles from './PromiseSection.module.css';
 
 const DIAMOND_SPECS = [
-  'COLOUR: D / E / F ONLY',
-  'CLARITY: VVS ONLY',
-  'CUT: EXCELLENT & ABOVE',
+  'COLOUR: E & F ONLY',
+  'CLARITY: VS – VVS',
+  'IGI CERTIFIED',
 ];
 
 const POLICY_ITEMS = [
