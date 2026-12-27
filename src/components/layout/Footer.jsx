@@ -209,12 +209,6 @@ export default function Footer() {
           </p>
 
           <div className={styles.legalLinks}>
-            <Link to="/purchase-policy" className={styles.bottomLink}>
-              Exchange Policy
-            </Link>
-            <Link to="/terms-and-conditions" className={styles.bottomLink}>
-              Terms
-            </Link>
             <a
               href={INSTAGRAM_LINK}
               target="_blank"
