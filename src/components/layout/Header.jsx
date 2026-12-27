@@ -1,15 +1,15 @@
 // src/components/layout/Header.jsx
-// Carats by Grace — Single-Row Sticky Header (80px -> 64px on scroll)
-// Desktop: Logo left · Centered nav · Search icon + Book a visit right
+// Carats by Grace — Two-Row Sticky Header (Centered Logo Top + Centered Nav Bottom)
+// Desktop: Top row (Centered logo · Search icon + Book a visit right) · Divider · Bottom row (Centered nav)
 // Mobile: Menu left · Centered logo · Search icon right · Full-screen drawer
 
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import { Search, Menu, X, ChevronDown, MessageCircle } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, MessageCircle, Instagram } from 'lucide-react';
 import { useUI } from '../../context/UIContext';
 import BrandLogo from '../ui/BrandLogo';
-import { buildWhatsAppUrl } from '../../utils/whatsapp';
+import { buildWhatsAppUrl, INSTAGRAM_LINK } from '../../utils/whatsapp';
 import styles from './Header.module.css';
 
 const NAV_ITEMS = [
@@ -204,71 +204,97 @@ export default function Header() {
         onMouseLeave={() => setMegaOpen(false)}
       >
       <div className={styles.inner}>
-        {/* Mobile Menu Trigger (Left on mobile) */}
-        <button
-          type="button"
-          className={styles.mobileMenuBtn}
-          onClick={() => setMobileOpen(true)}
-          aria-label="Open navigation menu"
-          aria-expanded={mobileOpen}
-        >
-          <Menu size={22} strokeWidth={1.6} aria-hidden="true" />
-        </button>
+        {/* Top Row: Mobile Menu (mobile) / Socials (desktop) · Centered Logo · Right Actions */}
+        <div className={styles.topRow}>
+          <div className={styles.leftCol}>
+            <button
+              type="button"
+              className={styles.mobileMenuBtn}
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={mobileOpen}
+            >
+              <Menu size={22} strokeWidth={1.6} aria-hidden="true" />
+            </button>
 
-        {/* Logo (Left on desktop, Centered on mobile) */}
-        <div className={styles.logoCol}>
-          <Link to="/" className={styles.logoLink} aria-label="Carats by Grace — Home">
-            <BrandLogo height={scrolled ? 40 : 48} variant="dark" />
-          </Link>
+            <div className={styles.socialLinks}>
+              <a
+                href={INSTAGRAM_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.iconBtn}
+                aria-label="Carats by Grace on Instagram"
+              >
+                <Instagram size={18} strokeWidth={1.6} aria-hidden="true" />
+              </a>
+              <a
+                href={directWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.iconBtn}
+                aria-label="Carats by Grace on WhatsApp"
+              >
+                <MessageCircle size={18} strokeWidth={1.6} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className={styles.logoCol}>
+            <Link to="/" className={styles.logoLink} aria-label="Carats by Grace — Home">
+              <BrandLogo height={scrolled ? 40 : 48} variant="dark" />
+            </Link>
+          </div>
+
+          {/* Right Actions: Search icon + Book a visit */}
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className={styles.iconBtn}
+              onClick={toggleSearch}
+              aria-label="Open search"
+            >
+              <Search size={20} strokeWidth={1.6} aria-hidden="true" />
+            </button>
+
+            <Link to="/contact" className={styles.bookBtn}>
+              Book a visit
+            </Link>
+          </div>
         </div>
 
-        {/* Desktop Centered Navigation */}
-        <nav className={styles.nav} aria-label="Primary navigation">
-          {NAV_ITEMS.map((item) => {
-            const isActive =
-              location.pathname === item.href ||
-              (item.href !== '/' && location.pathname.startsWith(item.href));
+        {/* Bottom Row: Desktop Centered Navigation */}
+        <div className={styles.navRow}>
+          <nav className={styles.nav} aria-label="Primary navigation">
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                location.pathname === item.href ||
+                (item.href !== '/' && location.pathname.startsWith(item.href));
 
-            return (
-              <div
-                key={item.label}
-                className={styles.navItem}
-                onMouseEnter={() => setMegaOpen(Boolean(item.mega))}
-              >
-                <Link
-                  to={item.href}
-                  className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
-                  aria-current={isActive ? 'page' : undefined}
+              return (
+                <div
+                  key={item.label}
+                  className={styles.navItem}
+                  onMouseEnter={() => setMegaOpen(Boolean(item.mega))}
                 >
-                  <span>{item.label}</span>
-                  {item.mega && (
-                    <ChevronDown
-                      size={14}
-                      strokeWidth={1.6}
-                      aria-hidden="true"
-                      className={`${styles.chevron} ${megaOpen ? styles.chevronOpen : ''}`}
-                    />
-                  )}
-                </Link>
-              </div>
-            );
-          })}
-        </nav>
-
-        {/* Right Actions: Search icon + Book a visit */}
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={styles.iconBtn}
-            onClick={toggleSearch}
-            aria-label="Open search"
-          >
-            <Search size={20} strokeWidth={1.6} aria-hidden="true" />
-          </button>
-
-          <Link to="/contact" className={styles.bookBtn}>
-            Book a visit
-          </Link>
+                  <Link
+                    to={item.href}
+                    className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    <span>{item.label}</span>
+                    {item.mega && (
+                      <ChevronDown
+                        size={14}
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                        className={`${styles.chevron} ${megaOpen ? styles.chevronOpen : ''}`}
+                      />
+                    )}
+                  </Link>
+                </div>
+              );
+            })}
+          </nav>
         </div>
       </div>
 

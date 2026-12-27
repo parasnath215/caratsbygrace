@@ -1,0 +1,322 @@
+/* src/components/home/PromiseSection.module.css */
+/* Carats by Grace Promise — 3-column burgundy editorial section with horizontal scroll cards on mobile */
+
+.section {
+  background: linear-gradient(180deg, #4B081D 0%, var(--burgundy) 50%, #3F0617 100%);
+  color: var(--ivory);
+  padding-block: clamp(64px, 7vw, 104px);
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: 64px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto clamp(40px, 5vw, 56px);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--ivory);
+}
+
+.titleRule {
+  width: 100%;
+  max-width: 520px;
+  height: 1px;
+  background: rgba(250, 246, 241, 0.35);
+  margin: 14px auto;
+}
+
+.subtitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(250, 246, 241, 0.88);
+}
+
+/* 3-Column Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(250, 246, 241, 0.25);
+}
+
+.col {
+  padding: 36px 28px 16px;
+  border-right: 1px solid rgba(250, 246, 241, 0.25);
+}
+
+.col:last-child {
+  border-right: none;
+}
+
+.colInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.colHeader {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.colTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ivory);
+}
+
+.colScript {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: rgba(250, 246, 241, 0.88);
+}
+
+/* Media Box (Columns 1 & 2) */
+.mediaBox {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid rgba(250, 246, 241, 0.18);
+  background: var(--wine-deep);
+  margin-bottom: 24px;
+}
+
+.mediaBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.col:hover .mediaBox img {
+  transform: scale(1.03);
+}
+
+/* Column 1: Pill Badges */
+.pillList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 246, 241, 0.45);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--ivory);
+  white-space: nowrap;
+}
+
+/* Column 2: Numbered Policy List */
+.policyList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.policyItem {
+  border-bottom: 1px solid rgba(250, 246, 241, 0.18);
+}
+
+.policyItem:last-child {
+  border-bottom: none;
+}
+
+.policyLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 11px;
+  text-decoration: none;
+  color: var(--ivory);
+  transition: color 200ms ease;
+}
+
+.policyLink:hover {
+  color: var(--gold);
+}
+
+.policyNum {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: rgba(250, 246, 241, 0.72);
+  flex-shrink: 0;
+}
+
+.policyLine {
+  width: 32px;
+  height: 1px;
+  background: rgba(250, 246, 241, 0.4);
+  flex-shrink: 0;
+}
+
+.policyLabel {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: inherit;
+}
+
+/* Column 3: Transparency Framed Cards */
+.transparencyStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.transCard {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid rgba(250, 246, 241, 0.28);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.03);
+  text-decoration: none;
+  color: var(--ivory);
+  transition: border-color 220ms ease, background 220ms ease;
+}
+
+.transCard:hover {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.transMedia {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--wine-deep);
+}
+
+.transMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.transCard:hover .transMedia img {
+  transform: scale(1.04);
+}
+
+.transLabel {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  color: var(--ivory);
+}
+
+/* Tablet */
+@media (max-width: 1080px) {
+  .container {
+    padding-inline: 40px;
+  }
+  .col {
+    padding: 28px 20px 12px;
+  }
+}
+
+/* Mobile: Horizontal Scrollable Cards */
+@media (max-width: 900px) {
+  .section {
+    padding-block: 56px;
+  }
+
+  .container {
+    padding-inline: 0;
+  }
+
+  .header {
+    padding-inline: 20px;
+    margin-bottom: 32px;
+  }
+
+  .grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    padding-inline: 20px;
+    padding-bottom: 8px;
+    border-top: none;
+    scrollbar-width: none;
+  }
+
+  .grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .col {
+    flex: 0 0 84%;
+    min-width: 280px;
+    max-width: 340px;
+    scroll-snap-align: center;
+    border: 1px solid rgba(250, 246, 241, 0.25);
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 24px 20px;
+  }
+
+  .col:last-child {
+    border-right: 1px solid rgba(250, 246, 241, 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mediaBox img,
+  .transMedia img,
+  .transCard,
+  .policyLink {
+    transition: none;
+  }
+}

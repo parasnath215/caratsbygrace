@@ -21,6 +21,8 @@ import {
 import ScrollReveal from '../components/ui/ScrollReveal';
 import MiraScrollHero from '../components/editorial3d/MiraScrollHero';
 import AtelierFilmStage from '../components/editorial3d/AtelierFilmStage';
+import PromiseSection from '../components/home/PromiseSection';
+import DiamondSpecsSection from '../components/home/DiamondSpecsSection';
 import InstagramReelsSection from '../components/home/InstagramReelsSection';
 import styles from './HomePage.module.css';
 
@@ -848,6 +850,11 @@ export default function HomePage() {
       </section>
 
       {/* ============================================================
+          CARATS BY GRACE PROMISE (Burgundy 3-column / mobile scroll cards)
+          ============================================================ */}
+      <PromiseSection />
+
+      {/* ============================================================
           4. BOTANICAL COLLECTION (Ivory, 6-col model + 5-col copy & 2 products)
           ============================================================ */}
       <section className={`${styles.section} ${styles.ivory}`} aria-labelledby="botanical-heading">
@@ -996,6 +1003,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ============================================================
+          DIAMOND STANDARDS (Ivory off-white radial callout section)
+          ============================================================ */}
+      <DiamondSpecsSection />
 
       {/* ============================================================
           7. SHOWROOM VISIT (White, text 5 cols, image 7 cols)
