@@ -414,15 +414,27 @@ function SectionReveal({
 function ArrivalGalleryCard({ product }) {
   const images = product.images?.length ? product.images : [];
   const [angleIdx, setAngleIdx] = useState(0);
+  const [hovered, setHovered] = useState(false);
   const currentSrc = images[angleIdx] || images[0];
+
+  useEffect(() => {
+    if (!hovered || images.length <= 1) return undefined;
+    setAngleIdx((prev) => (prev + 1) % images.length);
+    if (images.length <= 2) return undefined;
+    const id = window.setInterval(() => {
+      setAngleIdx((prev) => (prev + 1) % images.length);
+    }, 1400);
+    return () => window.clearInterval(id);
+  }, [hovered, images.length]);
 
   return (
     <article
       className={styles.arrivalCard}
-      onMouseEnter={() => {
-        if (images.length > 1) setAngleIdx(1);
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => {
+        setHovered(false);
+        setAngleIdx(0);
       }}
-      onMouseLeave={() => setAngleIdx(0)}
     >
       <Link to={`/products/${product.slug}`} className={styles.arrivalMedia}>
         <img
