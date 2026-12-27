@@ -6,6 +6,7 @@ import {
   ChevronDown,
   MapPin,
   Phone,
+  Mail,
   Clock,
   MessageCircle,
 } from 'lucide-react';
@@ -13,6 +14,7 @@ import BrandLogo from '../ui/BrandLogo';
 import {
   SHOWROOM_ADDRESS,
   SHOWROOM_PHONE,
+  SHOWROOM_EMAIL,
   SHOWROOM_HOURS,
   GOOGLE_MAPS_LINK,
   INSTAGRAM_LINK,
@@ -39,9 +41,10 @@ const HOUSE_LINKS = [
 ];
 
 const POLICY_LINKS = [
-  { label: 'Purchase & Exchange Policy', to: '/purchase-policy' },
-  { label: 'Buyback Policy', to: '/buyback-policy' },
-  { label: 'Terms & Conditions', to: '/terms-and-conditions' },
+  { label: 'Policies & Guidelines', to: '/policies' },
+  // { label: 'Purchase & Exchange Policy', to: '/purchase-policy' },
+  // { label: 'Buyback Policy', to: '/buyback-policy' },
+  // { label: 'Terms & Conditions', to: '/terms-and-conditions' },
 ];
 
 function FooterColumn({ id, title, openId, onToggle, children }) {
@@ -151,6 +154,15 @@ export default function Footer() {
                   className={styles.footerLink}
                 >
                   {SHOWROOM_PHONE}
+                </a>
+              </li>
+              <li className={styles.visitItem}>
+                <Mail size={16} aria-hidden="true" className={styles.visitIcon} />
+                <a
+                  href={`mailto:${SHOWROOM_EMAIL}`}
+                  className={styles.footerLink}
+                >
+                  {SHOWROOM_EMAIL}
                 </a>
               </li>
               <li className={styles.visitItem}>

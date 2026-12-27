@@ -18,6 +18,7 @@ const ContactPage         = lazy(() => import('./pages/ContactPage'));
 const AdminPage           = lazy(() => import('./pages/AdminPage'));
 const CraftsmanshipPage   = lazy(() => import('./pages/CraftsmanshipPage'));
 const PurchasePolicyPage  = lazy(() => import('./pages/PurchasePolicyPage'));
+const PoliciesPage        = lazy(() => import('./pages/PoliciesPage'));
 const TermsPage           = lazy(() => import('./pages/TermsPage'));
 const SearchOverlay       = lazy(() => import('./components/search/SearchOverlay'));
 const ProductQuickViewModal = lazy(() => import('./components/product/ProductQuickViewModal'));
@@ -98,6 +99,7 @@ function AppRoutes() {
         <Route path="/about"                  element={<AboutPage />} />
         <Route path="/about-us"               element={<AboutPage />} />
         <Route path="/craftsmanship"          element={<CraftsmanshipPage />} />
+        <Route path="/policies"               element={<PoliciesPage />} />
         <Route path="/purchase-policy"        element={<PurchasePolicyPage />} />
         <Route path="/exchange-policy"        element={<PurchasePolicyPage />} />
         <Route path="/buyback-policy"         element={<PurchasePolicyPage />} />

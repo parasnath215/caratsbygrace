@@ -1,0 +1,416 @@
+/* src/pages/PoliciesPage.module.css */
+/* Carats by Grace — Website Policies & Guidelines Page */
+
+.page {
+  background: var(--ivory, #FAF6F1);
+  color: var(--ink, #17120F);
+  font-family: var(--font-sans, 'Jost', sans-serif);
+  padding-bottom: 96px;
+  overflow-x: clip;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: clamp(20px, 5vw, 48px);
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF6F1 100%);
+  border-bottom: 1px solid var(--line, #E9E1D8);
+  padding: clamp(56px, 7vw, 88px) 0 clamp(36px, 5vw, 52px);
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold, #C6A15B);
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.title {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: var(--ink, #17120F);
+}
+
+.lede {
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.7;
+  color: var(--muted, #7A6F70);
+  max-width: 62ch;
+  margin: 0 auto 28px;
+}
+
+/* Quick Jump Pills */
+.jumpNav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.jumpPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--line, #E9E1D8);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--ink, #17120F);
+  text-decoration: none;
+  transition: border-color 200ms ease, color 200ms ease, background 200ms ease;
+}
+
+.jumpPill:hover {
+  border-color: var(--burgundy, #5D0A24);
+  color: var(--burgundy, #5D0A24);
+  background: rgba(93, 10, 36, 0.03);
+}
+
+/* Cards Stack */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.card {
+  background: #FFFFFF;
+  border: 1px solid var(--line, #E9E1D8);
+  border-radius: 2px;
+  padding: clamp(24px, 4vw, 44px);
+  scroll-margin-top: 120px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line, #E9E1D8);
+}
+
+.cardNum {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--gold, #C6A15B);
+  line-height: 1;
+}
+
+.cardTitleWrap {
+  flex: 1;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink, #17120F);
+}
+
+.cardIcon {
+  color: var(--burgundy, #5D0A24);
+  flex-shrink: 0;
+}
+
+.body {
+  font-size: 0.96875rem;
+  line-height: 1.75;
+  color: #3F3736;
+  margin: 0 0 14px;
+}
+
+.body:last-child {
+  margin-bottom: 0;
+}
+
+.subGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 36px;
+  margin-top: 20px;
+}
+
+.subBlock {
+  margin-top: 18px;
+}
+
+.subGrid .subBlock {
+  margin-top: 0;
+}
+
+.subHeading {
+  margin: 0 0 10px;
+  font-family: var(--font-sans, 'Jost', sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--burgundy, #5D0A24);
+}
+
+.list {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: #3F3736;
+}
+
+.noteLinkRow {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line, #E9E1D8);
+}
+
+.inlineLink {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--burgundy, #5D0A24);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(93, 10, 36, 0.35);
+  padding-bottom: 2px;
+  transition: border-color 180ms ease;
+}
+
+.inlineLink:hover {
+  border-color: var(--burgundy, #5D0A24);
+}
+
+/* Diamond Care 10-Point Guide */
+.careGuide {
+  margin-top: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--ivory, #FAF6F1);
+  border: 1px solid var(--line, #E9E1D8);
+  border-radius: 2px;
+}
+
+.careGuideTitle {
+  margin: 0 0 8px;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 500;
+  color: var(--burgundy, #5D0A24);
+}
+
+.careGuideLead {
+  margin: 0 0 22px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--muted, #7A6F70);
+}
+
+.careList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 28px;
+}
+
+.careItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: #3F3736;
+}
+
+.careNum {
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--gold, #C6A15B);
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+.careItemTitle {
+  color: var(--ink, #17120F);
+  font-weight: 600;
+}
+
+.careItemDesc {
+  color: #3F3736;
+}
+
+.careClosing {
+  margin-top: 24px;
+  padding: 20px 24px;
+  background: var(--burgundy, #5D0A24);
+  color: var(--ivory, #FAF6F1);
+  border-radius: 2px;
+}
+
+.careClosing p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: rgba(250, 246, 241, 0.92);
+}
+
+.careSignoff {
+  margin-top: 10px !important;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-style: italic;
+  font-size: 1.15rem !important;
+  color: var(--gold, #C6A15B) !important;
+}
+
+/* Contact Box */
+.contactBox {
+  margin-top: 20px;
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--ivory, #FAF6F1);
+  border: 1px solid var(--line, #E9E1D8);
+  border-radius: 2px;
+}
+
+.contactBrand {
+  margin: 0 0 20px;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.4rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--burgundy, #5D0A24);
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 28px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.contactIcon {
+  color: var(--burgundy, #5D0A24);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.contactLabel {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted, #7A6F70);
+  margin-bottom: 4px;
+}
+
+.contactValue {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--ink, #17120F);
+}
+
+.contactValue a {
+  color: var(--burgundy, #5D0A24);
+  text-decoration: none;
+}
+
+.contactValue a:hover {
+  text-decoration: underline;
+}
+
+.contactActions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding-inline: 24px;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.primaryBtn {
+  background: var(--burgundy, #5D0A24);
+  color: var(--ivory, #FAF6F1);
+  border: 1px solid var(--burgundy, #5D0A24);
+}
+
+.primaryBtn:hover {
+  background: var(--wine, #3D0617);
+  border-color: var(--wine, #3D0617);
+}
+
+.secondaryBtn {
+  background: transparent;
+  color: var(--ink, #17120F);
+  border: 1px solid rgba(23, 18, 15, 0.3);
+}
+
+.secondaryBtn:hover {
+  border-color: var(--burgundy, #5D0A24);
+  color: var(--burgundy, #5D0A24);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .subGrid,
+  .careList,
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .jumpNav {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .jumpNav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jumpPill {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+}

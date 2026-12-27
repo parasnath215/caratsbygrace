@@ -3,6 +3,7 @@
 
 export const WHATSAPP_NUMBER = '919120530531';
 export const SHOWROOM_PHONE = '+91 91205 30531';
+export const SHOWROOM_EMAIL = 'caratsbygrace@gmail.com';
 export const SHOWROOM_ADDRESS = 'Mahanagar, Lucknow, Uttar Pradesh';
 export const SHOWROOM_HOURS = 'Monday – Saturday · 11:00 AM – 8:00 PM';
 export const GOOGLE_MAPS_LINK = 'https://share.google/FkH78O9JeWQrn62Ik';

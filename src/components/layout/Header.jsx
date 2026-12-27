@@ -6,10 +6,15 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
-import { Search, Menu, X, ChevronDown, MessageCircle, Instagram } from 'lucide-react';
+import { Search, Menu, X, ChevronDown, MessageCircle, Instagram, Mail, Phone } from 'lucide-react';
 import { useUI } from '../../context/UIContext';
 import BrandLogo from '../ui/BrandLogo';
-import { buildWhatsAppUrl, INSTAGRAM_LINK } from '../../utils/whatsapp';
+import {
+  buildWhatsAppUrl,
+  INSTAGRAM_LINK,
+  SHOWROOM_EMAIL,
+  SHOWROOM_PHONE,
+} from '../../utils/whatsapp';
 import styles from './Header.module.css';
 
 const NAV_ITEMS = [
@@ -235,6 +240,20 @@ export default function Header() {
                 aria-label="Carats by Grace on WhatsApp"
               >
                 <MessageCircle size={18} strokeWidth={1.6} aria-hidden="true" />
+              </a>
+              <a
+                href={`tel:${SHOWROOM_PHONE.replace(/\s+/g, '')}`}
+                className={styles.iconBtn}
+                aria-label={`Call ${SHOWROOM_PHONE}`}
+              >
+                <Phone size={18} strokeWidth={1.6} aria-hidden="true" />
+              </a>
+              <a
+                href={`mailto:${SHOWROOM_EMAIL}`}
+                className={styles.iconBtn}
+                aria-label={`Email ${SHOWROOM_EMAIL}`}
+              >
+                <Mail size={18} strokeWidth={1.6} aria-hidden="true" />
               </a>
             </div>
           </div>
