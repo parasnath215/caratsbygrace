@@ -3,9 +3,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Sparkles } from 'lucide-react';
 import { getStoredProducts } from '../../data/products';
-import { useWishlist } from '../../context/WishlistContext';
 import './editorial3d.css';
 
 const MUSE_ENTRIES = [
@@ -91,6 +89,7 @@ const MUSE_CSS = `
 }
 .ma-track {
   display: flex;
+  align-items: stretch;
   gap: 24px;
   width: max-content;
   will-change: transform;
@@ -219,13 +218,12 @@ const MUSE_CSS = `
   background: #E0C88F;
 }
 
-/* Looping curved marquee ribbon */
+/* Looping marquee ribbon */
 .ma-marquee-band {
   margin-top: 8px;
   padding: 14px 0;
   border-top: 1px solid rgba(224, 200, 143, 0.22);
   border-bottom: 1px solid rgba(224, 200, 143, 0.22);
-  transform: rotate(-1.2deg) scale(1.03);
   background: rgba(18, 5, 10, 0.55);
   overflow: hidden;
 }
@@ -251,7 +249,6 @@ const MUSE_CSS = `
 
 export default function DiamondMuseArcSection() {
   const products = useMemo(() => getStoredProducts(), []);
-  const { items: wishlist, toggleWishlist } = useWishlist();
   const trackRef = useRef(null);
   const pausedRef = useRef(false);
   const offsetRef = useRef(0);
@@ -285,8 +282,6 @@ export default function DiamondMuseArcSection() {
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, []);
-
-  const isSaved = (id) => wishlist.some((w) => w.id === id);
 
   return (
     <section className="ed-stage-wine ed-crosshair-frame ma-section" aria-label="Worn by Muses">
@@ -341,16 +336,12 @@ export default function DiamondMuseArcSection() {
       >
         <div ref={trackRef} className="ma-track">
           {cardsLoop.map((muse, idx) => {
-            const tilt = ((idx % 5) - 2) * 2.2;
-            const arcY = Math.abs((idx % 5) - 2) * 8;
             const prod = muse.product;
-            const saved = prod ? isSaved(prod.id) : false;
 
             return (
               <article
                 key={`${muse.num}-${idx}`}
                 className="ma-card"
-                style={{ transform: `translateY(${arcY}px) rotate(${tilt}deg)` }}
               >
                 <img src={muse.image} alt={muse.title} loading="lazy" draggable={false} />
                 <span className="ma-num">{muse.num}</span>
@@ -366,14 +357,6 @@ export default function DiamondMuseArcSection() {
                         {prod.images?.[0] && <img src={prod.images[0]} alt={prod.name} />}
                         <span>{prod.caratWeight}</span>
                       </Link>
-                      <button
-                        type="button"
-                        className={`ma-save-btn ${saved ? 'saved' : ''}`}
-                        onClick={() => toggleWishlist(prod)}
-                      >
-                        <Heart size={12} fill={saved ? '#17120F' : 'none'} />
-                        {saved ? 'Saved' : 'Save +'}
-                      </button>
                     </div>
                   )}
                 </div>
@@ -408,9 +391,6 @@ export default function DiamondMuseArcSection() {
       <div className="ed-wrap" style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap', marginTop: 34 }}>
         <Link to="/collections" className="ed-pill-btn ed-pill-btn-gold">
           Explore All Creations
-        </Link>
-        <Link to="/collections" className="ed-pill-btn">
-          View Collections
         </Link>
       </div>
     </section>
