@@ -115,7 +115,7 @@ export default function InstagramReelsSection() {
           <div className={styles.headerText}>
             <p className={styles.eyebrow}>@caratsbygrace · Reels</p>
             <h2 id="instagram-reels-heading" className={styles.h2}>
-              From our Instagram atelier
+              From our Instagram showroom
             </h2>
             <p className={styles.body}>
               Explore our latest diamond reveals, close-up craftsmanship, and styling moments straight from @caratsbygrace.

@@ -33,12 +33,12 @@ export default function ExclusiveDesignsPage() {
   return (
     <main className={styles.page}>
       <AtelierPageHero
-        eyebrow="THE ATELIER SIGNATURE EDIT · 1-OF-1"
+        eyebrow="THE SHOWROOM SIGNATURE EDIT · 1-OF-1"
         title="DESIGNS THAT NEVER"
         italicWord="repeat"
         subtitle="One design. One owner. Forever yours. Once a creation finds its owner, it is archived permanently and will never be recreated."
         crumbs={[{ label: 'Exclusive Designs' }]}
-        bgImage="/assets/model1/m1_8306_final.webp"
+        bgImage="/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg"
         atelierZone="exclusive-vault"
       />
 

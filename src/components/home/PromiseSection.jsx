@@ -10,15 +10,15 @@ const DIAMOND_SPECS = [
 ];
 
 const POLICY_ITEMS = [
-  { num: '01', label: 'LIFETIME BUYBACK', to: '/buyback-policy' },
-  { num: '02', label: 'LIFETIME EXCHANGE', to: '/purchase-policy' },
-  { num: '03', label: 'LIFETIME WARRANTY', to: '/purchase-policy' },
-  { num: '04', label: '7 DAYS RETURN', to: '/purchase-policy' },
+  { num: '01', label: 'LIFETIME BUYBACK', to: '/policies#exchange' },
+  { num: '02', label: 'LIFETIME EXCHANGE', to: '/policies#exchange' },
+  { num: '03', label: 'LIFETIME WARRANTY', to: '/policies#exchange' },
+  { num: '04', label: '7 DAYS RETURN', to: '/policies#exchange' },
 ];
 
 const TRANSPARENCY_CARDS = [
   {
-    img: '/assets/imperial/floral-ring-box.webp',
+    img: '/assets/products/cg-new-pear-floral-studs-1.jpeg',
     alt: 'IGI certified grown diamond ring presentation',
     label: '100% CERTIFIED DIAMONDS',
     to: '/grown-diamonds',

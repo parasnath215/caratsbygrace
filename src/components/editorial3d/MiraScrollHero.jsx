@@ -21,6 +21,71 @@ import './MiraScrollHero.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const BENTO_VIDEOS = {
+  card2: {
+    src: '/video/1023.mp4',
+    poster: '/assets/model1/m1_8201_final.webp',
+    alt: 'Carats by Grace diamond jewellery model showcase',
+  },
+  card6: {
+    src: 'https://drive.google.com/uc?export=download&id=1N4oWIeumqig3177NeXG9IwLCrVhWbNzl',
+    poster: '/assets/model1/m1_8394_final.webp',
+    alt: 'Exclusive one-of-one diamond creation',
+  },
+  card7: {
+    src: '/video/1024.MP4',
+    poster: '/assets/model1/m1_8403_final.webp',
+    alt: 'Flawless Type IIa grown diamond facets',
+  },
+  card11: {
+    src: 'https://drive.google.com/uc?export=download&id=165r7zrv7AvPqnzZ5Svr3fl81NGg52zRi',
+    poster: '/assets/model2/m2_8353.webp',
+    alt: 'Handcrafted engagement rings on model',
+  },
+};
+
+function BentoVideo({ src, poster, alt, ariaLabel }) {
+  const [ready, setReady] = useState(false);
+  return (
+    <>
+      <img
+        src={poster}
+        alt={alt}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          opacity: ready ? 0 : 1,
+          transition: 'opacity 0.45s ease',
+          pointerEvents: 'none',
+        }}
+      />
+      <video
+        src={src}
+        poster={poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-label={ariaLabel || alt}
+        onCanPlay={() => setReady(true)}
+        onPlaying={() => setReady(true)}
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          opacity: ready ? 1 : 0,
+          transition: 'opacity 0.45s ease',
+        }}
+      />
+    </>
+  );
+}
+
 export default function MiraScrollHero() {
   const sectionRef = useRef(null);
   const pinRef = useRef(null);
@@ -199,12 +264,12 @@ export default function MiraScrollHero() {
         <div className="msh-reduced-grid">
           <div className="msh-card" style={{ aspectRatio: '9 / 16' }}>
             <img
-              src="/assets/imperial/necklace-showcase-still.jpg"
-              alt="18KT gold diamond necklace and solitaire ring"
+              src="/assets/model2/m2_8153.webp"
+              alt="Model wearing Carats by Grace diamond jewellery"
             />
           </div>
           <div className="msh-card" style={{ aspectRatio: '9 / 16' }}>
-            <video src="/video/hero-laurel-swirl.mp4" autoPlay muted loop playsInline />
+            <BentoVideo {...BENTO_VIDEOS.card2} />
           </div>
           <div className="msh-card msh-editorial" style={{ aspectRatio: '9 / 16' }}>
             <div>
@@ -264,22 +329,15 @@ export default function MiraScrollHero() {
             <div ref={c1Ref} className="msh-slot">
               <div className="msh-card">
                 <img
-                  src="/assets/imperial/necklace-showcase-still.jpg"
-                  alt="18KT gold diamond necklace and solitaire ring"
+                  src="/assets/model2/m2_8153.webp"
+                  alt="Model wearing Carats by Grace diamond jewellery"
                 />
               </div>
             </div>
 
             <div ref={c2Ref} className="msh-slot">
               <div className="msh-card">
-                <video
-                  src="/video/hero-laurel-swirl.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                />
+                <BentoVideo {...BENTO_VIDEOS.card2} />
               </div>
             </div>
 
@@ -295,7 +353,7 @@ export default function MiraScrollHero() {
             <div ref={c4Ref} className="msh-slot">
               <div className="msh-card msh-editorial">
                 <div>
-                  <p className="msh-eyebrow">THE ATELIER PROMISE</p>
+                  <p className="msh-eyebrow">THE SHOWROOM PROMISE</p>
                   <h2 className="msh-card-h2">
                     We design every piece with love and intention.
                   </h2>
@@ -325,23 +383,15 @@ export default function MiraScrollHero() {
           {/* ── GROUP B (Cards 6–7) ── */}
           <div ref={c6Ref} className="msh-slot" style={{ zIndex: 3 }}>
             <div className="msh-card">
-              <img
-                src="/assets/covers/cover_hero_exclusive.webp"
-                alt="Exclusive one-of-one diamond creation"
-              />
+              <BentoVideo {...BENTO_VIDEOS.card6} />
             </div>
           </div>
 
           <div ref={c7Ref} className="msh-slot" style={{ zIndex: 4 }}>
             <div className="msh-card">
-              <video
-                src="/video/hero-card-7.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                aria-label="Flawless Type IIa grown diamond facets"
+              <BentoVideo
+                {...BENTO_VIDEOS.card7}
+                ariaLabel="Flawless Type IIa grown diamond facets"
               />
               <div className="msh-scrim msh-scrim--center" />
               <div ref={c7TextRef} className="msh-overlay-copy msh-overlay-copy--center">
@@ -358,8 +408,8 @@ export default function MiraScrollHero() {
             <div ref={c8Ref} className="msh-slot" style={{ zIndex: 1 }}>
               <div className="msh-card">
                 <img
-                  src="/assets/categories/cat_earrings.webp"
-                  alt="Brilliant-cut diamond earrings"
+                  src="https://drive.google.com/thumbnail?id=15hZtmM6_KGdaQocverAXun0MUa_6wTkn&sz=w1600"
+                  alt="Carats by Grace diamond jewellery"
                 />
                 <div className="msh-scrim" />
                 <div className="msh-overlay-copy msh-overlay-copy--top">
@@ -394,8 +444,8 @@ export default function MiraScrollHero() {
             <div ref={c10Ref} className="msh-slot" style={{ zIndex: 2 }}>
               <div className="msh-card">
                 <img
-                  src="/assets/imperial/floral-ring-box.webp"
-                  alt="Floral diamond ring in velvet presentation box"
+                  src="/assets/products/cg-new-pear-floral-studs-1.jpeg"
+                  alt="Pear floral diamond studs"
                 />
               </div>
             </div>
@@ -405,10 +455,7 @@ export default function MiraScrollHero() {
           <div ref={groupDThreeRef} className="msh-group" style={{ zIndex: 6 }}>
             <div ref={c11Ref} className="msh-slot">
               <div className="msh-card">
-                <img
-                  src="/assets/categories/cat_rings.webp"
-                  alt="Handcrafted engagement rings"
-                />
+                <BentoVideo {...BENTO_VIDEOS.card11} />
               </div>
             </div>
 
@@ -416,7 +463,7 @@ export default function MiraScrollHero() {
               <div className="msh-card msh-editorial">
                 <div>
                   <p className="msh-eyebrow">ONE DESIGN · ONE OWNER</p>
-                  <h2 className="msh-card-h2">One-of-One Atelier</h2>
+                  <h2 className="msh-card-h2">One-of-One Showroom</h2>
                   <p className="msh-card-p">
                     Every exclusive creation is crafted once and never repeated.
                   </p>
@@ -446,7 +493,7 @@ export default function MiraScrollHero() {
           <div ref={c14Ref} className="msh-slot" style={{ zIndex: 7 }}>
             <div className="msh-card">
               <img
-                src="/assets/model1/m1_8446_final.webp"
+                src="/assets/model2/cg_jewellers8625.webp"
                 alt="Carats by Grace signature fine jewellery"
               />
               <div className="msh-scrim" />

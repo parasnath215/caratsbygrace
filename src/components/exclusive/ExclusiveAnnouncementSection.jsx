@@ -51,7 +51,7 @@ export default function ExclusiveAnnouncementSection() {
             </h2>
 
             <p className={styles.briefText}>
-              A singular atelier curation of fine jewellery creations, each crafted once
+              A singular showroom curation of fine jewellery creations, each crafted once
               in history and never to be repeated. Designed to belong to one person alone.
             </p>
 

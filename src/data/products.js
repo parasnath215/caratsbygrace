@@ -1,6 +1,6 @@
 /* ============================================================
    CARATS BY GRACE — Product Catalog Data & Dynamic CMS Layer
-   Grown Diamond Fine Jewellery Atelier · Mahanagar, Lucknow
+   Grown Diamond Fine Jewellery Showroom · Mahanagar, Lucknow
    70 Authentic Pieces from Consolidated Packing List
    ============================================================ */
 
@@ -17,7 +17,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Round Brilliant Solitaire · Pavé V-Contour Band · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.61 ct (0.44 ct Solitaire + 0.17 ct Cluster) · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-R01",
     "designNo": "CBG-WISHBONE-01",
     "igiCertNo": null,
@@ -26,18 +26,18 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 1.821,
+    "netWeight": 1.699,
     "diamondShape": "Round Brilliant",
-    "caratWeight": "Certified Grown Diamond · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "0.61 ct (0.44 ct Solitaire + 0.17 ct Cluster)",
+    "diamondPcs": 28,
     "diamondPcsLabel": "Center Solitaire + Pavé Contour Band",
     "diamondDetails": "Round brilliant solitaire cradled inside a double-bar micro-pavé wishbone silhouette",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "A sculpted round brilliant grown diamond suspended inside a sweeping V-contour wishbone band traced with delicate micro-pavé diamonds in warm 18KT yellow gold.",
@@ -48,7 +48,8 @@ export const INITIAL_PRODUCTS = [
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-emerald-diamond-bracelet",
@@ -62,7 +63,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT White Gold · Oval & Round Diamonds · Vivid Emerald Accents · Concealed Box Clasp",
+    "specs": "18KT White Gold · 5.28 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-BR01",
     "designNo": "CBG-VERDI-BR01",
     "igiCertNo": null,
@@ -71,43 +72,45 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT White Gold",
     "karat": "18KT",
     "metalColor": "White Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 7.65,
+    "netWeight": 6.169,
     "diamondShape": "Oval & Round Brilliant",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "5.28 ct",
+    "diamondPcs": 22,
     "diamondPcsLabel": "Alternating Oval & Round Diamonds + Emeralds",
     "diamondDetails": "Front station of alternating oval and round brilliant diamonds flanked by vivid green emerald accents with dual-safety box clasp",
     "stoneType": "Emerald",
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "An heirloom articulated tennis bracelet in luminous 18KT white gold, alternating bright oval and round brilliant grown diamonds across the crown with rich emerald links trailing toward a precision concealed box clasp.",
     "story": "Photographed closed and open to highlight the fluid link engineering and double-latch clasp security designed for effortless evening wear.",
     "images": [
       "/assets/products/cg-new-emerald-diamond-bracelet-1.jpeg",
-      "/assets/products/cg-new-emerald-diamond-bracelet-2.jpeg"
+      "/assets/products/cg-new-emerald-diamond-bracelet-2.jpeg",
+      "https://drive.google.com/thumbnail?id=1hF9PkRIJEWR5j33od_jfgM4OJFi_810k&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-dome-pave-bangle",
     "sr": 3,
     "slug": "celeste-dome-micro-pave-diamond-oval-bangle",
     "name": "Céleste Dome Micro-Pavé Oval Bangle",
-    "category": "bangles",
+    "category": "bracelets",
     "collection": "the-exclusive-collection",
     "isOneOfOne": true,
     "isExclusiveCollection": true,
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · 4-Row Domed Micro-Pavé · Hinged Safety Clasp · IGI Certified",
+    "specs": "18KT Yellow Gold · 3.45 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-BG01",
     "designNo": "CBG-CELESTE-BG01",
     "igiCertNo": null,
@@ -116,44 +119,45 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 11.13,
+    "netWeight": 10.44,
     "diamondShape": "Round Brilliant",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "3.45 ct",
+    "diamondPcs": 499,
     "diamondPcsLabel": "Continuous 4-Row Domed Micro-Pavé",
     "diamondDetails": "Four seamless rows of precision-set round brilliant diamonds crowning a contoured hinged oval bangle with figure-eight safety clasp",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "A sleek sculptural oval bangle finished with four unbroken rows of domed micro-pavé grown diamonds over warm 18KT yellow gold, secured by a flush hinged box clasp with dual safety latches.",
     "story": "Captured across three studio perspectives—front crest, standing profile, and open hinge detail—revealing the comfort-fit inner gallery.",
     "images": [
-      "/assets/products/cg-new-dome-pave-bangle-1.jpeg",
-      "/assets/products/cg-new-dome-pave-bangle-2.jpeg",
-      "/assets/products/cg-new-dome-pave-bangle-3.jpeg"
+      "https://drive.google.com/thumbnail?id=12SIC1r1VSucXMzOfJQl2z-bMYYSpCuUy&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1kixy1NmSdJCzw2zE6MaXrwh8y_BQLKcl&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1-CmTp5dHKjZwYd6PmrOaoas8ZDW2opWP&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-screw-motif-bangle",
     "sr": 4,
     "slug": "atelier-screw-motif-double-row-diamond-bangle",
-    "name": "Atelier Screw-Motif Double-Row Bangle",
-    "category": "bangles",
+    "name": "Showroom Screw-Motif Double-Row Bangle",
+    "category": "bracelets",
     "collection": "signature-creations",
     "isOneOfOne": false,
     "isExclusiveCollection": true,
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Double-Row Diamond Panels · Hinged Safety Clasp · IGI Certified",
+    "specs": "18KT Yellow Gold · 2.32 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-BG02",
     "designNo": "CBG-ATELIER-BG02",
     "igiCertNo": null,
@@ -162,44 +166,45 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 10.6,
+    "netWeight": 10.136,
     "diamondShape": "Round Brilliant",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "2.32 ct",
+    "diamondPcs": 140,
     "diamondPcsLabel": "Double-Row Alternating Diamond Panels",
     "diamondDetails": "Alternating polished circular screw-head medallions and double-row micro-set diamond bands across the entire bangle",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "An iconic contemporary silhouette pairing mirror-polished 18KT yellow gold screw medallions with crisp double-row diamond-set panels and a precision open-back gallery.",
     "story": "Three studio angles showcase its balanced wrist contour, upright profile shine, and reinforced concealed tongue-and-safety clasp.",
     "images": [
-      "/assets/products/cg-new-screw-motif-bangle-1.jpeg",
-      "/assets/products/cg-new-screw-motif-bangle-2.jpeg",
-      "/assets/products/cg-new-screw-motif-bangle-3.jpeg"
+      "https://drive.google.com/thumbnail?id=11pK_1hmI9ariHyXpmRESeBeEOwAjT5Vp&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1VpbwY3CP5_duTYlO_Ad-7VhzZUCIzTJ2&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1MHUBFHQTB3_7g9PpxhXDF8SA86j9hMK1&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-quad-link-bangle",
     "sr": 5,
     "slug": "lumiere-quad-cluster-square-link-diamond-bangle",
     "name": "Lumière Quad-Cluster Diamond Tennis Bangle",
-    "category": "bangles",
+    "category": "bracelets",
     "collection": "signature-creations",
     "isOneOfOne": false,
     "isExclusiveCollection": false,
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · 2×2 Quad Square Links · Full Eternity Circle · IGI Certified",
+    "specs": "18KT Yellow Gold · 3.64 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-BG03",
     "designNo": "CBG-LUMIERE-BG03",
     "igiCertNo": null,
@@ -208,30 +213,30 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 12.39,
+    "netWeight": 11.462,
     "diamondShape": "Round Brilliant",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "3.64 ct",
+    "diamondPcs": 204,
     "diamondPcsLabel": "Full Eternity 2×2 Quad Diamond Links",
     "diamondDetails": "Continuous ring of architectural square gold box links, each cradling four flush-set round brilliant diamonds",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Uninterrupted light in architectural form: every box link holds a quartet of round brilliant grown diamonds above a pierced honeycombed yellow gold interior for maximum brilliance.",
     "story": "Viewed straight-on and in upright profile to highlight the continuous sparkle and crisp box-link craftsmanship.",
     "images": [
-      "/assets/products/cg-new-quad-link-bangle-1.jpeg",
-      "/assets/products/cg-new-quad-link-bangle-2.jpeg",
-      "/assets/newproducts/drive-download-20261227T154928Z-1-009/Bracelet 10.jpg"
+      "https://drive.google.com/thumbnail?id=1niXM0mUwtGW941XhqypNEriEKi8AsKKD&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1coaD3yu9x2X4Yo_lvfwVg8r4HSASCC91&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-pear-floral-studs",
@@ -245,7 +250,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · 8 Radiating Pear-Cut Petals · Screw-Back Gallery · IGI Certified",
+    "specs": "18KT Yellow Gold · 5.46 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-E01",
     "designNo": "CBG-SOLARIS-E01",
     "igiCertNo": null,
@@ -255,9 +260,9 @@ export const INITIAL_PRODUCTS = [
     "karat": "18KT",
     "metalColor": "Yellow Gold",
     "grossWeight": null,
-    "netWeight": null,
+    "netWeight": 5.138,
     "diamondShape": "Pear Cut",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
+    "caratWeight": "5.46 ct",
     "diamondPcs": 18,
     "diamondPcsLabel": "18 Stones (2 Center + 16 Pear Petals)",
     "diamondDetails": "Pair of statement bloom studs featuring an oval/round centerpiece surrounded by eight radiating pear-cut grown diamonds per ear",
@@ -265,7 +270,7 @@ export const INITIAL_PRODUCTS = [
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Sunburst blooms composed of eight matched pear-cut grown diamonds radiating around a bright center stone, engineered with airy open-wirework baskets and secure threaded screw backs in 18KT yellow gold.",
@@ -276,7 +281,8 @@ export const INITIAL_PRODUCTS = [
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-marquise-toi-et-moi-ring",
@@ -290,7 +296,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Twin Bezel-Set Marquise Diamonds · Bypass Band · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.49 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-R02",
     "designNo": "CBG-DUET-R02",
     "igiCertNo": null,
@@ -299,10 +305,10 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 1.48,
+    "netWeight": 1.382,
     "diamondShape": "Marquise Cut",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
+    "caratWeight": "0.49 ct",
     "diamondPcs": 2,
     "diamondPcsLabel": "2 Matched Marquise Diamonds",
     "diamondDetails": "Two asymmetrically graduated east-west marquise diamonds held in sleek half-bezel yellow gold collars",
@@ -310,7 +316,7 @@ export const INITIAL_PRODUCTS = [
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "A refined modern interpretation of the toi et moi silhouette: two luminous marquise-cut grown diamonds resting side by side in sleek bezel-tipped 18KT yellow gold bypass arms.",
@@ -320,7 +326,8 @@ export const INITIAL_PRODUCTS = [
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-marquise-quatrefoil-ring",
@@ -334,7 +341,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · 4 Marquise Petals · Micro-Pavé Halo · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.20 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-R03",
     "designNo": "CBG-CLAIR-R03",
     "igiCertNo": null,
@@ -343,18 +350,18 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 1.28,
+    "netWeight": 1.24,
     "diamondShape": "Marquise Cut",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "0.20 ct",
+    "diamondPcs": 16,
     "diamondPcsLabel": "4 Marquise Petals + Pavé Halo",
     "diamondDetails": "Four radiating marquise petals framed inside a delicate open scalloped round pavé halo on a fine yellow gold band",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Four crisp marquise-cut grown diamonds bloom at the center of an open circular pavé halo, balanced on a whisper-thin 18KT yellow gold band.",
@@ -364,7 +371,8 @@ export const INITIAL_PRODUCTS = [
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-olive-leaf-ring",
@@ -378,7 +386,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Pavé Stem · 6 Marquise Leaf Clusters · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.26 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-R04",
     "designNo": "CBG-SYLVAN-R04",
     "igiCertNo": null,
@@ -387,18 +395,18 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 1.402,
+    "netWeight": 1.35,
     "diamondShape": "Round Brilliant",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "0.26 ct",
+    "diamondPcs": 24,
     "diamondPcsLabel": "Pavé Vine Stem + 6 Leaf Clusters",
     "diamondDetails": "Horizontal diamond-paved stem branching into six delicate marquise-shaped diamond leaf clusters on a slim yellow gold shank",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Inspired by quiet botanical symmetry, a shimmering pavé stem sends out six finely edged diamond leaves across the finger in warm 18KT yellow gold.",
@@ -408,7 +416,8 @@ export const INITIAL_PRODUCTS = [
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-floral-cluster-ring",
@@ -422,7 +431,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Central Illusion Cluster · 6 Petal Tips · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.18 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-R05",
     "designNo": "CBG-ROSEAU-R05",
     "igiCertNo": null,
@@ -431,18 +440,18 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 1.42,
+    "netWeight": 1.384,
     "diamondShape": "Round Brilliant",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "0.18 ct",
+    "diamondPcs": 10,
     "diamondPcsLabel": "Center Illusion Cluster + 6 Accent Stones",
     "diamondDetails": "Six-lobed lacy gold lattice crowned by a central round cluster medallion and six single bezel-tipped accent diamonds on a split shoulder band",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "A delicate openwork rosette anchored by a bright central illusion-set diamond cluster, framed by six single diamond points on a graceful split-shank 18KT yellow gold band.",
@@ -452,7 +461,8 @@ export const INITIAL_PRODUCTS = [
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": false
   },
   {
     "id": "cg-new-petal-bypass-ring",
@@ -466,7 +476,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Rose & Yellow Gold · Sculpted 6-Petal Bloom · Pavé Bypass Band · IGI Certified",
+    "specs": "18KT Rose Gold · 0.33 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-R06",
     "designNo": "CBG-FLEUR-R06",
     "igiCertNo": null,
@@ -475,18 +485,18 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Rose Gold",
     "karat": "18KT",
     "metalColor": "Rose Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 2.05,
+    "netWeight": 1.984,
     "diamondShape": "Round Brilliant",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "0.33 ct",
+    "diamondPcs": 25,
     "diamondPcsLabel": "Center Bloom Cluster + Pavé Bypass Shank",
     "diamondDetails": "Sunburst fluted gold flower outline housing a seven-stone round brilliant cluster over a sweeping asymmetric micro-pavé diamond band",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Six radially fluted gold petals surround a bright round diamond core, poised on a fluid asymmetric bypass band lined with sparkling white-rhodium micro-pavé diamonds.",
@@ -496,7 +506,8 @@ export const INITIAL_PRODUCTS = [
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-rope-circle-bracelet",
@@ -510,7 +521,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Rope Halo Centerpiece · Bezel Station Chain · Adjustable Clasp",
+    "specs": "18KT Yellow Gold · Certified Grown Diamonds · Specs on Request · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-BR02",
     "designNo": "CBG-NOOR-BR02",
     "igiCertNo": null,
@@ -530,17 +541,19 @@ export const INITIAL_PRODUCTS = [
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "A tactile everyday fine chain bracelet pairing a hand-twisted 18KT yellow gold circle and floating prong-set diamond with a micro-pavé bar link and bezel-set station accents.",
     "story": "Equipped with triple sizing jump rings and a secure lobster clasp so it sits effortlessly alone or layered with hinged bangles.",
     "images": [
-      "/assets/products/cg-new-rope-circle-bracelet.jpeg"
+      "/assets/products/cg-new-rope-circle-bracelet.jpeg",
+      "https://drive.google.com/thumbnail?id=16vdG0pXlWhVyzgUT92cFI6JK23x058a4&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": false
   },
   {
     "id": "cg-new-pear-charm-bracelet",
@@ -554,7 +567,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · 5 Pear-Cut Diamond Charms · Adjustable Cable Chain · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.44 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-BR03",
     "designNo": "CBG-ELISE-BR03",
     "igiCertNo": null,
@@ -563,10 +576,10 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 1.85,
+    "netWeight": 1.762,
     "diamondShape": "Pear Cut",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
+    "caratWeight": "0.44 ct",
     "diamondPcs": 5,
     "diamondPcsLabel": "5 Suspended Pear-Cut Diamonds",
     "diamondDetails": "Five articulated pear-shaped diamond charms set in warm yellow gold baskets along an adjustable cable chain",
@@ -574,17 +587,19 @@ export const INITIAL_PRODUCTS = [
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Five luminous pear-cut grown diamond drops dance gently along a delicate 18KT yellow gold cable chain, catching every glint of light with natural wrist movement.",
     "story": "Finished with multi-loop sizing links for a customized drape from daytime silk cuffs to evening minimalism.",
     "images": [
-      "/assets/products/cg-new-pear-charm-bracelet.jpeg"
+      "/assets/products/cg-new-pear-charm-bracelet.jpeg",
+      "https://drive.google.com/thumbnail?id=1A5-kPHEXg-JW1oNmXJ2uOTKL0mUccn0e&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-fan-motif-studs",
@@ -598,7 +613,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Pavé Diamond Fan Motif · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.36 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-ER04",
     "designNo": "CBG-ELAN-ER04",
     "igiCertNo": null,
@@ -607,28 +622,30 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 2.25,
+    "netWeight": 2.178,
     "diamondShape": "Round Brilliant",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "0.36 ct",
+    "diamondPcs": 20,
     "diamondPcsLabel": "Pavé Triangular Fan Cluster",
     "diamondDetails": "Sculpted 18KT yellow gold fluted fan base crowned with a triangular pavé of round brilliant grown diamonds",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
-    "clarity": "VS-VVS",
-    "colour": "E-F Colourless",
+    "clarity": "VVS",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Geometric Art Deco lines meet warm 18KT yellow gold in these architectural fan-motif studs, topped with a luminous triangular pavé of E-F grade grown diamonds.",
     "story": "Designed for effortless day-to-evening poise with a sculpted open-ribbed silhouette.",
     "images": [
-      "/assets/newproducts/drive-download-20261227T154928Z-1-009/earrings 4.jpg"
+      "/assets/newproducts/drive-download-20261227T154928Z-1-009/earrings 4.jpg",
+      "https://drive.google.com/thumbnail?id=1nxWhnH5Cod9nMGutyjCbclhw6LmBlQzi&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-emerald-halo-studs",
@@ -642,7 +659,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Emerald-Cut & Micro-Pavé Halo · IGI Certified",
+    "specs": "18KT Yellow Gold · 1.13 ct (0.88 ct Centers + 0.25 ct Cluster) · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-ER10",
     "designNo": "CBG-AURELIA-ER10",
     "igiCertNo": null,
@@ -651,28 +668,30 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 2.09,
+    "netWeight": 1.864,
     "diamondShape": "Emerald Cut",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "1.13 ct (0.88 ct Centers + 0.25 ct Cluster)",
+    "diamondPcs": 38,
     "diamondPcsLabel": "Emerald-Cut Centers with Pavé Halos",
     "diamondDetails": "Step-cut emerald centers framed by octagonal micro-pavé halos in high-gallery 18KT yellow gold screw-back settings",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
-    "clarity": "VS-VVS",
-    "colour": "E-F Colourless",
+    "clarity": "VVS",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Crisp hall-of-mirrors step-cut emerald diamonds encircled by a delicate octagonal pavé halo, crafted with secure 18KT yellow gold screw-back posts.",
     "story": "An heirloom silhouette balancing architectural clarity with brilliant perimeter fire.",
     "images": [
+      "https://drive.google.com/thumbnail?id=1CIzMWSn-8gKzgqs8ljmoTxHlQbQ0Z7JQ&sz=w1600",
       "/assets/newproducts/drive-download-20261227T154928Z-1-009/earrings 10.jpg"
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-cushion-illusion-studs",
@@ -686,7 +705,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Quad Princess Center & Halo · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.23 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-ER12",
     "designNo": "CBG-CARRE-ER12",
     "igiCertNo": null,
@@ -695,28 +714,30 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 1.74,
+    "netWeight": 1.694,
     "diamondShape": "Princess Cut",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "0.23 ct",
+    "diamondPcs": 48,
     "diamondPcsLabel": "Quad Princess Center & Pavé Frame",
     "diamondDetails": "Four invisible-set princess-cut diamonds framed within a rounded-square micro-pavé halo in 18KT yellow gold",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
-    "clarity": "VS-VVS",
-    "colour": "E-F Colourless",
+    "clarity": "VVS",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "A seamless quartet of princess-cut grown diamonds floated inside an open-gallery rounded-square pavé frame for bold solitaire presence.",
     "story": "Precision-aligned facets deliver continuous light return from edge to edge.",
     "images": [
-      "/assets/newproducts/drive-download-20261227T154928Z-1-009/earrings 12.jpg"
+      "/assets/newproducts/drive-download-20261227T154928Z-1-009/earrings 12.jpg",
+      "https://drive.google.com/thumbnail?id=1ffTsptmDGo0vL44-BiWnfKZHSxr8-DL_&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-pear-clover-studs",
@@ -730,7 +751,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Round Center & 4 Pear Petals · IGI Certified",
+    "specs": "18KT Yellow Gold · 1.87 ct (1.06 ct Solitaire + 0.81 ct Cluster) · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-ER14",
     "designNo": "CBG-CAMELIA-ER14",
     "igiCertNo": null,
@@ -739,28 +760,30 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 2.28,
+    "netWeight": 1.906,
     "diamondShape": "Pear & Round",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
+    "caratWeight": "1.87 ct (1.06 ct Solitaire + 0.81 ct Cluster)",
     "diamondPcs": 10,
     "diamondPcsLabel": "5 Diamonds per Stud (Round + 4 Pear)",
     "diamondDetails": "Central round brilliant solitaire framed by four pear-cut diamond petals in sculpted 18KT yellow gold",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
-    "clarity": "VS-VVS",
-    "colour": "E-F Colourless",
+    "clarity": "VVS",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Four luminous pear-cut petals radiate around a bright round brilliant center, forming an airy botanical clover silhouette in 18KT yellow gold.",
     "story": "Crafted with open gold petal gallery arms so light enters from every angle.",
     "images": [
-      "/assets/newproducts/drive-download-20261227T154928Z-1-009/earrings 14.jpg"
+      "/assets/newproducts/drive-download-20261227T154928Z-1-009/earrings 14.jpg",
+      "https://drive.google.com/thumbnail?id=1PzAHbcMlRtrKxgsBPHL-QsQRXXFtnfAq&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-half-moon-necklace",
@@ -774,7 +797,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Half-Moon Solitaire · IGI Certified",
+    "specs": "18KT Yellow Gold · 2.09 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-NK08",
     "designNo": "CBG-CRESCENT-NK08",
     "igiCertNo": null,
@@ -783,18 +806,18 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 3.832,
+    "netWeight": 3.434,
     "diamondShape": "Half-Moon Cut",
-    "caratWeight": "Certified Grown Diamond · Specs on Request",
+    "caratWeight": "2.09 ct",
     "diamondPcs": 1,
     "diamondPcsLabel": "1 Half-Moon Solitaire Diamond",
     "diamondDetails": "Rare half-moon cut grown diamond suspended horizontally in a three-prong 18KT yellow gold cable chain",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
-    "clarity": "VS-VVS",
-    "colour": "E-F Colourless",
+    "clarity": "VVS",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "A rare half-moon cut grown diamond rests cleanly at the collarbone, suspended from a delicate 18KT yellow gold cable chain for understated daily radiance.",
@@ -805,7 +828,8 @@ export const INITIAL_PRODUCTS = [
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-ruby-pear-lariat",
@@ -819,7 +843,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Ruby & Pear Diamond Drops · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.81 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-NK11",
     "designNo": "CBG-ROUGE-NK11",
     "igiCertNo": null,
@@ -828,28 +852,30 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 4.3,
+    "netWeight": 4.104,
     "diamondShape": "Pear & Round",
-    "caratWeight": "Certified Grown Diamonds & Rubies · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "0.81 ct",
+    "diamondPcs": 14,
     "diamondPcsLabel": "Pear Diamond Drops & Pavé Ribbon",
     "diamondDetails": "Two pear-cut ruby petals paired with a pavé diamond ribbon and twin articulated pear-cut diamond drops on 18KT yellow gold",
     "stoneType": "Ruby",
     "stonePcs": 2,
     "stoneWeight": 0,
-    "clarity": "VS-VVS",
-    "colour": "E-F Colourless",
+    "clarity": "VVS",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Vibrant crimson ruby petals crown a sweeping pavé diamond ribbon, cascading into two articulated pear-cut grown diamond drops along an 18KT yellow gold chain.",
     "story": "An asymmetrical botanical lariat crafted for evening necklines and celebratory occasions.",
     "images": [
-      "/assets/newproducts/drive-download-20261227T154928Z-1-009/necklace 11.jpg"
+      "/assets/newproducts/drive-download-20261227T154928Z-1-009/necklace 11.jpg",
+      "https://drive.google.com/thumbnail?id=15hZtmM6_KGdaQocverAXun0MUa_6wTkn&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-interlocking-solitaire-ring",
@@ -889,11 +915,13 @@ export const INITIAL_PRODUCTS = [
     "description": "Twin sculptural 18KT yellow gold loops intertwine beside a luminous round brilliant solitaire, celebrating connection in a modern everyday silhouette.",
     "story": "Featherlight and stack-ready, crafted for daily wear or meaningful gifting.",
     "images": [
+      "https://drive.google.com/thumbnail?id=1zLwWo-1qRAtoCSFpESfJ80ZuBaDm91Cw&sz=w1600",
       "/assets/newproducts/drive-download-20261227T154928Z-1-009/r15.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-rosette-cluster-studs",
@@ -907,7 +935,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · 7-Stone Floral Cluster · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.72 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-ER05",
     "designNo": "CBG-ROSETTE-ER05",
     "igiCertNo": null,
@@ -916,28 +944,30 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 1.96,
+    "netWeight": 1.816,
     "diamondShape": "Round Brilliant",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
+    "caratWeight": "0.72 ct",
     "diamondPcs": 14,
     "diamondPcsLabel": "7 Round Brilliants per Stud",
     "diamondDetails": "Seven perfectly matched round brilliant grown diamonds prong-set in a classic floral cluster on 18KT yellow gold screw-back posts",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
-    "clarity": "VS-VVS",
-    "colour": "E-F Colourless",
+    "clarity": "VVS",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Seven round brilliant grown diamonds bloom together in a timeless floral cluster, delivering the visual presence of a grand solitaire with delicate 18KT yellow gold prongs.",
     "story": "Secured with comfort-fit screw-back posts for effortless all-day radiance.",
     "images": [
-      "/assets/newproducts/new1/drive-download-20261227T154928Z-1-006/earrings 5.jpg"
+      "/assets/newproducts/new1/drive-download-20261227T154928Z-1-006/earrings 5.jpg",
+      "https://drive.google.com/thumbnail?id=1dApn3irTm-4P3le6fQ6-7ukRS1l3i3K8&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-sunburst-milgrain-studs",
@@ -951,7 +981,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT White Gold · Milgrain Sunburst & Halo · IGI Certified",
+    "specs": "18KT White Gold · 1.10 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-ER16",
     "designNo": "CBG-SOLEIL-ER16",
     "igiCertNo": null,
@@ -960,28 +990,30 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT White Gold",
     "karat": "18KT",
     "metalColor": "White Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 5.92,
+    "netWeight": 5.7,
     "diamondShape": "Round Brilliant",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "1.10 ct",
+    "diamondPcs": 70,
     "diamondPcsLabel": "Pavé Center & 14 Milgrain Petals",
     "diamondDetails": "Double-halo diamond center encircled by fourteen milgrain-beaded petal rays in 18KT white gold",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
-    "clarity": "VS-VVS",
-    "colour": "E-F Colourless",
+    "clarity": "VVS",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Fourteen milgrain-edged diamond petals radiate from a double-halo pavé center in cool 18KT white gold, evoking vintage sunburst elegance.",
     "story": "Crafted with intricate scalloped gallery work and secure screw-back closures.",
     "images": [
+      "https://drive.google.com/thumbnail?id=1XODR75MMPH6hi1EckQf7ox_BjmnqAiZH&sz=w1600",
       "/assets/newproducts/new1/drive-download-20261227T154928Z-1-006/earrings 16.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-clou-pave-necklace",
@@ -995,7 +1027,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Pavé Circle & Bezel Drop · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.64 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-NK04",
     "designNo": "CBG-CLOU-NK04",
     "igiCertNo": null,
@@ -1004,28 +1036,30 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 4.15,
+    "netWeight": 4.042,
     "diamondShape": "Round Brilliant",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "0.64 ct",
+    "diamondPcs": 26,
     "diamondPcsLabel": "Pavé Nail Circle & Side Solitaire Charm",
     "diamondDetails": "Sculpted open-circle pavé diamond pendant paired with an asymmetric bezel-set solitaire drop on an 18KT yellow gold cable chain",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
-    "clarity": "VS-VVS",
-    "colour": "E-F Colourless",
+    "clarity": "VVS",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "An architectural open-circle diamond pendant meets an asymmetric bezel-set solitaire charm along a fine 18KT yellow gold chain.",
     "story": "Modern, graphic, and effortlessly wearable from crisp tailoring to evening silk.",
     "images": [
-      "/assets/newproducts/new1/drive-download-20261227T154928Z-1-006/necklace 4.jpg"
+      "/assets/newproducts/new1/drive-download-20261227T154928Z-1-006/necklace 4.jpg",
+      "https://drive.google.com/thumbnail?id=11wYjzqrxiojyNK-RRYw4n-jti3WuN5yN&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-losange-split-ring",
@@ -1039,7 +1073,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · 9-Diamond Kite Frame · IGI Certified",
+    "specs": "18KT Yellow Gold · Certified Grown Diamonds · Specs on Request · EF Colourless · VVS · IGI Certified",
     "itemNo": "CBG-26-RG04",
     "designNo": "CBG-LOSANGE-RG04",
     "igiCertNo": null,
@@ -1048,8 +1082,8 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 2.04,
+    "netWeight": 2.008,
     "diamondShape": "Round Brilliant",
     "caratWeight": "Certified Grown Diamonds · Specs on Request",
     "diamondPcs": 9,
@@ -1058,8 +1092,8 @@ export const INITIAL_PRODUCTS = [
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
-    "clarity": "VS-VVS",
-    "colour": "E-F Colourless",
+    "clarity": "VVS",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "Nine luminous round brilliant diamonds float within an airy kite-shaped 18KT yellow gold frame, anchored by graceful split-shank shoulders.",
@@ -1069,7 +1103,8 @@ export const INITIAL_PRODUCTS = [
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-new-pendule-pear-ring",
@@ -1083,7 +1118,7 @@ export const INITIAL_PRODUCTS = [
     "isNewArrival": true,
     "isStudioNew": true,
     "status": "available",
-    "specs": "18KT Yellow Gold · Articulated Pear Drop & Pavé Band · IGI Certified",
+    "specs": "18KT Yellow Gold · 0.59 ct · EF Colourless · VVS1 · IGI Certified",
     "itemNo": "CBG-26-RG13",
     "designNo": "CBG-PENDULE-RG13",
     "igiCertNo": null,
@@ -1092,18 +1127,18 @@ export const INITIAL_PRODUCTS = [
     "metal": "18KT Yellow Gold",
     "karat": "18KT",
     "metalColor": "Yellow Gold",
-    "grossWeight": null,
-    "netWeight": null,
+    "grossWeight": 2.19,
+    "netWeight": 2.072,
     "diamondShape": "Pear & Round",
-    "caratWeight": "Certified Grown Diamonds · Specs on Request",
-    "diamondPcs": 0,
+    "caratWeight": "0.59 ct",
+    "diamondPcs": 13,
     "diamondPcsLabel": "Articulated Pear Drop + Pavé Band",
     "diamondDetails": "Articulated pear-cut grown diamond charm suspended from a slim round-diamond pavé band in 18KT yellow gold",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
-    "clarity": "VS-VVS",
-    "colour": "E-F Colourless",
+    "clarity": "VVS1",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified · BIS Hallmarked Gold",
     "description": "A fluid pear-cut solitaire charm sways gently from a delicate micro-pavé 18KT yellow gold band, bringing subtle kinetic sparkle to every gesture.",
@@ -1113,7 +1148,1110 @@ export const INITIAL_PRODUCTS = [
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-toi-et-moi-studs",
+    "sr": 25,
+    "slug": "duo-round-and-pear-toi-et-moi-diamond-studs",
+    "name": "Duo Round & Pear Toi-et-Moi Diamond Studs",
+    "category": "earrings",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 1.19 ct (0.64 ct + 0.55 ct) · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-ER07",
+    "designNo": "CBG-DUO-ER07",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 1.53,
+    "netWeight": 1.292,
+    "diamondShape": "Round & Pear",
+    "caratWeight": "1.19 ct (0.64 ct + 0.55 ct)",
+    "diamondPcs": 4,
+    "diamondPcsLabel": "2 Round & 2 Pear Grown Diamonds",
+    "diamondDetails": "Paired round brilliant and pear-cut grown diamonds set side-by-side in 18KT yellow gold screw-back basket settings",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A luminous round brilliant and a tapered pear-cut diamond rest side by side in these asymmetric Toi-et-Moi studs, crafted with secure 18KT yellow gold screw-back posts.",
+    "story": "Designed to contour naturally along the earlobe with maximum open-basket brilliance.",
+    "images": [
+      "/assets/newproducts/007/drive-download-20261227T154928Z-1-007/earrings 7.jpg",
+      "/assets/newproducts/007/drive-download-20261227T154928Z-1-007/earrings 8.jpg"
+    ],
+    "isNew": true,
+    "isBestseller": true,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-teardrop-frame-studs",
+    "sr": 26,
+    "slug": "goutte-teardrop-frame-pear-solitaire-studs",
+    "name": "Goutte Teardrop-Frame Pear Solitaire Studs",
+    "category": "earrings",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.64 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-ER17",
+    "designNo": "CBG-GOUTTE-ER17",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": null,
+    "netWeight": 1.522,
+    "diamondShape": "Pear Cut",
+    "caratWeight": "0.64 ct",
+    "diamondPcs": 2,
+    "diamondPcsLabel": "2 Pear-Cut Solitaire Diamonds",
+    "diamondDetails": "Pear-cut grown diamond solitaires suspended inside sculpted open 18KT yellow gold teardrop frames",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "Delicate pear-cut solitaires float within sleek open-wire 18KT yellow gold teardrop silhouettes, offering crisp everyday elegance.",
+    "story": "Minimalist negative space amplifies the brightness of each pear-cut stone.",
+    "images": [
+      "/assets/newproducts/007/drive-download-20261227T154928Z-1-007/earrings 17.jpg",
+      "https://drive.google.com/thumbnail?id=1ta5hxEssa9WdJF83-fP-m0ty8bydev70&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-emerald-marquise-collar",
+    "sr": 27,
+    "slug": "jardin-oval-emerald-marquise-diamond-collar",
+    "name": "Jardin Oval Emerald & Marquise Diamond Collar",
+    "category": "necklaces",
+    "collection": "the-empress",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 1.75 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-NK01",
+    "designNo": "CBG-JARDIN-NK01",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 6.38,
+    "netWeight": 5.95,
+    "diamondShape": "Marquise & Pear",
+    "caratWeight": "1.75 ct",
+    "diamondPcs": 68,
+    "diamondPcsLabel": "Marquise Leaf Vine & Pear Drop",
+    "diamondDetails": "Central haloed oval emerald flanked by graduated marquise-cut diamond leaf clusters and a suspended pear-cut diamond drop",
+    "stoneType": "Emerald",
+    "stonePcs": 1,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A vivid oval emerald rests inside a diamond halo, framed by symmetrical marquise-cut diamond foliage and a luminous pear-cut drop along an 18KT yellow gold chain.",
+    "story": "Heirloom botanical composition tailored for formal evenings and bridal trousseaus.",
+    "images": [
+      "/assets/newproducts/007/drive-download-20261227T154928Z-1-007/necklace 1.jpg",
+      "/assets/newproducts/007/drive-download-20261227T154928Z-1-007/necklace 2.jpg"
+    ],
+    "isNew": true,
+    "isBestseller": true,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-chevron-marquise-necklace",
+    "sr": 28,
+    "slug": "verve-marquise-pear-chevron-diamond-necklace",
+    "name": "Verve Marquise & Pear Chevron Diamond Necklace",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.69 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-NK13",
+    "designNo": "CBG-VERVE-NK13",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 2.36,
+    "netWeight": 2.222,
+    "diamondShape": "Marquise & Pear",
+    "caratWeight": "0.69 ct",
+    "diamondPcs": 5,
+    "diamondPcsLabel": "2 Marquise, 2 Round & 1 Pear Diamond",
+    "diamondDetails": "Five-stone chevron cluster of twin marquise diamonds, round accents, and a central pear-cut drop on an 18KT yellow gold chain",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "Twin marquise-cut diamonds angle gracefully toward a bright pear-cut center, forming a delicate V-shaped collarbone motif in 18KT yellow gold.",
+    "story": "Featherlight and luminous, ideal for daily wear or layered necklines.",
+    "images": [
+      "/assets/newproducts/007/drive-download-20261227T154928Z-1-007/necklace 13.jpg",
+      "https://drive.google.com/thumbnail?id=1Ubx3zYxBW4Xjy1trwpJuDow6r3hZwcvp&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-oval-pear-trio-necklace",
+    "sr": 90,
+    "slug": "elan-elongated-oval-pear-trio-diamond-necklace",
+    "name": "Élan Elongated Oval & Pear Trio Diamond Necklace",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.85 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-NK90",
+    "designNo": "CBG-ELAN-NK90",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 4.14,
+    "netWeight": 3.97,
+    "diamondShape": "Pear & Round",
+    "caratWeight": "0.85 ct",
+    "diamondPcs": 21,
+    "diamondPcsLabel": "2 Pear, 1 Round & 18 Pavé Diamonds",
+    "diamondDetails": "21 hand-set EF VVS diamonds featuring two pear-cut drops, a round solitaire, and a pavé-lined elongated oval link frame in 18KT yellow gold",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "An elongated sculptural gold oval link accented with micro-pavé diamonds frames a vertical trio of two pear-cut diamonds and a round brilliant solitaire.",
+    "story": "Modern architectural geometry crafted for effortless layering or standalone elegance.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1qGXv35JXaiXLUAsUYhtd4-Ucmkkp7mye&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1b0fRBRWNC42pY2uV9hoRMQgIOXSNOeU3&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-parallel-bar-necklace",
+    "sr": 91,
+    "slug": "lignum-parallel-bar-bezel-cluster-diamond-necklace",
+    "name": "Lignum Parallel Bar & Bezel Cluster Diamond Necklace",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.54 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-NK91",
+    "designNo": "CBG-LIGNUM-NK91",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 3.6,
+    "netWeight": 3.492,
+    "diamondShape": "Round Brilliant",
+    "caratWeight": "0.54 ct",
+    "diamondPcs": 30,
+    "diamondPcsLabel": "30 Round Brilliant Diamonds",
+    "diamondDetails": "30 hand-set EF VVS round brilliant diamonds arranged across twin pavé-set parallel bars and flanking bezel-set diamond clusters in 18KT yellow gold",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "Twin diagonal pavé-set diamond bars intersect with opposing clusters of bezel-set round brilliant diamonds, suspended from a fine 18KT yellow gold chain.",
+    "story": "Balanced asymmetry and crisp linear light play designed for contemporary everyday luxury.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1HC-t9zhXuTwXjqFrlq75WaTKzkoaaGqA&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1Bz4o80ajf2Gw90tv_p0OvRC_xU1oF4Qr&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-fluted-chevron-solitaire-necklace",
+    "sr": 92,
+    "slug": "coupole-fluted-chevron-solitaire-diamond-necklace",
+    "name": "Coupole Fluted Chevron & Solitaire Diamond Necklace",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.67 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-NK92",
+    "designNo": "CBG-COUPOLE-NK92",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 3.67,
+    "netWeight": 3.536,
+    "diamondShape": "Round Brilliant",
+    "caratWeight": "0.67 ct",
+    "diamondPcs": 18,
+    "diamondPcsLabel": "1 Solitaire (0.38 ct) & 17 Pavé Diamonds (0.29 ct)",
+    "diamondDetails": "0.38 ct central round solitaire cradled within a fluted 18KT yellow gold chevron lined with 17 pavé diamonds (0.29 ct)",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A luminous 0.38 ct round brilliant solitaire rests inside an architectural fluted 18KT yellow gold chevron bordered by 17 pavé-set diamonds.",
+    "story": "Crafted to sit delicately along the collarbone with radiant solitaire brilliance.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1blcMFGI2dQY-GQy2Nb-03DFkRBtlYnYU&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1WctSYdtwTiUPY3hEOUPnc8xHkyNXbHSZ&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-papillon-butterfly-station-necklace",
+    "sr": 93,
+    "slug": "papillon-marquise-pear-butterfly-station-necklace",
+    "name": "Papillon Marquise & Pear Butterfly Station Necklace",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-NK93",
+    "designNo": "CBG-PAPILLON-NK93",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": null,
+    "netWeight": null,
+    "diamondShape": "Marquise, Pear & Round",
+    "caratWeight": null,
+    "diamondPcs": null,
+    "diamondPcsLabel": "Marquise, Pear & Pavé Diamonds with 4 Bezel Drops",
+    "diamondDetails": "Openwork butterfly pendant set with twin marquise and twin pear-cut diamonds inside a micro-pavé halo, suspended from an 18KT yellow gold chain with four dangling bezel-set round diamond stations",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A delicate openwork butterfly motif pairing marquise-cut and pear-cut diamonds within a micro-pavé border, accented by four bezel-set round diamond drops along an 18KT yellow gold chain.",
+    "story": "Playful yet poised, designed to bring subtle movement and sparkle to the collarbone.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=17cFirrlyR8-zhP4GSdVJ5OK4rwVnAOow&sz=w1600",
+      "https://drive.google.com/thumbnail?id=17Bv9c0RfjKHhnif_Ucpi6gEKbl8eXXHy&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-papillon-butterfly-station-necklace",
+    "sr": 93,
+    "slug": "papillon-marquise-pear-butterfly-station-necklace",
+    "name": "Papillon Marquise & Pear Butterfly Station Necklace",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-NK93",
+    "designNo": "CBG-PAPILLON-NK93",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": null,
+    "netWeight": null,
+    "diamondShape": "Marquise, Pear & Round",
+    "caratWeight": null,
+    "diamondPcs": null,
+    "diamondPcsLabel": "Marquise, Pear & Pavé Diamonds with 4 Bezel Drops",
+    "diamondDetails": "Openwork butterfly pendant set with twin marquise and twin pear-cut diamonds inside a micro-pavé halo, suspended from an 18KT yellow gold chain with four dangling bezel-set round diamond stations",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A delicate openwork butterfly motif pairing marquise-cut and pear-cut diamonds within a micro-pavé border, accented by four bezel-set round diamond drops along an 18KT yellow gold chain.",
+    "story": "Playful yet poised, designed to bring subtle movement and sparkle to the collarbone.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=17cFirrlyR8-zhP4GSdVJ5OK4rwVnAOow&sz=w1600",
+      "https://drive.google.com/thumbnail?id=17Bv9c0RfjKHhnif_Ucpi6gEKbl8eXXHy&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-hexa-chevron-ring",
+    "sr": 29,
+    "slug": "hexa-step-cut-hexagon-diamond-chevron-ring",
+    "name": "Hexa Step-Cut Hexagon Diamond Chevron Ring",
+    "category": "rings",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.47 ct (0.30 ct Center + 0.17 ct Cluster) · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-RG09",
+    "designNo": "CBG-HEXA-RG09",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 1.93,
+    "netWeight": 1.836,
+    "diamondShape": "Hexagon Cut",
+    "caratWeight": "0.47 ct (0.30 ct Center + 0.17 ct Cluster)",
+    "diamondPcs": 18,
+    "diamondPcsLabel": "Hexagon Solitaire & Pavé Chevron Guard",
+    "diamondDetails": "Step-cut hexagon grown diamond nested inside an asymmetrical pavé-set chevron arch on a half-pavé 18KT yellow gold band",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A rare step-cut hexagon diamond is cradled by an architectural pavé-set chevron arch, creating a striking modern silhouette in 18KT yellow gold.",
+    "story": "Asymmetrical geometry designed to stand alone as a signature statement.",
+    "images": [
+      "/assets/newproducts/007/drive-download-20261227T154928Z-1-007/r9.jpg",
+      "https://drive.google.com/thumbnail?id=1lIJQzdisNgumPwCYooH-helFYhpUqUAI&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-verdant-bypass-ring",
+    "sr": 30,
+    "slug": "verdant-oval-emerald-quad-diamond-bypass-ring",
+    "name": "Verdant Oval Emerald & Quad-Diamond Bypass Ring",
+    "category": "rings",
+    "collection": "the-empress",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.28 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-RG17",
+    "designNo": "CBG-VERDANT-RG17",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 1.656,
+    "netWeight": 1.6,
+    "diamondShape": "Round & Baguette",
+    "caratWeight": "0.28 ct",
+    "diamondPcs": 9,
+    "diamondPcsLabel": "Quad-Flower Cluster + Pavé Shoulder",
+    "diamondDetails": "Open bypass 18KT yellow gold ring pairing an oval green emerald and pavé shoulder with a four-round and square-center diamond cluster",
+    "stoneType": "Emerald",
+    "stonePcs": 1,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "An open-cuff bypass ring uniting a vibrant oval emerald on a pavé-set shoulder with a four-petal round diamond flower cluster in 18KT yellow gold.",
+    "story": "Playful contrast of colour and fire in a sleek open-gallery design.",
+    "images": [
+      "/assets/newproducts/007/drive-download-20261227T154928Z-1-007/r17.jpg"
+    ],
+    "isNew": true,
+    "isBestseller": true,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-pear-bowtie-ring",
+    "sr": 38,
+    "slug": "ruban-pear-bow-tie-diamond-ring",
+    "name": "Ruban Pear Bow-Tie Diamond Ring",
+    "category": "rings",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.44 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-RG38",
+    "designNo": "CBG-RUBAN-RG38",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 2.308,
+    "netWeight": 2.22,
+    "diamondShape": "Pear Cut",
+    "caratWeight": "0.44 ct",
+    "diamondPcs": 2,
+    "diamondPcsLabel": "2 Matched Pear-Cut Diamonds",
+    "diamondDetails": "Two matched pear-cut grown diamonds facing tip-to-tip across a polished 18KT yellow gold center bar",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "Two luminous pear-cut grown diamonds meet across a sleek gold center knot, forming a sculptural bow-tie silhouette on a polished 18KT yellow gold band.",
+    "story": "Playful yet refined, designed for effortless everyday wear or stacking.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1M7aW0PY-SPEz7uO5_685DDQln13QdSOE&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": true,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-marquise-bypass-pave-ring",
+    "sr": 39,
+    "slug": "voilier-marquise-pave-bypass-diamond-ring",
+    "name": "Voilier Marquise & Pavé Bypass Ring",
+    "category": "rings",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.29 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-RG39",
+    "designNo": "CBG-VOILIER-RG39",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 1.6,
+    "netWeight": 1.542,
+    "diamondShape": "Marquise & Round",
+    "caratWeight": "0.29 ct",
+    "diamondPcs": 16,
+    "diamondPcsLabel": "Marquise Center & 15 Pavé Accents",
+    "diamondDetails": "Marquise-cut grown diamond nestled against an asymmetric pavé-set bypass arc on a polished 18KT yellow gold band",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A sculpted marquise-cut solitaire rests beside a sweeping pavé diamond bypass arc, bringing fluid asymmetry to 18KT yellow gold.",
+    "story": "Featherlight and contemporary, crafted for solo wear or modern ring stacking.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1N645s4U4Y-Ji1EriRtnZnvIhsnLV4J6a&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-half-eternity-band",
+    "sr": 40,
+    "slug": "lumiere-shared-prong-half-eternity-diamond-band",
+    "name": "Lumière Shared-Prong Half-Eternity Diamond Band",
+    "category": "rings",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.37 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-RG40",
+    "designNo": "CBG-LUMIERE-RG40",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 1.19,
+    "netWeight": 1.116,
+    "diamondShape": "Round Brilliant",
+    "caratWeight": "0.37 ct",
+    "diamondPcs": 0,
+    "diamondPcsLabel": "Shared-Prong Round Brilliant Row",
+    "diamondDetails": "Continuous arc of shared-prong round brilliant grown diamonds set along a slim 18KT yellow gold band",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A refined half-eternity band lined with round brilliant grown diamonds in delicate shared prongs, crafted in warm 18KT yellow gold for effortless stacking or solo wear.",
+    "story": "Sleek profile engineered for flush pairing beside solitaires and everyday bands.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1ybadmp4DaI_dpIrgIVRsTHeGlaxJi_1v&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": true,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-emeraude-halo-mangalsutra",
+    "sr": 41,
+    "slug": "emeraude-emerald-cut-halo-diamond-mangalsutra",
+    "name": "Émeraude Emerald-Cut Halo Diamond Mangalsutra",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 1.18 ct (1.02 ct Solitaire + 0.16 ct Cluster) · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-MS11",
+    "designNo": "CBG-EMERAUDE-MS11",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 3.3,
+    "netWeight": 3.065,
+    "diamondShape": "Emerald Cut",
+    "caratWeight": "1.18 ct (1.02 ct Solitaire + 0.16 ct Cluster)",
+    "diamondPcs": 25,
+    "diamondPcsLabel": "1 Emerald-Cut Solitaire + 24 Halo Diamonds",
+    "diamondDetails": "Step-cut emerald solitaire framed by 24 micro-pavé halo diamonds on a black-beaded 18KT yellow gold chain",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A crisp emerald-cut grown diamond solitaire encircled by a delicate octagonal pavé halo, suspended from fine black beads and an 18KT yellow gold chain.",
+    "story": "Architectural step-cut clarity meets traditional mangalsutra craftsmanship.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1ZGyFktA7-u2ulJxGoWMGjZ6e1M_zd_3n&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1_Yv_cnkWUh8HFC5TKTGmRfPs8MQ6kRfU&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1KGrP3FVc95luY2hq37_l5xdFcavnC89Z&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": true,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-sinfonia-seven-shape-mangalsutra",
+    "sr": 42,
+    "slug": "sinfonia-seven-shape-diamond-bar-mangalsutra",
+    "name": "Sinfonia Seven-Shape Diamond Bar Mangalsutra",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 2.01 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-MS12",
+    "designNo": "CBG-SINFONIA-MS12",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 3.35,
+    "netWeight": 2.875,
+    "diamondShape": "Multi-Shape",
+    "caratWeight": "2.01 ct",
+    "diamondPcs": 7,
+    "diamondPcsLabel": "7 Fancy-Cut Grown Diamonds",
+    "diamondDetails": "Curved bar of 7 fancy-cut diamonds — pear, round, emerald, heart, oval, round, and marquise — on a black-beaded 18KT yellow gold chain",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "Seven distinct diamond cuts — pear, round, emerald, heart, oval, and marquise — align in a graceful collarbone arc along a black-beaded 18KT yellow gold chain.",
+    "story": "A celebration of every classic diamond silhouette in one luminous piece.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1V1mEud_EWYqK1X-cjvYPNe91bmGzAKo0&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1eKBi6DkeI_Dpq4EeNqihEnuDUYhXMVaZ&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1x3cu6Ca8qHsBFfP1I8-LR1-PYgT2Yy6s&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": true,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-cascade-six-petal-mangalsutra",
+    "sr": 43,
+    "slug": "cascade-six-petal-marquise-diamond-mangalsutra",
+    "name": "Cascade Six-Petal Marquise Diamond Mangalsutra",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 1.07 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-MS13",
+    "designNo": "CBG-CASCADE-MS13",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 4.83,
+    "netWeight": 4.407,
+    "diamondShape": "Marquise & Round",
+    "caratWeight": "1.07 ct",
+    "diamondPcs": 60,
+    "diamondPcsLabel": "60 Marquise & Pavé Diamonds",
+    "diamondDetails": "Six articulated pavé-framed petal drops each cradling a marquise-cut center diamond, suspended below a black-beaded 18KT yellow gold bar",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "Six tiered pavé-framed petals cradling marquise-cut diamonds cascade gracefully beneath a black-beaded bar along an 18KT yellow gold chain.",
+    "story": "Fluid chandelier movement tailored for festive evenings and modern bridal trousseaus.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1JZn_jKeaUa5KCOGfKYhzsiZr1qGrFAtS&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1Rnz5YNAxngwFXFyUz_XgDHiYbFNiE-MI&sz=w1600",
+      "https://drive.google.com/thumbnail?id=17Yd4ANx5u0jUbxjk4mlM4gbscuml0L4O&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-convertible-jacket-studs",
+    "sr": 31,
+    "slug": "etoile-convertible-oval-diamond-ear-jacket-studs",
+    "name": "Étoile Convertible Oval Diamond Ear Jacket Studs",
+    "category": "earrings",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 2.42 ct (1.08 ct Solitaire + 1.34 ct Cluster) · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-ER19",
+    "designNo": "CBG-ETOILE-ER19",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 5.3,
+    "netWeight": 4.816,
+    "diamondShape": "Oval & Round",
+    "caratWeight": "2.42 ct (1.08 ct Solitaire + 1.34 ct Cluster)",
+    "diamondPcs": 24,
+    "diamondPcsLabel": "Oval Solitaire + Pavé Crescent Jacket",
+    "diamondDetails": "Two-way convertible design pairing a round solitaire stud with a detachable oval diamond & pavé crescent ear jacket in 18KT yellow gold",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "Versatile two-in-one earrings featuring a classic round solitaire stud that locks into a sculptural oval diamond and pavé crescent ear jacket.",
+    "story": "Wear the round studs solo for daytime minimalism or attach the oval crescent jacket for evening dimension.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1EaDxsif0fKZwW1xLyHp6JVsATlCvNDLw&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1HfssITb-Ghhx_Kt1O5zYhtu9jbOOPK7b&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": true,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-double-row-jhoops",
+    "sr": 32,
+    "slug": "ligne-double-row-diamond-j-hoop-earrings",
+    "name": "Ligne Double-Row Diamond J-Hoop Earrings",
+    "category": "earrings",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.81 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-ER21",
+    "designNo": "CBG-LIGNE-ER21",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 3.1,
+    "netWeight": 2.938,
+    "diamondShape": "Round Brilliant",
+    "caratWeight": "0.81 ct",
+    "diamondPcs": 68,
+    "diamondPcsLabel": "Twin-Row Round Brilliant J-Hoops",
+    "diamondDetails": "Two parallel rows of shared-prong round brilliant grown diamonds curving along 18KT yellow gold screw-back J-hoops",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "Twin parallel rows of bright round brilliant diamonds sweep along sculpted 18KT yellow gold J-hoops with secure screw-back posts.",
+    "story": "Effortless architectural shimmer from every side profile.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1pOdWoqZx5mUbIBH5JVpCbCTfTpWqpyH2&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-kite-halo-mangalsutra",
+    "sr": 33,
+    "slug": "aura-kite-princess-halo-diamond-mangalsutra",
+    "name": "Aura Kite Princess Halo Diamond Mangalsutra",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 1.23 ct (1.02 ct Solitaire + 0.21 ct Cluster) · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-MS01",
+    "designNo": "CBG-AURA-MS01",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 3.99,
+    "netWeight": 3.599,
+    "diamondShape": "Princess Cut",
+    "caratWeight": "1.23 ct (1.02 ct Solitaire + 0.21 ct Cluster)",
+    "diamondPcs": 28,
+    "diamondPcsLabel": "Kite-Set Princess Center + Pavé Halo",
+    "diamondDetails": "Kite-oriented princess-cut diamond center surrounded by a micro-pavé diamond halo on a fine black-beaded 18KT yellow gold chain",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A kite-oriented princess-cut solitaire glows within a delicate pavé halo, suspended from fine black beads and an 18KT yellow gold chain.",
+    "story": "A contemporary heirloom mangalsutra crafted for everyday grace.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1FCd39uoC31EwnOlyWNl4ZiEKuvnR-2C1&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1jHnUqQgGOC8u2MB9j38D6fUO8nCSR9Yf&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": true,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-infinity-mangalsutra",
+    "sr": 34,
+    "slug": "infini-pave-solitaire-diamond-mangalsutra",
+    "name": "Infini Pavé & Solitaire Diamond Mangalsutra",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.43 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-MS03",
+    "designNo": "CBG-INFINI-MS03",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 4.833,
+    "netWeight": 4.707,
+    "diamondShape": "Round Brilliant",
+    "caratWeight": "0.43 ct",
+    "diamondPcs": 26,
+    "diamondPcsLabel": "Pavé Infinity Loop + Solitaire Accent",
+    "diamondDetails": "Sweeping pavé-set infinity motif accented with a prong-set round solitaire on a delicate black-beaded 18KT yellow gold chain",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A graceful pavé diamond infinity ribbon accented with a bright round solitaire, paired with subtle black-bead stations on an 18KT yellow gold chain.",
+    "story": "Symbolic and featherlight for effortless daily wear.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1wRrTQ-NqPGioQ_XmGwyBzp-sMExFlMPY&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1woJve8rL-UhXmli82GumVzYGC9gEcthc&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-oval-bezel-mangalsutra",
+    "sr": 35,
+    "slug": "celeste-oval-solitaire-bezel-mangalsutra",
+    "name": "Céleste Oval Solitaire Bezel Mangalsutra",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.50 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-MS05",
+    "designNo": "CBG-CELESTE-MS05",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 2.85,
+    "netWeight": 2.75,
+    "diamondShape": "Oval Cut",
+    "caratWeight": "0.50 ct",
+    "diamondPcs": 1,
+    "diamondPcsLabel": "1 Oval Solitaire Diamond",
+    "diamondDetails": "Oval-cut grown diamond suspended inside a polished 18KT yellow gold oval frame with minimalist black-bead stations",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A luminous oval-cut diamond framed inside a smooth 18KT yellow gold contour, accented with delicate black-bead clusters along the chain.",
+    "story": "Minimalist modern mangalsutra designed to sit cleanly at the collarbone.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=17afhFEODdVH5jidyn-mybjMq5YKr89QS&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1W-JoswADDxG9oH6e7lWtLKdf29pxmeaj&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": true,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-toi-et-moi-mangalsutra",
+    "sr": 36,
+    "slug": "duo-round-pear-toi-et-moi-mangalsutra",
+    "name": "Duo Round & Pear Toi-et-Moi Mangalsutra",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.99 ct · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-MS07",
+    "designNo": "CBG-DUO-MS07",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 2.269,
+    "netWeight": 1.816,
+    "diamondShape": "Round & Pear",
+    "caratWeight": "0.99 ct",
+    "diamondPcs": 2,
+    "diamondPcsLabel": "1 Round & 1 Pear Grown Diamond",
+    "diamondDetails": "Paired round brilliant and pear-cut grown diamonds set in an asymmetric Toi-et-Moi centerpiece on a black-beaded 18KT yellow gold chain",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "Two complementary cuts — a round brilliant and a tapered pear — meet at the center of this modern 18KT yellow gold mangalsutra.",
+    "story": "A poetic emblem of partnership crafted for everyday elegance.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=1UuGtnrlMT4V7PnOHijTW5m-i9gdLwJDo&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1pNoA7sqQnAKxc8TfD_u3CFxhrHqgb_f4&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": false,
+    "featured": true,
+    "hidden": false
+  },
+  {
+    "id": "cg-new-pear-halo-mangalsutra",
+    "sr": 37,
+    "slug": "larme-pear-cut-halo-diamond-mangalsutra",
+    "name": "Larme Pear-Cut Halo Diamond Mangalsutra",
+    "category": "necklaces",
+    "collection": "signature-creations",
+    "isOneOfOne": false,
+    "isExclusiveCollection": false,
+    "isNewArrival": true,
+    "isStudioNew": true,
+    "status": "available",
+    "specs": "18KT Yellow Gold · 0.89 ct (0.73 ct Solitaire + 0.16 ct Cluster) · EF Colourless · VVS · IGI Certified",
+    "itemNo": "CBG-26-MS09",
+    "designNo": "CBG-LARME-MS09",
+    "igiCertNo": null,
+    "huid": null,
+    "packingList": "Atelier Release 2026",
+    "metal": "18KT Yellow Gold",
+    "karat": "18KT",
+    "metalColor": "Yellow Gold",
+    "grossWeight": 2.981,
+    "netWeight": 2.767,
+    "diamondShape": "Pear Cut",
+    "caratWeight": "0.89 ct (0.73 ct Solitaire + 0.16 ct Cluster)",
+    "diamondPcs": 24,
+    "diamondPcsLabel": "Pear-Cut Center + Micro-Pavé Halo",
+    "diamondDetails": "Pear-cut grown diamond solitaire framed by a micro-pavé halo and suspended from traditional black beads on 18KT yellow gold",
+    "stoneType": null,
+    "stonePcs": 0,
+    "stoneWeight": 0,
+    "clarity": "VVS",
+    "colour": "EF Colourless",
+    "cut": "Super Ideal / Excellent",
+    "certification": "IGI Certified · BIS Hallmarked Gold",
+    "description": "A luminous pear-cut solitaire enclosed in a delicate diamond halo, paired with classic black-bead strands along an 18KT yellow gold chain.",
+    "story": "Balances heritage sentiment with crisp contemporary proportions.",
+    "images": [
+      "https://drive.google.com/thumbnail?id=11bzYCgDEmegZnuUxRbFbGTryH_VBmetr&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1-Tg9Kst_h-DwPMzBUSWYDMpmpt0bZHLZ&sz=w1600"
+    ],
+    "isNew": true,
+    "isBestseller": true,
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-24p009432",
@@ -1148,13 +2286,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "BIS 750 / 916 Hallmarked Gold",
     "description": "Crafted in solid 18KT Rose Gold, this creation features 1 hand-set grown diamonds totaling 2.04 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: ZZPDF5.",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01207-MQ-200 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01207-MQ-200 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-01-24p009432.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-24p009705",
@@ -1189,13 +2328,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7562726)",
     "description": "Crafted in solid 18KT Rose Gold, this creation features 33 hand-set grown diamonds totaling 1.21 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: EGGGER and independent IGI laboratory report (68J7562726).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01344 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01344 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-02-24p009705.jpg"
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-24p008554",
@@ -1230,13 +2370,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7562526)",
     "description": "Crafted in solid 18KT Yellow Gold, this creation features 6 hand-set grown diamonds totaling 1.61 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: RIMU8V and independent IGI laboratory report (68J7562526).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01022-030-A combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01022-030-A combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-03-24p008554.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p008588",
@@ -1271,13 +2412,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7562226)",
     "description": "Crafted in solid 18KT Yellow Gold, this creation features 39 hand-set grown diamonds totaling 1.36 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: JVSQXH and independent IGI laboratory report (68J7562226).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00376 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00376 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-04-24p008588.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-24p009404",
@@ -1312,13 +2454,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7563826)",
     "description": "Crafted in solid 18KT Rose Gold, this creation features 1 hand-set grown diamonds totaling 0.33 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 9IJEXP and independent IGI laboratory report (68J7563826).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01200-OV-030 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01200-OV-030 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-05-24p009404.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p005358",
@@ -1353,13 +2496,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (70J8114926)",
     "description": "Crafted in solid 18KT Yellow Gold, this creation features 9 hand-set grown diamonds totaling 1.90 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: ZDQAMP and independent IGI laboratory report (70J8114926).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00197-A combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00197-A combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-06-24p005358.jpg"
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-24p011890",
@@ -1394,13 +2538,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (70J8130826)",
     "description": "Crafted in solid 18KT Rose Gold, this creation features 7 hand-set grown diamonds totaling 1.15 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: XZSGLK and independent IGI laboratory report (70J8130826).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01481 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01481 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-07-24p011890.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p002881",
@@ -1435,13 +2580,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7562026)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 5 hand-set grown diamonds totaling 1.10 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 3IGMT6 and independent IGI laboratory report (68J7562026).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design NLR00640 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design NLR00640 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-08-26p002881.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p000221",
@@ -1476,13 +2622,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (64J8418525)",
     "description": "Crafted in solid 14KT Rose Gold, this creation features 5 hand-set grown diamonds totaling 1.10 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: NADRIE and independent IGI laboratory report (64J8418525).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00704 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00704 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-09-24p000221.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p003827",
@@ -1517,13 +2664,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7561926)",
     "description": "Crafted in solid 18KT White Gold, this creation features 35 hand-set grown diamonds totaling 1.42 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 8EANI9 and independent IGI laboratory report (68J7561926).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00419-075 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00419-075 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-10-24p003827.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p010065",
@@ -1558,13 +2706,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7561826)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 1 hand-set grown diamonds totaling 0.32 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 7LCDFB and independent IGI laboratory report (68J7561826).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR02152-RB-030 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR02152-RB-030 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-11-25p010065.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p003523",
@@ -1599,13 +2748,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7563026)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 13 hand-set grown diamonds totaling 0.59 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: L969RH and independent IGI laboratory report (68J7563026).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR02340-RB-035 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR02340-RB-035 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-12-26p003523.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p014931",
@@ -1640,13 +2790,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (70J8130426)",
     "description": "Crafted in solid 9KT Yellow Gold, this creation features 1 hand-set grown diamonds totaling 0.28 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: YU3F7F and independent IGI laboratory report (70J8130426).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PSR00255-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PSR00255-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-13-25p014931.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-23p000489",
@@ -1681,13 +2832,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7562926)",
     "description": "Crafted in solid 18KT White Gold, this creation features 53 hand-set grown diamonds totaling 1.72 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 8CTZE7 and independent IGI laboratory report (68J7562926).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00408-090 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00408-090 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-14-23p000489.jpg"
     ],
     "isNew": true,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-24p008523",
@@ -1722,13 +2874,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7563626)",
     "description": "Crafted in solid 18KT Rose Gold, this creation features 34 hand-set grown diamonds totaling 1.11 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: ZPFWSW and independent IGI laboratory report (68J7563626).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00417-070 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00417-070 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-15-24p008523.jpg"
     ],
     "isNew": true,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p009652",
@@ -1763,13 +2916,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7561726)",
     "description": "Crafted in solid 18KT Rose Gold, this creation features 11 hand-set grown diamonds totaling 0.58 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: KMTI8Z and independent IGI laboratory report (68J7561726).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01223-OV-050 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01223-OV-050 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-16-24p009652.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p005584",
@@ -1804,13 +2958,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7562126)",
     "description": "Crafted in solid 18KT Rose Gold, this creation features 15 hand-set grown diamonds totaling 0.69 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: UZP8HH and independent IGI laboratory report (68J7562126).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01220-RB-030 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01220-RB-030 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-17-24p005584.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p006031",
@@ -1845,13 +3000,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7563126)",
     "description": "Crafted in solid 18KT Yellow Gold, this creation features 79 hand-set grown diamonds totaling 2.57 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: H5LZ79 and independent IGI laboratory report (68J7563126).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01044-OV-150 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01044-OV-150 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-18-24p006031.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-24p008553",
@@ -1886,13 +3042,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7563326)",
     "description": "Crafted in solid 18KT White Gold, this creation features 13 hand-set grown diamonds totaling 1.36 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 3JF8H4 and independent IGI laboratory report (68J7563326).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01204-RB-100 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01204-RB-100 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-19-24p008553.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p009450",
@@ -1927,13 +3084,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7563226)",
     "description": "Crafted in solid 18KT Rose Gold, this creation features 1 hand-set grown diamonds totaling 0.53 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: VZDV9L and independent IGI laboratory report (68J7563226).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01210-PR-050 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01210-PR-050 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-20-24p009450.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p006125",
@@ -1968,13 +3126,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7562326)",
     "description": "Crafted in solid 14KT Rose Gold, this creation features 1 hand-set grown diamonds totaling 0.42 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 4H4NVZ and independent IGI laboratory report (68J7562326).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR02478-OV-040 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR02478-OV-040 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-21-26p006125.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p009223",
@@ -2009,13 +3168,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7562426)",
     "description": "Crafted in solid 18KT Yellow Gold, this creation features 19 hand-set grown diamonds totaling 3.85 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: E6AGIH and independent IGI laboratory report (68J7562426).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00197 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00197 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-22-24p009223.jpg"
     ],
     "isNew": false,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-24p006021",
@@ -2050,13 +3210,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7563526)",
     "description": "Crafted in solid 18KT Yellow Gold, this creation features 15 hand-set grown diamonds totaling 1.49 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: KNXD6V and independent IGI laboratory report (68J7563526).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00951-RB-100 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00951-RB-100 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-23-24p006021.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p000255",
@@ -2091,13 +3252,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (70J8130326)",
     "description": "Crafted in solid 14KT Rose Gold, this creation features 15 hand-set grown diamonds totaling 1.30 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 2MTKYH and independent IGI laboratory report (70J8130326).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00706 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00706 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-24-24p000255.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p011473",
@@ -2132,13 +3294,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7566126)",
     "description": "Crafted in solid 9KT White Gold, this creation features 3 hand-set grown diamonds totaling 0.93 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: LJIY13 and independent IGI laboratory report (68J7566126).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design NLR00629 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design NLR00629 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-25-25p011473.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p006210",
@@ -2173,13 +3336,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7566026)",
     "description": "Crafted in solid 9KT Yellow Gold, this creation features 24 hand-set grown diamonds totaling 4.78 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: JT13FW and independent IGI laboratory report (68J7566026).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR02521 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR02521 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-26-26p006210.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-26p009972",
@@ -2214,13 +3378,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "BIS 750 / 916 Hallmarked Gold",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 1 hand-set grown diamonds totaling 1.05 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: Z2AIVI.",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR02538-RB-100 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR02538-RB-100 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-27-26p009972.jpg"
     ],
     "isNew": false,
     "isBestseller": true,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009967",
@@ -2255,13 +3420,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (74J0916326)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 77 hand-set grown diamonds totaling 0.93 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: RI88P6 and independent IGI laboratory report (74J0916326).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01213-OV-050 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01213-OV-050 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-28-26p009967.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009969",
@@ -2296,13 +3462,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (74J0916226)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 49 hand-set grown diamonds totaling 1.78 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: Q8JJEG and independent IGI laboratory report (74J0916226).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01224-PR-150 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01224-PR-150 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-29-26p009969.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009965",
@@ -2337,13 +3504,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (75J9813226)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 19 hand-set grown diamonds totaling 1.48 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: DBP32P and independent IGI laboratory report (75J9813226).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00407 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00407 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-30-26p009965.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009968",
@@ -2378,13 +3546,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (75J9813326)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 15 hand-set grown diamonds totaling 0.64 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: W7KFQG and independent IGI laboratory report (75J9813326).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01220-OV-030 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01220-OV-030 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-31-26p009968.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009966",
@@ -2419,13 +3588,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (75J9813426)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 45 hand-set grown diamonds totaling 2.24 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: T2S5VK/7Y8P9T and independent IGI laboratory report (75J9813426).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00347 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00347 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-32-26p009966.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009964",
@@ -2460,13 +3630,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (78J0794126)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 27 hand-set grown diamonds totaling 1.31 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: G4ECAE and independent IGI laboratory report (78J0794126).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00409 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00409 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-33-26p009964.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009970",
@@ -2501,13 +3672,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (78J0792426)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 38 hand-set grown diamonds totaling 2.51 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: Y4JJQ5/LDXZJ9 and independent IGI laboratory report (78J0792426).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00327 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00327 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-34-26p009970.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009959",
@@ -2542,13 +3714,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (78J0794226)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 7 hand-set grown diamonds totaling 0.96 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: KW9GEE and independent IGI laboratory report (78J0794226).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design GR00002 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design GR00002 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-35-26p009959.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009961",
@@ -2583,13 +3756,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (78J0946626)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 1 hand-set grown diamonds totaling 0.57 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 6HIS9K and independent IGI laboratory report (78J0946626).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01211-PE-050 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01211-PE-050 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-36-26p009961.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009958",
@@ -2624,13 +3798,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (78J0946526)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 1 hand-set grown diamonds totaling 0.82 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 5AKLMN and independent IGI laboratory report (78J0946526).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00434 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00434 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-37-26p009958.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009956",
@@ -2665,13 +3840,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (78J0946426)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 21 hand-set grown diamonds totaling 3.46 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: QFISZP and independent IGI laboratory report (78J0946426).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design NLR00031 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design NLR00031 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-38-26p009956.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009960",
@@ -2706,13 +3882,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (78J0946326)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 5 hand-set grown diamonds totaling 1.66 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: RSBHA5 and independent IGI laboratory report (78J0946326).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR01240 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR01240 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-39-26p009960.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009957",
@@ -2747,13 +3924,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (78J0946226)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 11 hand-set grown diamonds totaling 1.70 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: TPT4UH and independent IGI laboratory report (78J0946226).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design LR00183 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design LR00183 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-40-26p009957.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p010059",
@@ -2788,13 +3966,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7564026)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 4 hand-set grown diamonds totaling 0.60 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 9K5EL9/D7IMFP and independent IGI laboratory report (68J7564026).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PSE00192-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PSE00192-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-41-25p010059.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p008478",
@@ -2829,13 +4008,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (70J8130126)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 24 hand-set grown diamonds totaling 4.66 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 82UX83/1926XR and independent IGI laboratory report (70J8130126).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design ER00052 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design ER00052 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-42-24p008478.jpg"
     ],
     "isNew": false,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-25p010001",
@@ -2870,13 +4050,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7564526)",
     "description": "Crafted in solid 9KT  Gold, this creation features 24 hand-set grown diamonds totaling 0.94 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: LPZ3GK/5QIXFE and independent IGI laboratory report (68J7564526).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design ER00827 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design ER00827 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-43-25p010001.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p003491",
@@ -2911,13 +4092,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7564126)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 6 hand-set grown diamonds totaling 1.88 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: ZA789Q/79Z1PX and independent IGI laboratory report (68J7564126).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design ER01031 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design ER01031 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-44-26p003491.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p000271",
@@ -2952,13 +4134,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (17J5392425)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 18 hand-set grown diamonds totaling 5.46 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: I16IE8/K9X7X6 and independent IGI laboratory report (17J5392425).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PSE00160 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PSE00160 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-45-25p000271.jpg"
     ],
     "isNew": false,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-26p003657",
@@ -2993,13 +4176,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7564326)",
     "description": "Crafted in solid 9KT White Gold, this creation features 4 hand-set grown diamonds totaling 2.04 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 4FBBGP/GXB8CF and independent IGI laboratory report (68J7564326).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PSE00286 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PSE00286 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-46-26p003657.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p006315",
@@ -3034,13 +4218,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7564426)",
     "description": "Crafted in solid 9KT Yellow Gold, this creation features 10 hand-set grown diamonds totaling 1.20 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: ZQQQKY/AVHABS and independent IGI laboratory report (68J7564426).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design NLE00752 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design NLE00752 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-47-26p006315.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p006055",
@@ -3075,13 +4260,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (43J8960026)",
     "description": "Crafted in solid 18KT Yellow Gold, this creation features 2 hand-set grown diamonds totaling 0.46 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 3ZBN3T/6XFHS3 and independent IGI laboratory report (43J8960026).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design ER01162-RB-023 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design ER01162-RB-023 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-48-26p006055.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p011468",
@@ -3116,13 +4302,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7566326)",
     "description": "Crafted in solid 14KT White Gold, this creation features 6 hand-set grown diamonds totaling 2.13 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: CTAX9T/82CMSJ and independent IGI laboratory report (68J7566326).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PSE00213 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PSE00213 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-49-25p011468.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p011472",
@@ -3157,13 +4344,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7566226)",
     "description": "Crafted in solid 9KT White Gold, this creation features 6 hand-set grown diamonds totaling 1.82 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: XXYA3I/5W6UL7 and independent IGI laboratory report (68J7566226).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design NLE00629 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design NLE00629 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-50-25p011472.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p006213",
@@ -3198,13 +4386,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (70J8139026)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 22 hand-set grown diamonds totaling 1.34 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: Y3RSGJ/MV96WG and independent IGI laboratory report (70J8139026).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design ER00873 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design ER00873 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-51-25p006213.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009962",
@@ -3239,13 +4428,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (75J9813526)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 22 hand-set grown diamonds totaling 1.88 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: DG5INW/Q2LIZH and independent IGI laboratory report (75J9813526).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design ER00082 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design ER00082 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-52-26p009962.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-26p009971",
@@ -3280,13 +4470,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (75J9815526)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 66 hand-set grown diamonds totaling 1.85 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: PPM3PV/FH6D6W and independent IGI laboratory report (75J9815526).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PSE00061 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PSE00061 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-53-26p009971.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p009989",
@@ -3321,13 +4512,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (78J0793826)",
     "description": "Crafted in solid 14KT White Gold, this creation features 12 hand-set grown diamonds totaling 2.54 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 3TAT85/Y7CY19 and independent IGI laboratory report (78J0793826).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design ER01323 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design ER01323 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-54-26p009989.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p014935",
@@ -3362,13 +4554,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (22J2975426)",
     "description": "Crafted in solid 9KT Yellow Gold, this creation features 2 hand-set grown diamonds totaling 0.22 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: TLYQ5I and independent IGI laboratory report (22J2975426).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PDP00256-CPE-040 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PDP00256-CPE-040 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-55-25p014935.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p014930",
@@ -3403,13 +4596,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (22J2975126)",
     "description": "Crafted in solid 9KT Yellow Gold, this creation features 1 hand-set grown diamonds totaling 0.27 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 8E2B2W and independent IGI laboratory report (22J2975126).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PDP00255-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PDP00255-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-56-25p014930.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p001993",
@@ -3444,13 +4638,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7565426)",
     "description": "Crafted in solid 9KT Yellow Gold, this creation features 1 hand-set grown diamonds totaling 0.23 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: E6JYXN and independent IGI laboratory report (68J7565426).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PD00623-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PD00623-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-57-26p001993.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p014926",
@@ -3485,13 +4680,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (22J2975326)",
     "description": "Crafted in solid 9KT Yellow Gold, this creation features 2 hand-set grown diamonds totaling 0.28 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 164WZ3 and independent IGI laboratory report (22J2975326).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PDP00251-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PDP00251-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-58-25p014926.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p005330",
@@ -3526,13 +4722,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7565226)",
     "description": "Crafted in solid 18KT Yellow Gold, this creation features 1 hand-set grown diamonds totaling 0.63 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: GNV57U and independent IGI laboratory report (68J7565226).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PD00118 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PD00118 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-59-24p005330.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p003656",
@@ -3567,13 +4764,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7565126)",
     "description": "Crafted in solid 9KT White Gold, this creation features 2 hand-set grown diamonds totaling 1.16 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 8QXMWB and independent IGI laboratory report (68J7565126).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PDP00286 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PDP00286 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-60-26p003656.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p001997",
@@ -3608,13 +4806,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7564626)",
     "description": "Crafted in solid 9KT Yellow Gold, this creation features 17 hand-set grown diamonds totaling 0.27 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: AI56IH and independent IGI laboratory report (68J7564626).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PDP00270-RB-020 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PDP00270-RB-020 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-61-26p001997.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p010053",
@@ -3649,13 +4848,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7565326)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 2 hand-set grown diamonds totaling 0.28 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 1IBYJX and independent IGI laboratory report (68J7565326).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PDP00192-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PDP00192-RB-025 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-62-25p010053.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p011467",
@@ -3690,13 +4890,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7566426)",
     "description": "Crafted in solid 14KT White Gold, this creation features 6 hand-set grown diamonds totaling 2.51 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: WYS139 and independent IGI laboratory report (68J7566426).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design PDP00213 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design PDP00213 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-63-25p011467.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-25p011471",
@@ -3731,13 +4932,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7566626)",
     "description": "Crafted in solid 9KT White Gold, this creation features 23 hand-set grown diamonds totaling 8.22 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: J2G49U and independent IGI laboratory report (68J7566626).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design NL00629 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design NL00629 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
-      "/assets/products/cg-item-64-25p011471.jpg"
+      "https://drive.google.com/thumbnail?id=1TkcjmN6k19OFHaXrlFVBtc4XXCXdFFVP&sz=w1600"
     ],
     "isNew": false,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-26p006235",
@@ -3772,13 +4974,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7565826)",
     "description": "Crafted in solid 9KT Yellow Gold, this creation features 73 hand-set grown diamonds totaling 6.44 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: 1ADM5Z and independent IGI laboratory report (68J7565826).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design NL00752-L160 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design NL00752-L160 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-65-26p006235.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-26p005584",
@@ -3790,7 +4993,7 @@ export const INITIAL_PRODUCTS = [
     "isOneOfOne": true,
     "isExclusiveCollection": true,
     "status": "available",
-    "specs": "9KT Yellow Gold · 9.66 ct TW Diamond · 14.058g Net Wt · HUID: EMET51 · IGI: 70J8130626",
+    "specs": "9KT Yellow Gold · 9.66 ct · EF Colourless · VVS · IGI Certified",
     "itemNo": "26P005584",
     "designNo": "NL00728",
     "igiCertNo": "70J8130626",
@@ -3802,24 +5005,25 @@ export const INITIAL_PRODUCTS = [
     "grossWeight": 15.99,
     "netWeight": 14.058,
     "diamondShape": "Marquise Cut",
-    "caratWeight": "9.66 ct TW",
+    "caratWeight": "9.66 ct",
     "diamondPcs": 59,
     "diamondDetails": "RB 2.5  ·  44 pc  ·  2.88 ct · MQ 6.9x3.4  ·  4 pc  ·  1.31 ct · MQ 7.4x3.7  ·  6 pc  ·  2.33 ct · MQ 8.5x4.2  ·  4 pc  ·  2.20 ct · MQ 9.6X4.8  ·  1 pc  ·  0.94 ct",
     "stoneType": null,
     "stonePcs": 0,
     "stoneWeight": 0,
     "clarity": "VVS",
-    "colour": "D-F Colourless",
+    "colour": "EF Colourless",
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (70J8130626)",
     "description": "Crafted in solid 9KT Yellow Gold, this creation features 59 hand-set grown diamonds totaling 9.66 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: EMET51 and independent IGI laboratory report (70J8130626).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design NL00728 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design NL00728 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
-      "/assets/products/cg-item-66-26p005584.jpg"
+      "https://drive.google.com/thumbnail?id=1_zVt8yhqJL-1726lJoOqeGTEBbl5o7Nw&sz=w1600"
     ],
     "isNew": false,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": false
   },
   {
     "id": "cg-26p009963",
@@ -3854,13 +5058,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (78J0997826)",
     "description": "Crafted in solid 14KT Yellow Gold, this creation features 48 hand-set grown diamonds totaling 2.38 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: ERDFIF and independent IGI laboratory report (78J0997826).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design NP00216 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design NP00216 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-67-26p009963.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p005903",
@@ -3895,13 +5100,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7565526)",
     "description": "Crafted in solid 18KT Rose Gold, this creation features 21 hand-set grown diamonds totaling 1.92 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: MKAAIU and independent IGI laboratory report (68J7565526).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design MBRL00003 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design MBRL00003 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-68-24p005903.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": true
+    "featured": true,
+    "hidden": true
   },
   {
     "id": "cg-25p011474",
@@ -3936,13 +5142,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (68J7566526)",
     "description": "Crafted in solid 9KT White Gold, this creation features 22 hand-set grown diamonds totaling 5.28 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: JKVXVD and independent IGI laboratory report (68J7566526).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design NLBR00629 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design NLBR00629 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-69-25p011474.jpg"
     ],
     "isNew": false,
     "isBestseller": false,
-    "featured": false
+    "featured": false,
+    "hidden": true
   },
   {
     "id": "cg-24p002198",
@@ -3977,13 +5184,14 @@ export const INITIAL_PRODUCTS = [
     "cut": "Super Ideal / Excellent",
     "certification": "IGI Certified (70J8130526)",
     "description": "Crafted in solid 14KT White Gold, this creation features 14 hand-set grown diamonds totaling 7.80 carats with superior VVS clarity. Verified with official Bureau of Indian Standards hallmark HUID: XXXQX4 and independent IGI laboratory report (70J8130526).",
-    "story": "Conceived at our atelier in Mahanagar, Lucknow, design BRL00219 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
+    "story": "Conceived at our showroom in Mahanagar, Lucknow, design BRL00219 combines precision ergonomics with exceptional light performance. Each diamond is calibrated for fire and scintillation.",
     "images": [
       "/assets/products/cg-item-70-24p002198.jpg"
     ],
     "isNew": false,
     "isBestseller": true,
-    "featured": true
+    "featured": true,
+    "hidden": true
   }
 ];
 
@@ -3998,7 +5206,7 @@ export const CATEGORIES = [
     name: 'Engagement Rings',
     slug: 'engagement-rings',
     description: 'Heirloom commitment rings centered on certified grown diamonds.',
-    image: '/assets/model1/m1_8252_final.webp',
+    image: '/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg',
   },
   {
     name: 'Earrings',
@@ -4034,7 +5242,7 @@ export const COLLECTIONS = [
     tagline: 'Bold, Sovereign Brilliance',
     description:
       'A statement collection featuring bold and distinctive diamond jewellery crafted for presence and commanding poise.',
-    heroImage: '/assets/model2/cg_jewellers8471.webp',
+    heroImage: '/assets/products/cg-new-emerald-diamond-bracelet-1.jpeg',
   },
   {
     name: 'The Nocturne Edit',
@@ -4042,7 +5250,7 @@ export const COLLECTIONS = [
     tagline: 'Sculptural Shadows & Midnight Sparkle',
     description:
       'Geometric silhouettes, step-cut clarity and contrasting metalwork conceived for evening celebration.',
-    heroImage: '/assets/model2/m2_8090.webp',
+    heroImage: '/assets/products/cg-new-dome-pave-bangle-1.jpeg',
   },
   {
     name: 'Solitaire Essentials',
@@ -4050,7 +5258,7 @@ export const COLLECTIONS = [
     tagline: 'The Purest Expressions of Light',
     description:
       'Uncompromised VVS clarity grown diamonds set in minimalist architectural claws to let pure brilliance lead.',
-    heroImage: '/assets/model1/m1_8255_final.webp',
+    heroImage: '/assets/products/cg-new-screw-motif-bangle-1.jpeg',
   },
   {
     name: 'Exclusive Designs',
@@ -4058,7 +5266,7 @@ export const COLLECTIONS = [
     tagline: 'Designs That Never Repeat',
     description:
       'One design. One owner. Forever yours. Each singular creation exists once in the world and will never be recreated.',
-    heroImage: '/assets/model1/m1_8424_final.webp',
+    heroImage: '/assets/products/cg-new-quad-link-bangle-1.jpeg',
     isOneOfOne: true,
   },
 ];
@@ -4067,7 +5275,7 @@ export const COLLECTIONS = [
 export const TESTIMONIALS = [
   {
     quote:
-      'Visiting the Mahanagar atelier was like a private Parisian salon. Nishi and Prateek guided me through diamond clarity and custom setting. My oval solitaire is beyond stunning.',
+      'Visiting the Mahanagar showroom was like a private Parisian showroom. Nishi and Prateek guided me through diamond clarity and custom setting. My oval solitaire is beyond stunning.',
     name: 'Dr. Aradhana Verma',
     city: 'Lucknow',
     rating: 5,
@@ -4126,10 +5334,11 @@ export const DEFAULT_SETTINGS = {
 };
 
 export function getStoredProducts() {
-  if (typeof window === 'undefined') return INITIAL_PRODUCTS;
+  const visibleInitial = INITIAL_PRODUCTS.filter((p) => !p.hidden);
+  if (typeof window === 'undefined') return visibleInitial;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return INITIAL_PRODUCTS;
+    if (!raw) return visibleInitial;
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
       // Refresh if cached data lacks the new studio release or exclusive collection items
@@ -4137,14 +5346,14 @@ export function getStoredProducts() {
       const hasExclusive = parsed.some((p) => p.isExclusiveCollection);
       if (!hasNewRelease || !hasExclusive) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_PRODUCTS));
-        return INITIAL_PRODUCTS;
+        return visibleInitial;
       }
-      return parsed;
+      return parsed.filter((p) => !p.hidden);
     }
-    return INITIAL_PRODUCTS;
+    return visibleInitial;
   } catch (err) {
     console.error('Failed to read products from storage', err);
-    return INITIAL_PRODUCTS;
+    return visibleInitial;
   }
 }
 
@@ -4187,7 +5396,7 @@ export function saveSettings(settings) {
 }
 
 // Backward-compatible exports
-export const products = INITIAL_PRODUCTS;
+export const products = INITIAL_PRODUCTS.filter((p) => !p.hidden);
 export const categories = CATEGORIES;
 export const collections = COLLECTIONS;
 export const testimonials = TESTIMONIALS;

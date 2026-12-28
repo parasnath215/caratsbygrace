@@ -72,7 +72,7 @@ function createAmbientAudio() {
 }
 
 export default function VirtualAtelierPage() {
-  useDocumentTitle('3D Walkable Diamond Atelier · Carats by Grace');
+  useDocumentTitle('3D Walkable Diamond Showroom · Carats by Grace');
   const [searchParams] = useSearchParams();
   const canvasHostRef = useRef(null);
   const engineRef = useRef(null);
@@ -195,7 +195,7 @@ export default function VirtualAtelierPage() {
     if (!dataUrl) return;
     const a = document.createElement('a');
     a.href = dataUrl;
-    a.download = `CaratsByGrace-Atelier-${mood}.png`;
+    a.download = `CaratsByGrace-Showroom-${mood}.png`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -236,12 +236,12 @@ export default function VirtualAtelierPage() {
       <div className={`cbg-atelier-loader ${sceneReady ? 'ready' : ''}`}>
         <img
           src="/video/hero-desktop-poster.webp"
-          alt="Carats by Grace Atelier"
+          alt="Carats by Grace Showroom"
           className="cbg-loader-poster"
         />
         <div className="cbg-loader-card">
           <BrandLogo variant="stacked-light" height={74} />
-          <span className="cbg-loader-text">Illuminating Your Private Diamond Atelier…</span>
+          <span className="cbg-loader-text">Illuminating Your Private Diamond Showroom…</span>
         </div>
       </div>
 
@@ -319,7 +319,7 @@ export default function VirtualAtelierPage() {
             onClick={() => setViewsOpen((v) => !v)}
           >
             <Compass size={14} />
-            <span>Salon views</span>
+            <span>Showroom views</span>
           </button>
 
           <button
@@ -336,8 +336,8 @@ export default function VirtualAtelierPage() {
             type="button"
             className="cbg-pill cbg-pill-icon"
             onClick={handleToggleAudio}
-            title={audioOn ? 'Mute atelier ambience' : 'Play atelier ambience'}
-            aria-label={audioOn ? 'Mute atelier ambience' : 'Play atelier ambience'}
+            title={audioOn ? 'Mute showroom ambience' : 'Play showroom ambience'}
+            aria-label={audioOn ? 'Mute showroom ambience' : 'Play showroom ambience'}
           >
             {audioOn ? <Volume2 size={15} color="#E0C88F" /> : <VolumeX size={15} />}
           </button>
@@ -552,7 +552,7 @@ export default function VirtualAtelierPage() {
         <>
           <aside className="cbg-plan-sidebar">
             <div>
-              <span className="cbg-bar-zone">Atelier Floor Plan</span>
+              <span className="cbg-bar-zone">Showroom Floor Plan</span>
               <h2
                 style={{
                   fontFamily: "'Cormorant Garamond', Georgia, serif",
@@ -561,10 +561,10 @@ export default function VirtualAtelierPage() {
                   margin: '4px 0 4px',
                 }}
               >
-                Choose a salon zone
+                Choose a showroom zone
               </h2>
               <p style={{ fontSize: '0.78rem', color: 'rgba(250,246,241,0.65)', margin: 0 }}>
-                {showcases.length} curated diamond vitrines across 5 salons
+                {showcases.length} curated diamond vitrines across 5 showrooms
               </p>
 
               <div className="cbg-plan-zones">

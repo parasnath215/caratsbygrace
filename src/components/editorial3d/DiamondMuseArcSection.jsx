@@ -67,7 +67,7 @@ const MUSE_ENTRIES = [
   },
   {
     num: '08',
-    mood: 'ATELIER · CHANDELIER',
+    mood: 'SHOWROOM · CHANDELIER',
     title: 'Starlight drop',
     blurb: 'Sculptural ear-pendants that turn every glance into fire.',
     image: '/assets/model1/m1_8440_final.webp',
@@ -299,7 +299,7 @@ export default function DiamondMuseArcSection() {
       <div className="ed-wrap">
         <div className="ed-section-head">
           <div>
-            <span className="ed-eyebrow">THE ATELIER MUSES — EIGHT PORTRAITS</span>
+            <span className="ed-eyebrow">THE SHOWROOM MUSES — EIGHT PORTRAITS</span>
             <h2 className="ed-mixed-title">
               WORN BY <em>muses</em>
             </h2>
@@ -398,7 +398,7 @@ export default function DiamondMuseArcSection() {
                 <strong>BIS 750</strong> <em>Hallmarked 18KT Gold</em> ✦
               </span>
               <span>
-                <strong>Mahanagar Atelier</strong> <em>Lucknow</em> ✦
+                <strong>Mahanagar Showroom</strong> <em>Lucknow</em> ✦
               </span>
             </React.Fragment>
           ))}
@@ -409,8 +409,8 @@ export default function DiamondMuseArcSection() {
         <Link to="/collections" className="ed-pill-btn ed-pill-btn-gold">
           Explore All Creations
         </Link>
-        <Link to="/atelier" className="ed-pill-btn">
-          <Sparkles size={14} /> Step Inside 3D Atelier
+        <Link to="/collections" className="ed-pill-btn">
+          View Collections
         </Link>
       </div>
     </section>

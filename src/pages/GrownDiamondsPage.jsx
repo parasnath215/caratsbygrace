@@ -90,7 +90,7 @@ export default function GrownDiamondsPage() {
         italicWord="diamonds"
         subtitle="Grown diamonds possess the identical physical, chemical, and optical lattice of mined diamonds — 100% pure crystallized carbon, crafted without earth excavation."
         crumbs={[{ label: 'Grown Diamonds' }]}
-        bgImage="/assets/model1/m1_8247_final.webp"
+        bgImage="/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg"
         atelierZone="igi-lounge"
       />
 

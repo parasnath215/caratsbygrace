@@ -346,7 +346,7 @@ export default function PurchasePolicyPage() {
       `}</style>
 
       <AtelierPageHero
-        eyebrow="ATELIER TRANSPARENCY & ASSURANCE"
+        eyebrow="SHOWROOM TRANSPARENCY & ASSURANCE"
         title="LIFETIME EXCHANGE &"
         italicWord="buyback"
         subtitle="Every Carats by Grace creation carries verified IGI certification and BIS-hallmarked gold, backed by transparent lifetime exchange and buyback protection."
@@ -368,7 +368,7 @@ export default function PurchasePolicyPage() {
               className={`cg-policy-tab-btn ${activeTab === 'offline' ? 'active' : ''}`}
               onClick={() => setActiveTab('offline')}
             >
-              In-Store (Mahanagar Salon)
+              In-Store (Mahanagar Showroom)
             </button>
             <button
               className={`cg-policy-tab-btn ${activeTab === 'online' ? 'active' : ''}`}
@@ -383,14 +383,14 @@ export default function PurchasePolicyPage() {
       <div className="cg-policy-wrap">
         {/* Dual Channel Highlight */}
         <div className="cg-policy-cards-grid">
-          {/* Card 1: In-Store Offline Salon */}
+          {/* Card 1: In-Store Offline Showroom */}
           {(activeTab === 'all' || activeTab === 'offline') && (
             <SectionReveal direction="up" distance={36} className="cg-channel-card">
-              <span className="cg-channel-badge">Offline Experience · Mahanagar Salon</span>
-              <h2 className="cg-channel-title">In-Store Salon Policy</h2>
+              <span className="cg-channel-badge">Offline Experience · Mahanagar Showroom</span>
+              <h2 className="cg-channel-title">In-Store Showroom Policy</h2>
               <p className="cg-channel-desc">
-                For jewellery purchased or physically exchanged directly at our private boutique salon in
-                Mahanagar, Lucknow. Experience full atelier value and on-the-spot personal appraisal.
+                For jewellery purchased or physically exchanged directly at our private boutique showroom in
+                Mahanagar, Lucknow. Experience full showroom value and on-the-spot personal appraisal.
               </p>
 
               <div className="cg-policy-detail-block">
@@ -401,8 +401,8 @@ export default function PurchasePolicyPage() {
                 <p>
                   <strong>Full 100% Exchange Value:</strong> Receive the full prevailing market value of your diamond
                   and precious metal, with <strong>GST deduction only</strong>. Making charges are not deducted
-                  for in-store salon upgrades. You may select any creation of equal or higher value, or receive
-                  an atelier credit note valid for 3 months.
+                  for in-store showroom upgrades. You may select any creation of equal or higher value, or receive
+                  an showroom credit note valid for 3 months.
                 </p>
               </div>
 
@@ -445,7 +445,7 @@ export default function PurchasePolicyPage() {
                 <p>
                   <strong>Prevailing Market Valuation:</strong> Full value of the prevailing price of diamond and
                   precious metal, less the original making charges and the GST already paid. Pick from our live
-                  digital catalogue or receive an atelier credit note valid for 3 months.
+                  digital catalogue or receive an showroom credit note valid for 3 months.
                 </p>
               </div>
 
@@ -480,7 +480,7 @@ export default function PurchasePolicyPage() {
               Policy Comparison Table
             </h3>
             <p style={{ fontSize: '0.9rem', color: '#7A6F70', margin: 0 }}>
-              Summary of exchange and buy back terms across in-store salon visits and official WhatsApp online purchases.
+              Summary of exchange and buy back terms across in-store showroom visits and official WhatsApp online purchases.
             </p>
           </div>
 
@@ -488,7 +488,7 @@ export default function PurchasePolicyPage() {
             <thead>
               <tr>
                 <th style={{ width: '28%' }}>Feature</th>
-                <th style={{ width: '36%' }}>In-Store Salon (Mahanagar, Lucknow)</th>
+                <th style={{ width: '36%' }}>In-Store Showroom (Mahanagar, Lucknow)</th>
                 <th style={{ width: '36%' }}>Online (WhatsApp Business Concierge)</th>
               </tr>
             </thead>
@@ -538,7 +538,7 @@ export default function PurchasePolicyPage() {
               </tr>
               <tr>
                 <td><strong>Logistics &amp; Pickup Fee</strong></td>
-                <td>Complimentary direct salon drop-off</td>
+                <td>Complimentary direct showroom drop-off</td>
                 <td>₹2,000 for door-to-door insured transit container</td>
               </tr>
             </tbody>
@@ -553,7 +553,7 @@ export default function PurchasePolicyPage() {
           <h3>Pan-India Insured Pick-Up from Your Doorstep</h3>
           <p style={{ maxWidth: '64ch', fontSize: '0.94rem', lineHeight: 1.65, color: 'rgba(250, 246, 241, 0.85)' }}>
             For customers availing of the online Exchange or Buy Back facility via WhatsApp, Carats by Grace arranges
-            safe, fully insured transportation from your registered address to our atelier warehouse.
+            safe, fully insured transportation from your registered address to our showroom warehouse.
           </p>
 
           <div className="cg-transport-grid">
@@ -581,7 +581,7 @@ export default function PurchasePolicyPage() {
             <ul className="cg-eligibility-list">
               <li className="cg-eligibility-item">
                 <CheckCircle2 size={16} color="#1A5238" style={{ flexShrink: 0, marginTop: 4 }} />
-                <span>All authentic jewellery pieces purchased from Carats by Grace (via Mahanagar Salon or official WhatsApp).</span>
+                <span>All authentic jewellery pieces purchased from Carats by Grace (via Mahanagar Showroom or official WhatsApp).</span>
               </li>
               <li className="cg-eligibility-item">
                 <CheckCircle2 size={16} color="#1A5238" style={{ flexShrink: 0, marginTop: 4 }} />
@@ -634,7 +634,7 @@ export default function PurchasePolicyPage() {
             <h4 className="cg-faq-q">Step 1: Contact our Concierge</h4>
             <p className="cg-faq-a">
               Message us directly on WhatsApp at <strong>+91 91205 30531</strong>.
-              Share photos of your piece, invoice copy, and IGI certificate. You can also visit our Mahanagar, Lucknow salon.
+              Share photos of your piece, invoice copy, and IGI certificate. You can also visit our Mahanagar, Lucknow showroom.
             </p>
           </div>
 
@@ -649,7 +649,7 @@ export default function PurchasePolicyPage() {
           <div className="cg-faq-item">
             <h4 className="cg-faq-q">Step 3: Quality Check (QC) Approval</h4>
             <p className="cg-faq-a">
-              Upon physical receipt at our salon or warehouse, our gemological laboratory verifies the laser inscription,
+              Upon physical receipt at our showroom or warehouse, our gemological laboratory verifies the laser inscription,
               hallmark purity, and physical condition. A final valuation summary is shared with you.
             </p>
           </div>
@@ -657,7 +657,7 @@ export default function PurchasePolicyPage() {
           <div className="cg-faq-item">
             <h4 className="cg-faq-q">Step 4: Selection or RTGS Settlement</h4>
             <p className="cg-faq-a">
-              For exchanges, choose your next piece from our active catalogue or receive an atelier credit note (valid 3 months).
+              For exchanges, choose your next piece from our active catalogue or receive an showroom credit note (valid 3 months).
               For buyback, the approved amount is deposited directly via RTGS to the beneficiary account matching the invoice within 8–10 business days.
             </p>
           </div>
@@ -665,7 +665,7 @@ export default function PurchasePolicyPage() {
 
         {/* Assistance / Action CTA */}
         <SectionReveal direction="up" distance={30} style={{ textAlign: 'center', background: '#FFFFFF', border: '1px solid var(--line)', padding: '40px 24px', borderRadius: 4 }}>
-          <span className="cg-policy-eyebrow">Personal Atelier Concierge</span>
+          <span className="cg-policy-eyebrow">Personal Showroom Concierge</span>
           <h3 style={{ fontFamily: 'var(--serif)', fontSize: '2rem', margin: '4px 0 12px' }}>
             Have a Question About Your Piece?
           </h3>
@@ -684,7 +684,7 @@ export default function PurchasePolicyPage() {
               WhatsApp Concierge
             </a>
             <Link to="/contact" className="cg-btn cg-btn-outline">
-              Visit Mahanagar Salon
+              Visit Mahanagar Showroom
             </Link>
           </div>
         </SectionReveal>

@@ -133,7 +133,7 @@ export default function AboutPage() {
                 />
               </div>
               <div className={styles.heroFloatingBadge}>
-                <span>Fine Jewellery Atelier</span>
+                <span>Fine Jewellery Showroom</span>
                 <strong>Redefining Modern Diamond Elegance</strong>
               </div>
             </SectionReveal>
@@ -308,7 +308,7 @@ export default function AboutPage() {
         <div className={styles.container}>
           <SectionReveal direction="up" distance={28} className={styles.bespokeHeader}>
             <span className={styles.sectionEyebrow}>
-              Personalised Atelier Experience
+              Personalised Showroom Experience
             </span>
             <h2 className={styles.sectionTitle}>YOUR STORY. YOUR DIAMOND.</h2>
 
@@ -546,7 +546,7 @@ export default function AboutPage() {
               <div className={styles.experienceVisualFrame}>
                 <img
                   src="/assets/model2/m2_8339.webp"
-                  alt="Carats by Grace Atelier Destination in Mahanagar, Lucknow"
+                  alt="Carats by Grace Showroom Destination in Mahanagar, Lucknow"
                   loading="lazy"
                 />
               </div>
@@ -621,7 +621,7 @@ export default function AboutPage() {
             <SectionReveal direction="left" distance={44} scaleFrom={1.04} delay={120} duration={1.0} className={styles.visionVisual}>
               <div className={styles.visionVisualFrame}>
                 <img
-                  src="/assets/model1/m1_8446_final.jpg"
+                  src="/assets/model1/m1_8247_final.webp"
                   alt="Exceptional Diamond Craftsmanship at Carats by Grace"
                   loading="lazy"
                 />

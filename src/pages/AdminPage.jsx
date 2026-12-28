@@ -27,7 +27,7 @@ import SectionReveal from '../components/ui/SectionReveal';
 import styles from './AdminPage.module.css';
 
 export default function AdminPage() {
-  useDocumentTitle('Atelier CMS & Catalogue Management · Admin');
+  useDocumentTitle('Showroom CMS & Catalogue Management · Admin');
 
   const [activeTab, setActiveTab] = useState('products'); // 'products' | 'settings' | 'export'
   const [productsList, setProductsList] = useState([]);
@@ -128,18 +128,18 @@ export default function AdminPage() {
     <div className={styles.page}>
       <AtelierPageHero
         eyebrow="INTERNAL STUDIO CONSOLE"
-        title="ATELIER"
+        title="SHOWROOM"
         italicWord="catalogue"
         subtitle="Manage jewellery designs, 1-of-1 exclusivity status, and Mahanagar showroom specifications."
-        crumbs={[{ label: 'Atelier CMS' }]}
+        crumbs={[{ label: 'Showroom CMS' }]}
       />
       <div className={styles.container} style={{ paddingTop: 32 }}>
         {/* Top bar */}
         <SectionReveal as="header" direction="up" distance={20} duration={0.65} className={styles.topBar}>
           <div>
-            <h1 className={styles.heading}>Carats by Grace Atelier CMS</h1>
+            <h1 className={styles.heading}>Carats by Grace Showroom CMS</h1>
             <div className={styles.subHeading}>
-              Manage Jewellery Catalogue, One-of-One Exclusives & Atelier Details
+              Manage Jewellery Catalogue, One-of-One Exclusives & Showroom Details
             </div>
           </div>
 
@@ -478,7 +478,7 @@ export default function AdminPage() {
                     <input
                       type="text"
                       className={styles.formInput}
-                      placeholder="/assets/model1/m1_8252_final.webp"
+                      placeholder="/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg"
                       value={currentEdit.images?.[0] || ''}
                       onChange={(e) =>
                         setCurrentEdit({

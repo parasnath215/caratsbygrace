@@ -179,7 +179,7 @@ export default function TermsPage() {
       `}</style>
 
       <AtelierPageHero
-        eyebrow="ATELIER TRANSPARENCY & GOVERNANCE"
+        eyebrow="SHOWROOM TRANSPARENCY & GOVERNANCE"
         title="TERMS &"
         italicWord="conditions"
         subtitle="Terms governing your digital exploration, private showroom appointments, and direct WhatsApp Concierge commissions at Carats by Grace."
@@ -194,14 +194,14 @@ export default function TermsPage() {
               1. Nature of Service &amp; Direct WhatsApp Ordering Model
             </h2>
             <p>
-              Carats by Grace operates as an elite fine jewellery atelier. To preserve the exclusivity, personal attention,
+              Carats by Grace operates as an elite fine jewellery showroom. To preserve the exclusivity, personal attention,
               and tailor-made craftsmanship that high jewellery demands, <strong>we do not operate an automated e-commerce
                 shopping cart or public online checkout</strong>.
             </p>
             <p>
               Our website serves as a digital catalogue and editorial showcase. All online consultations, inquiries,
               and sales transactions are fulfilled exclusively through our verified <strong>WhatsApp Business Concierge (+91 91205 30531)</strong>
-              or through private physical viewings at our salon in Mahanagar, Lucknow, Uttar Pradesh.
+              or through private physical viewings at our showroom in Mahanagar, Lucknow, Uttar Pradesh.
             </p>
           </SectionReveal>
 
@@ -227,7 +227,7 @@ export default function TermsPage() {
               3. Diamond Certification &amp; Gold Hallmarking Guarantee
             </h2>
             <p>
-              Every diamond and precious metal creation leaves our atelier with authentic certification of quality and purity:
+              Every diamond and precious metal creation leaves our showroom with authentic certification of quality and purity:
             </p>
             <ul className="cg-terms-list">
               <li><strong>IGI Certification:</strong> Independent gemological certificates from the International Gemological Institute (IGI) accompany every centre diamond creation, certifying Cut, Colour, Clarity (VVS), and Carat weight.</li>
@@ -260,18 +260,18 @@ export default function TermsPage() {
             </h2>
             <p>
               All purchases made through Carats by Grace are eligible for our comprehensive Lifetime Exchange and Buy Back policies,
-              structured transparently according to whether the transaction occurred in our Mahanagar Salon or via our WhatsApp Concierge:
+              structured transparently according to whether the transaction occurred in our Mahanagar Showroom or via our WhatsApp Concierge:
             </p>
             <ul className="cg-terms-list">
-              <li><strong>In-Store Mahanagar Salon Exchange:</strong> 100% full prevailing market value of diamond and gold, with GST deduction only (making charges are not deducted for in-store salon upgrades).</li>
-              <li><strong>In-Store Salon Buy Back:</strong> 85% of prevailing diamond rate, 100% current gold value, with original making charges and GST deducted.</li>
+              <li><strong>In-Store Mahanagar Showroom Exchange:</strong> 100% full prevailing market value of diamond and gold, with GST deduction only (making charges are not deducted for in-store showroom upgrades).</li>
+              <li><strong>In-Store Showroom Buy Back:</strong> 85% of prevailing diamond rate, 100% current gold value, with original making charges and GST deducted.</li>
               <li><strong>WhatsApp Online Orders:</strong> Follows our online policy with 100% metal value, 80% diamond buyback (&lt; ₹3L) / 70% (&gt; ₹3L &amp; coloured diamonds), with original making and GST deducted.</li>
               <li><strong>Transit Container for Online Returns:</strong> A fee of ₹2,000 applies for door-to-door insured container pickup from any pin code in India.</li>
             </ul>
             <p>
-              For comprehensive details and clause breakdown, please review our dedicated{' '}
-              <Link to="/purchase-policy" style={{ color: 'var(--burgundy)', fontWeight: 600, textDecoration: 'underline' }}>
-                Lifetime Exchange &amp; Buy Back Policy
+              For comprehensive details, please review our{' '}
+              <Link to="/policies#exchange" style={{ color: 'var(--burgundy)', fontWeight: 600, textDecoration: 'underline' }}>
+                Exchange &amp; Refund Policy
               </Link>.
             </p>
           </SectionReveal>
@@ -331,10 +331,10 @@ export default function TermsPage() {
               Connect on WhatsApp
             </a>
             <Link
-              to="/purchase-policy"
+              to="/policies"
               className="cg-btn cg-btn-ghost-light"
             >
-              View Purchase Policy
+              View Policies
             </Link>
           </div>
         </SectionReveal>

@@ -28,7 +28,6 @@ const MEGA_DATA = {
   Shop: [
     { name: 'All Jewellery', href: '/collections' },
     { name: 'Rings', href: '/collections/rings' },
-    { name: 'Bangles', href: '/collections/bangles' },
     { name: 'Bracelets', href: '/collections/bracelets' },
     { name: 'Earrings', href: '/collections/earrings' },
     { name: 'Necklaces', href: '/collections/necklaces' },
@@ -130,9 +129,8 @@ export default function Header() {
             <ChevronDown
               size={18}
               aria-hidden="true"
-              className={`${styles.chevron} ${
-                mobileGroup === 'collections' ? styles.chevronOpen : ''
-              }`}
+              className={`${styles.chevron} ${mobileGroup === 'collections' ? styles.chevronOpen : ''
+                }`}
             />
           </button>
           {mobileGroup === 'collections' && (
@@ -208,161 +206,161 @@ export default function Header() {
         className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}
         onMouseLeave={() => setMegaOpen(false)}
       >
-      <div className={styles.inner}>
-        {/* Top Row: Mobile Menu (mobile) / Socials (desktop) · Centered Logo · Right Actions */}
-        <div className={styles.topRow}>
-          <div className={styles.leftCol}>
-            <button
-              type="button"
-              className={styles.mobileMenuBtn}
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open navigation menu"
-              aria-expanded={mobileOpen}
-            >
-              <Menu size={22} strokeWidth={1.6} aria-hidden="true" />
-            </button>
-
-            <div className={styles.socialLinks}>
-              <a
-                href={INSTAGRAM_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.iconBtn}
-                aria-label="Carats by Grace on Instagram"
+        <div className={styles.inner}>
+          {/* Top Row: Mobile Menu (mobile) / Socials (desktop) · Centered Logo · Right Actions */}
+          <div className={styles.topRow}>
+            <div className={styles.leftCol}>
+              <button
+                type="button"
+                className={styles.mobileMenuBtn}
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open navigation menu"
+                aria-expanded={mobileOpen}
               >
-                <Instagram size={18} strokeWidth={1.6} aria-hidden="true" />
-              </a>
-              <a
-                href={directWhatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.iconBtn}
-                aria-label="Carats by Grace on WhatsApp"
-              >
-                <MessageCircle size={18} strokeWidth={1.6} aria-hidden="true" />
-              </a>
-              <a
-                href={`tel:${SHOWROOM_PHONE.replace(/\s+/g, '')}`}
-                className={styles.iconBtn}
-                aria-label={`Call ${SHOWROOM_PHONE}`}
-              >
-                <Phone size={18} strokeWidth={1.6} aria-hidden="true" />
-              </a>
-              <a
-                href={`mailto:${SHOWROOM_EMAIL}`}
-                className={styles.iconBtn}
-                aria-label={`Email ${SHOWROOM_EMAIL}`}
-              >
-                <Mail size={18} strokeWidth={1.6} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+                <Menu size={22} strokeWidth={1.6} aria-hidden="true" />
+              </button>
 
-          <div className={styles.logoCol}>
-            <Link to="/" className={styles.logoLink} aria-label="Carats by Grace — Home">
-              <BrandLogo height={scrolled ? 40 : 48} variant="dark" />
-            </Link>
-          </div>
-
-          {/* Right Actions: Search icon + Book a visit */}
-          <div className={styles.actions}>
-            <button
-              type="button"
-              className={styles.iconBtn}
-              onClick={toggleSearch}
-              aria-label="Open search"
-            >
-              <Search size={20} strokeWidth={1.6} aria-hidden="true" />
-            </button>
-
-            <Link to="/contact" className={styles.bookBtn}>
-              Book a visit
-            </Link>
-          </div>
-        </div>
-
-        {/* Bottom Row: Desktop Centered Navigation */}
-        <div className={styles.navRow}>
-          <nav className={styles.nav} aria-label="Primary navigation">
-            {NAV_ITEMS.map((item) => {
-              const isActive =
-                location.pathname === item.href ||
-                (item.href !== '/' && location.pathname.startsWith(item.href));
-
-              return (
-                <div
-                  key={item.label}
-                  className={styles.navItem}
-                  onMouseEnter={() => setMegaOpen(Boolean(item.mega))}
+              <div className={styles.socialLinks}>
+                <a
+                  href={INSTAGRAM_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.iconBtn}
+                  aria-label="Carats by Grace on Instagram"
                 >
-                  <Link
-                    to={item.href}
-                    className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
-                    aria-current={isActive ? 'page' : undefined}
+                  <Instagram size={18} strokeWidth={1.6} aria-hidden="true" />
+                </a>
+                <a
+                  href={directWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.iconBtn}
+                  aria-label="Carats by Grace on WhatsApp"
+                >
+                  <MessageCircle size={18} strokeWidth={1.6} aria-hidden="true" />
+                </a>
+                <a
+                  href={`tel:${SHOWROOM_PHONE.replace(/\s+/g, '')}`}
+                  className={styles.iconBtn}
+                  aria-label={`Call ${SHOWROOM_PHONE}`}
+                >
+                  <Phone size={18} strokeWidth={1.6} aria-hidden="true" />
+                </a>
+                <a
+                  href={`mailto:${SHOWROOM_EMAIL}`}
+                  className={styles.iconBtn}
+                  aria-label={`Email ${SHOWROOM_EMAIL}`}
+                >
+                  <Mail size={18} strokeWidth={1.6} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div className={styles.logoCol}>
+              <Link to="/" className={styles.logoLink} aria-label="Carats by Grace — Home">
+                <BrandLogo height={scrolled ? 40 : 48} variant="dark" />
+              </Link>
+            </div>
+
+            {/* Right Actions: Search icon + Book a visit */}
+            <div className={styles.actions}>
+              <button
+                type="button"
+                className={styles.iconBtn}
+                onClick={toggleSearch}
+                aria-label="Open search"
+              >
+                <Search size={20} strokeWidth={1.6} aria-hidden="true" />
+              </button>
+
+              <Link to="/contact" className={styles.bookBtn}>
+                Book a visit
+              </Link>
+            </div>
+          </div>
+
+          {/* Bottom Row: Desktop Centered Navigation */}
+          <div className={styles.navRow}>
+            <nav className={styles.nav} aria-label="Primary navigation">
+              {NAV_ITEMS.map((item) => {
+                const isActive =
+                  location.pathname === item.href ||
+                  (item.href !== '/' && location.pathname.startsWith(item.href));
+
+                return (
+                  <div
+                    key={item.label}
+                    className={styles.navItem}
+                    onMouseEnter={() => setMegaOpen(Boolean(item.mega))}
                   >
-                    <span>{item.label}</span>
-                    {item.mega && (
-                      <ChevronDown
-                        size={14}
-                        strokeWidth={1.6}
-                        aria-hidden="true"
-                        className={`${styles.chevron} ${megaOpen ? styles.chevronOpen : ''}`}
-                      />
-                    )}
-                  </Link>
-                </div>
-              );
-            })}
-          </nav>
-        </div>
-      </div>
-
-      {/* Desktop Mega Menu */}
-      <div
-        className={`${styles.mega} ${megaOpen ? styles.megaOpen : ''}`}
-        onMouseEnter={() => setMegaOpen(true)}
-        onMouseLeave={() => setMegaOpen(false)}
-        role="region"
-        aria-label="Collections menu"
-      >
-        <div className={styles.megaInner}>
-          {Object.entries(MEGA_DATA).map(([heading, items]) => (
-            <div key={heading}>
-              <h3 className={styles.megaHeading}>{heading}</h3>
-              <ul className={styles.megaList}>
-                {items.map((it) => (
-                  <li key={it.name}>
                     <Link
-                      to={it.href}
-                      className={styles.megaLink}
-                      onClick={() => setMegaOpen(false)}
+                      to={item.href}
+                      className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                      aria-current={isActive ? 'page' : undefined}
                     >
-                      {it.name}
+                      <span>{item.label}</span>
+                      {item.mega && (
+                        <ChevronDown
+                          size={14}
+                          strokeWidth={1.6}
+                          aria-hidden="true"
+                          className={`${styles.chevron} ${megaOpen ? styles.chevronOpen : ''}`}
+                        />
+                      )}
                     </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-
-          <Link
-            to="/exclusive-designs"
-            className={styles.megaFeature}
-            onClick={() => setMegaOpen(false)}
-          >
-            <div className={styles.megaFeatureMedia}>
-              <img
-                src="/assets/model1/m1_8424_final.webp"
-                alt="One-of-one diamond jewellery campaign"
-                loading="lazy"
-                width="320"
-                height="400"
-              />
-            </div>
-            <span className={styles.megaFeatureLabel}>One-of-One Archive</span>
-          </Link>
+                  </div>
+                );
+              })}
+            </nav>
+          </div>
         </div>
-      </div>
+
+        {/* Desktop Mega Menu */}
+        <div
+          className={`${styles.mega} ${megaOpen ? styles.megaOpen : ''}`}
+          onMouseEnter={() => setMegaOpen(true)}
+          onMouseLeave={() => setMegaOpen(false)}
+          role="region"
+          aria-label="Collections menu"
+        >
+          <div className={styles.megaInner}>
+            {Object.entries(MEGA_DATA).map(([heading, items]) => (
+              <div key={heading}>
+                <h3 className={styles.megaHeading}>{heading}</h3>
+                <ul className={styles.megaList}>
+                  {items.map((it) => (
+                    <li key={it.name}>
+                      <Link
+                        to={it.href}
+                        className={styles.megaLink}
+                        onClick={() => setMegaOpen(false)}
+                      >
+                        {it.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            <Link
+              to="/exclusive-designs"
+              className={styles.megaFeature}
+              onClick={() => setMegaOpen(false)}
+            >
+              <div className={styles.megaFeatureMedia}>
+                <img
+                  src="/assets/model1/m1_8424_final.webp"
+                  alt="One-of-one diamond jewellery campaign"
+                  loading="lazy"
+                  width="320"
+                  height="400"
+                />
+              </div>
+              <span className={styles.megaFeatureLabel}>One-of-One Archive</span>
+            </Link>
+          </div>
+        </div>
       </header>
 
       {/* Rendered via portal outside backdrop-filtered header so fixed covers full viewport */}

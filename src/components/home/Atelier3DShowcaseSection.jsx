@@ -331,7 +331,7 @@ export default function Atelier3DShowcaseSection() {
             </div>
           </div>
 
-          {/* Editorial Copy & Salon Zone Jump Links */}
+          {/* Editorial Copy & Showroom Zone Jump Links */}
           <div>
             <span className="cg-eyebrow cg-eyebrow-light">
               <Compass size={14} /> Interactive Flagship Experience
@@ -340,7 +340,7 @@ export default function Atelier3DShowcaseSection() {
               className="cg-display cg-display-light"
               style={{ fontSize: 'clamp(2.1rem, 4vw, 3.3rem)' }}
             >
-              Walk Our 3D Diamond Atelier.
+              Walk Our 3D Diamond Showroom.
             </h2>
             <p
               style={{
@@ -350,7 +350,7 @@ export default function Atelier3DShowcaseSection() {
                 marginBottom: 8,
               }}
             >
-              Stroll freely through five bespoke diamond salons, switch lighting from
+              Stroll freely through five bespoke diamond showrooms, switch lighting from
               Daylight to Golden Hour and Gala Night, inspect 20 curated IGI-certified
               and 1-of-1 creations inside glass vitrines, and reserve a private
               loupe-viewing ticket in one click.
@@ -383,7 +383,7 @@ export default function Atelier3DShowcaseSection() {
                         textOverflow: 'ellipsis',
                       }}
                     >
-                      Enter salon →
+                      Enter showroom →
                     </div>
                   </div>
                 </Link>
@@ -391,9 +391,8 @@ export default function Atelier3DShowcaseSection() {
             </div>
 
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <Link to="/atelier" className="cg-btn cg-btn-gold">
-                <Sparkles size={16} />
-                STEP INSIDE 3D ATELIER
+              <Link to="/collections" className="cg-btn cg-btn-gold">
+                VIEW COLLECTIONS
                 <ArrowRight size={16} />
               </Link>
               <Link

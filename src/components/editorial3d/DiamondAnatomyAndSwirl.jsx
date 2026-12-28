@@ -65,13 +65,13 @@ const CHAPTERS = [
     tag: 'THE SIGNATURE',
     short: 'Wrapped in Gold',
     title: 'THE CHAMPAGNE RIBBON',
-    desc: 'Once certified by IGI with a microscopic girdle inscription, each creation is sealed in our Mahanagar atelier — a singular heirloom meant to never repeat.',
+    desc: 'Once certified by IGI with a microscopic girdle inscription, each creation is sealed in our Mahanagar showroom — a singular heirloom meant to never repeat.',
     icon: Compass,
     pose: { camZ: 2.65, rotY: 4.5, explode: 0.0, ribbon: true },
     hotspots: [
       { label: 'IGI LASER INSCRIPTION', sub: 'INDEPENDENT DOSSIER', top: '26%', left: '8%' },
       { label: 'ASSURED BUYBACK', sub: 'LIFETIME EXCHANGE', top: '54%', left: '5%' },
-      { label: 'ONE-OF-ONE EDITION', sub: 'ATELIER SEALED', top: '74%', left: '10%' },
+      { label: 'ONE-OF-ONE EDITION', sub: 'SHOWROOM SEALED', top: '74%', left: '10%' },
     ],
   },
 ];
@@ -484,8 +484,8 @@ export default function DiamondAnatomyAndSwirl() {
               <Link to="/grown-diamonds" className="ed-pill-btn ed-pill-btn-gold">
                 Explore Diamond Science <ArrowRight size={15} />
               </Link>
-              <Link to="/atelier" className="ed-pill-btn">
-                Walk 3D Atelier
+              <Link to="/collections" className="ed-pill-btn">
+                View Collections
               </Link>
             </div>
           </div>

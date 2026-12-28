@@ -46,12 +46,12 @@ export default function ExclusiveCollectionPage() {
   return (
     <main className={styles.page}>
       <AtelierPageHero
-        eyebrow="ONE-TIME-ONLY ATELIER RELEASE"
+        eyebrow="ONE-TIME-ONLY SHOWROOM RELEASE"
         title="THE EXCLUSIVE"
         italicWord="collection"
-        subtitle="A singular curation of fine grown-diamond creations, each crafted once in the history of the atelier, never to be repeated."
+        subtitle="A singular curation of fine grown-diamond creations, each crafted once in the history of the showroom, never to be repeated."
         crumbs={[{ label: 'The Exclusive Collection' }]}
-        bgImage="/assets/model2/cg_jewellers8471.webp"
+        bgImage="/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg"
         atelierZone="exclusive-vault"
       />
 
@@ -235,7 +235,7 @@ export default function ExclusiveCollectionPage() {
             {/* Content */}
             <div className={styles.enquireCardInner}>
               <span className={styles.enquireEyebrow}>
-                PRIVATE ATELIER CONSULTATION
+                PRIVATE SHOWROOM CONSULTATION
               </span>
 
               <h2 className={styles.enquireTitle}>
@@ -243,7 +243,7 @@ export default function ExclusiveCollectionPage() {
               </h2>
 
               <p className={styles.enquireText}>
-                Our atelier founders and master craftsmen accept a limited number of
+                Our showroom founders and master craftsmen accept a limited number of
                 private commissions each year. Connect directly with our concierge to
                 discuss acquiring a piece from The Exclusive Collection or commissioning
                 a bespoke silhouette.
@@ -261,7 +261,7 @@ export default function ExclusiveCollectionPage() {
                 </a>
 
                 <Link to="/contact" className={styles.enquireVisitBtn}>
-                  <span>BOOK AN ATELIER VISIT</span>
+                  <span>BOOK AN SHOWROOM VISIT</span>
                   <ArrowRight size={15} />
                 </Link>
               </div>

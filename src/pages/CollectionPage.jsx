@@ -354,7 +354,7 @@ function Icon({ name, size = 18, className }) {
 =========================================================================== */
 const METALS = ["Yellow Gold", "Rose Gold", "White Gold", "Platinum"];
 const OCCASIONS = ["Everyday", "Gifting", "Bridal", "Festive", "Anniversary"];
-const CATEGORIES = ["Rings", "Earrings", "Necklaces", "Bracelets", "Bangles", "Pendants"];
+const CATEGORIES = ["Rings", "Earrings", "Necklaces", "Bracelets", "Pendants"];
 const HERO_IMAGES = {
   rings: "/assets/categories/cat_rings.webp",
   earrings: "/assets/categories/cat_earrings.webp",
@@ -362,70 +362,15 @@ const HERO_IMAGES = {
   bracelets: "/assets/categories/cat_bracelets.webp",
   bangles: "/assets/categories/cat_bangles.webp",
   pendants: "/assets/categories/cat_pendants.webp",
-  bridal: "/assets/model2/m2_8463.webp",
-  bestsellers: "/assets/model2/m2_8090.webp",
-  all: "/assets/model2/m2_8339.webp",
+  bridal: "/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg",
+  bestsellers: "/assets/products/cg-new-emerald-diamond-bracelet-1.jpeg",
+  all: "/assets/products/cg-new-dome-pave-bangle-1.jpeg",
 };
 
-const BASE_PRODUCTS = [
-  { id: "r1", name: "The Aurelia Ring", cat: "Rings", metal: "Yellow Gold", occ: ["Everyday", "Gifting"], price: 64000, spec: "18K Gold · 0.42 ct",
-    img: "/assets/model1/m1_8252_final.webp",
-    hover: "/assets/model1/m1_8253_final.webp" },
-  { id: "r2", name: "Ruby Halo", cat: "Rings", metal: "Rose Gold", occ: ["Festive", "Anniversary"], price: 132000, spec: "Rose Gold · Ruby",
-    img: "/assets/model1/m1_8403_final.webp",
-    hover: "/assets/model1/m1_8425_final.webp" },
-  { id: "r3", name: "Grace Solitaire", cat: "Rings", metal: "White Gold", occ: ["Bridal", "Anniversary"], price: 98000, spec: "18K · 0.60 ct",
-    img: "/assets/model2/m2_8124.webp",
-    hover: "/assets/model2/m2_8101.webp" },
-  { id: "r4", name: "Étoile Band", cat: "Rings", metal: "Yellow Gold", occ: ["Everyday"], price: 42000, spec: "18K Gold",
-    img: "/assets/model1/m1_8255_final.webp",
-    hover: "/assets/model1/m1_8256_final.webp" },
-  { id: "e1", name: "Drop Lumière", cat: "Earrings", metal: "Yellow Gold", occ: ["Festive"], price: 76000, spec: "18K · 0.30 ct",
-    img: "/assets/model1/m1_8440_final.webp",
-    hover: "/assets/model1/m1_8441_final.webp" },
-  { id: "e2", name: "Petal Studs", cat: "Earrings", metal: "Rose Gold", occ: ["Everyday", "Gifting"], price: 32000, spec: "Rose Gold",
-    img: "/assets/model2/m2_8126.webp",
-    hover: "/assets/model2/m2_8135.webp" },
-  { id: "e3", name: "Nightfall Hoops", cat: "Earrings", metal: "White Gold", occ: ["Festive", "Anniversary"], price: 118000, spec: "18K · Diamonds",
-    img: "/assets/model1/m1_8306_final.webp",
-    hover: "/assets/model1/m1_8394_final.webp" },
-  { id: "e4", name: "Dewdrop Mini", cat: "Earrings", metal: "Yellow Gold", occ: ["Everyday"], price: 28000, spec: "18K Gold",
-    img: "/assets/model2/cg_jewellers8612.webp",
-    hover: "/assets/model2/cg_jewellers8619.webp" },
-  { id: "n1", name: "Lumen Pendant", cat: "Necklaces", metal: "Yellow Gold", occ: ["Everyday", "Gifting"], price: 54000, spec: "18K · 0.25 ct",
-    img: "/assets/model2/cg_jewellers8471.webp",
-    hover: "/assets/model2/cg_jewellers8620.webp" },
-  { id: "n2", name: "Sculpt Chain", cat: "Necklaces", metal: "Rose Gold", occ: ["Everyday"], price: 47000, spec: "Rose Gold",
-    img: "/assets/model2/m2_8090.webp",
-    hover: "/assets/model2/m2_8095.webp" },
-  { id: "n3", name: "Étoile Necklace", cat: "Necklaces", metal: "White Gold", occ: ["Bridal", "Anniversary"], price: 156000, spec: "18K · Diamonds",
-    img: "/assets/model1/m1_8247_final.webp",
-    hover: "/assets/model1/m1_8201_final.webp" },
-  { id: "n4", name: "Grace Lariat", cat: "Necklaces", metal: "Yellow Gold", occ: ["Festive"], price: 88000, spec: "18K Gold",
-    img: "/assets/model1/m1_8444_final.webp",
-    hover: "/assets/model1/m1_8448_final.webp" },
-  { id: "b1", name: "Slip Bracelet", cat: "Bracelets", metal: "Yellow Gold", occ: ["Everyday"], price: 58000, spec: "18K Gold",
-    img: "/assets/model2/m2_8124.webp",
-    hover: "/assets/model2/m2_8182.webp" },
-  { id: "b2", name: "Halo Bangle", cat: "Bangles", metal: "Rose Gold", occ: ["Bridal", "Festive"], price: 122000, spec: "Rose Gold · Diamonds",
-    img: "/assets/model1/m1_8247_final.webp",
-    hover: "/assets/model1/m1_8201_final.webp" },
-  { id: "p1", name: "Sol Pendant", cat: "Pendants", metal: "Yellow Gold", occ: ["Everyday", "Gifting"], price: 44000, spec: "18K · 0.18 ct",
-    img: "/assets/categories/cat_pendants.webp",
-    hover: "/assets/model1/m1_8440_final.webp" },
-  { id: "p2", name: "Teardrop Pendant", cat: "Pendants", metal: "White Gold", occ: ["Bridal"], price: 96000, spec: "18K · 0.4 ct",
-    img: "/assets/model2/cg_jewellers8619.webp",
-    hover: "/assets/model2/cg_jewellers8625.webp" },
-  { id: "r5", name: "Vow Ring", cat: "Rings", metal: "Platinum", occ: ["Bridal"], price: 168000, spec: "Platinum · 0.7 ct",
-    img: "/assets/model1/m1_8245_final.webp",
-    hover: "/assets/model1/m1_8244_final.webp" },
-  { id: "e5", name: "Cascade Drops", cat: "Earrings", metal: "Yellow Gold", occ: ["Festive", "Anniversary"], price: 104000, spec: "18K · 0.5 ct",
-    img: "/assets/model1/m1_8443_final.webp",
-    hover: "/assets/model1/m1_8448_final.webp" },
-];
+const BASE_PRODUCTS = [];
 
 const SORT_OPTIONS = [
-  { key: "featured", label: "Featured", desc: "Curated atelier selection" },
+  { key: "featured", label: "Featured", desc: "Curated showroom selection" },
   { key: "newest", label: "Newest", desc: "Latest additions to the collection" },
   { key: "az", label: "A–Z", desc: "Alphabetical by title" },
   { key: "za", label: "Z–A", desc: "Reverse alphabetical by title" },
@@ -474,19 +419,42 @@ function FilterDropdown({ label, open, onToggle, onClose, children, activeCount 
    5. PRODUCT CARD
 =========================================================================== */
 function ProductCard({ p, index, onEnquire }) {
-  const isStudio = Boolean(p.img && p.img.includes('cg-new-'));
+  const images = useMemo(
+    () => (p.images && p.images.length ? p.images : [p.img, p.hover].filter(Boolean)),
+    [p.images, p.img, p.hover]
+  );
+  const [autoIdx, setAutoIdx] = useState(0);
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (images.length <= 2) return undefined;
+    const id = window.setInterval(() => {
+      setAutoIdx((prev) => (prev + 1) % images.length);
+    }, isHovered ? 1300 : 2200);
+    return () => window.clearInterval(id);
+  }, [images.length, isHovered]);
+
+  const mainSrc = images.length > 2 ? images[autoIdx] : p.img;
+  const hoverSrc = images.length > 2 ? images[(autoIdx + 1) % images.length] : (p.hover || p.img);
+
+  const isStudio = Boolean(mainSrc && (mainSrc.includes('cg-new-') || mainSrc.includes('drive.google.com')));
   const studioImgStyle = isStudio
     ? { objectFit: 'contain', padding: '18px', background: '#FFFFFF' }
     : undefined;
   return (
-    <article className="cp-card" style={{ animationDelay: `${(index % 8) * 40}ms` }}>
+    <article
+      className="cp-card"
+      style={{ animationDelay: `${(index % 8) * 40}ms` }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <div
         className="cp-card__media"
         style={isStudio ? { background: '#FFFFFF', border: '1px solid var(--line)' } : undefined}
       >
         <img
           className="cp-card__img--main"
-          src={p.img}
+          src={mainSrc}
           alt={`${p.name} — Carats by Grace`}
           loading="lazy"
           decoding="async"
@@ -494,7 +462,7 @@ function ProductCard({ p, index, onEnquire }) {
         />
         <img
           className="cp-card__img--hover"
-          src={p.hover || p.img}
+          src={hoverSrc}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -700,8 +668,9 @@ export default function CollectionPage() {
         occ: p.occ || ['Everyday', 'Gifting', 'Bridal'],
         price: p.price || 85000,
         spec: p.specs || `${p.metal || '18K Gold'} · ${p.caratWeight || ''}`,
-        img: p.images?.[0] || '/assets/model1/m1_8252_final.webp',
-        hover: p.images?.[1] || p.images?.[0] || '/assets/model1/m1_8253_final.webp',
+        img: p.images?.[0] || '/assets/categories/cat_necklaces.webp',
+        hover: p.images?.[1] || p.images?.[0] || '/assets/categories/cat_bracelets.webp',
+        images: p.images || [],
         isOneOfOne: Boolean(p.isOneOfOne || p.collection === 'exclusive-designs'),
         status: p.status || 'available',
         diamondShape: p.diamondShape,
@@ -821,7 +790,7 @@ export default function CollectionPage() {
     <main className="cp-main">
       <style>{PAGE_CSS}</style>
 
-      {/* ============ UNIFIED ATELIER HERO ============ */}
+      {/* ============ UNIFIED SHOWROOM HERO ============ */}
       <AtelierPageHero
         eyebrow="CARATS BY GRACE · GROWN DIAMOND ARCHIVE"
         title={searchQuery ? `Results for “${searchQuery}”` : collectionTitle}
@@ -835,7 +804,7 @@ export default function CollectionPage() {
           { label: 'Collections', to: '/collections' },
           { label: collectionTitle },
         ]}
-        bgImage={HERO_IMAGES[slug] || "/assets/model1/m1_8424_final.webp"}
+        bgImage={HERO_IMAGES[slug] || "/assets/categories/cat_bangles.webp"}
         atelierZone={slug === 'earrings' || slug === 'bracelets' ? 'gallery' : slug === 'necklaces' ? 'bridal-salon' : 'rotunda'}
       />
 

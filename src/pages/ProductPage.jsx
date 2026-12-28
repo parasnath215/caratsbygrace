@@ -501,7 +501,7 @@ export default function ProductPage() {
   const images = useMemo(() => {
     if (product.images && product.images.length > 0) return product.images;
     if (product.img) return [product.img, product.hover].filter(Boolean);
-    return ['/assets/model1/m1_8252_final.webp'];
+    return ['/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg'];
   }, [product]);
 
   const isStudioPhoto = Boolean(
@@ -555,7 +555,7 @@ export default function ProductPage() {
       <style>{PDP_CSS}</style>
 
       <AtelierPageHero
-        eyebrow={`${product.category || 'Fine Jewellery'} · ${isOneOfOne ? '1-of-1 Exclusive' : 'Atelier Dossier'}`}
+        eyebrow={`${product.category || 'Fine Jewellery'} · ${isOneOfOne ? '1-of-1 Exclusive' : 'Showroom Dossier'}`}
         title={product.name}
         subtitle={`${product.caratWeight || 'Grown Diamond'} · ${product.metal || '18KT Gold'} · ${product.clarity || 'VVS'} ${product.colour || 'D-F Colourless'}`}
         crumbs={[
@@ -568,10 +568,10 @@ export default function ProductPage() {
         bgImage={
           isStudioPhoto
             ? product.category === 'bracelets'
-              ? '/assets/model2/m2_8371.webp'
+              ? '/assets/products/cg-new-emerald-diamond-bracelet-1.jpeg'
               : product.category === 'earrings'
-              ? '/assets/model1/m1_8403_final.webp'
-              : '/assets/model1/m1_8424_final.webp'
+              ? '/assets/products/cg-new-dome-pave-bangle-1.jpeg'
+              : '/assets/products/cg-new-screw-motif-bangle-1.jpeg'
             : images[0]
         }
         showAtelierCta={false}
@@ -588,13 +588,13 @@ export default function ProductPage() {
                 onClick={() => setActiveImg(i)}
                 aria-label={`View angle ${i + 1}`}
                 type="button"
-                style={src.includes('cg-new-') ? { background: '#FFFFFF', padding: 4 } : undefined}
+                style={(src.includes('cg-new-') || src.includes('drive.google.com')) ? { background: '#FFFFFF', padding: 4 } : undefined}
               >
                 <img
                   src={src}
                   alt={`Angle ${i + 1}`}
                   loading="lazy"
-                  style={src.includes('cg-new-') ? { objectFit: 'contain' } : undefined}
+                  style={(src.includes('cg-new-') || src.includes('drive.google.com')) ? { objectFit: 'contain' } : undefined}
                 />
               </button>
             ))}
@@ -682,7 +682,7 @@ export default function ProductPage() {
               </span>
             )}
             <span style={{ fontSize: '0.68rem', color: 'var(--muted)', letterSpacing: '0.08em' }}>
-              Mahanagar Atelier
+              Mahanagar Showroom
             </span>
           </div>
 
@@ -724,7 +724,7 @@ export default function ProductPage() {
           <div className="pd-specs-card">
             <h3 className="pd-specs-title">
               <ShieldCheck size={14} />
-              Diamond &amp; Atelier Specifications
+              Diamond &amp; Showroom Specifications
             </h3>
             <div className="pd-specs-grid">
               <div className="pd-spec-item">
@@ -775,7 +775,7 @@ export default function ProductPage() {
                 { label: 'Optical Fire & Cut', pct: '97%' },
                 { label: 'VVS Clarity Grade', pct: '95%' },
                 { label: 'Type IIa Purity', pct: '100%' },
-                { label: 'Atelier Rarity', pct: isOneOfOne ? '100%' : '86%' },
+                { label: 'Showroom Rarity', pct: isOneOfOne ? '100%' : '86%' },
               ].map((bar) => (
                 <div key={bar.label}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', letterSpacing: '0.08em', color: 'var(--muted)', marginBottom: 4 }}>
@@ -842,7 +842,7 @@ export default function ProductPage() {
             </div>
             <div className="pd-trust-item">
               <MapPin size={18} />
-              <span>Mahanagar, Lucknow Atelier</span>
+              <span>Mahanagar, Lucknow Showroom</span>
             </div>
           </div>
 
@@ -878,7 +878,7 @@ export default function ProductPage() {
               </p>
               <ul>
                 <li><strong>1. WhatsApp Enquiry:</strong> Connect directly with our founding gemologists in Lucknow to receive video walk-throughs and diamond certificates.</li>
-                <li><strong>2. Private Salon Viewing:</strong> Visit our flagship atelier in Mahanagar, Lucknow for personal inspection under natural light.</li>
+                <li><strong>2. Private Showroom Viewing:</strong> Visit our flagship showroom in Mahanagar, Lucknow for personal inspection under natural light.</li>
                 <li><strong>3. Customization & Delivery:</strong> Choose your exact carat, gold karatage, and ring size with insured personal delivery.</li>
               </ul>
             </Accordion>

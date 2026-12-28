@@ -12,7 +12,7 @@ export const INSTAGRAM_LINK = 'https://www.instagram.com/caratsbygrace/';
 /**
  * Builds an official URL-encoded WhatsApp link with brand-standard pre-filled copy.
  * Keeps inventory IDs (Product ID, Item No, Design No, HUID) intact in the background
- * preformatted WhatsApp enquiry message to the atelier owner.
+ * preformatted WhatsApp enquiry message to the showroom owner.
  *
  * @param {Object} options
  * @param {'order'|'exclusive'|'bespoke'|'consultation'|'general'|'wishlist'} [options.type='general']
@@ -117,7 +117,7 @@ export function buildWhatsAppUrl(options = {}) {
     if (productUrl) lines.push(`Reference Link: ${productUrl}`);
 
     lines.push('');
-    lines.push('I would love to explore customising fine jewellery with your atelier.');
+    lines.push('I would love to explore customising fine jewellery with your showroom.');
     lines.push('');
     lines.push('Thank you!');
     text = lines.join('\n');

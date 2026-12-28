@@ -51,7 +51,7 @@ export default function DiamondSpecsSection() {
             <div className={styles.pedestalOuter}>
               <div className={styles.pedestalInner}>
                 <img
-                  src="/assets/imperial/floral-ring-box.webp"
+                  src="/assets/products/cg-new-pear-floral-studs-1.jpeg"
                   alt="Solitaire grown diamond ring on velvet pedestal"
                   loading="lazy"
                   decoding="async"

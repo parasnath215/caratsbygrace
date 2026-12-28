@@ -25,7 +25,6 @@ import styles from './Footer.module.css';
 const SHOP_LINKS = [
   { label: 'All Jewellery', to: '/collections' },
   { label: 'Rings', to: '/collections/rings' },
-  { label: 'Bangles', to: '/collections/bangles' },
   { label: 'Bracelets', to: '/collections/bracelets' },
   { label: 'Earrings', to: '/collections/earrings' },
   { label: 'Necklaces', to: '/collections/necklaces' },
@@ -91,7 +90,7 @@ export default function Footer() {
   return (
     <footer className={styles.footer} role="contentinfo">
       <div className={styles.container}>
-        {/* Top Row: Logo, tagline, Book private viewing */}
+        {/* Top Row: Logo & tagline */}
         <div className={styles.top}>
           <div className={styles.brandBlock}>
             <Link to="/" className={styles.logoLink} aria-label="Carats by Grace — Home">
@@ -101,14 +100,6 @@ export default function Footer() {
               Certified grown diamond fine jewellery from Mahanagar, Lucknow.
             </p>
           </div>
-          <a
-            href={directWhatsAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.topCta}
-          >
-            Book private viewing
-          </a>
         </div>
 
         {/* Four Columns (Accordions on mobile) */}

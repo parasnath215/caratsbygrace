@@ -448,13 +448,12 @@ export default function PoliciesPage() {
 
               <div className={styles.subBlock}>
                 <h3 className={styles.subHeading}>Refund Policy &amp; Customised Jewellery</h3>
-                <p className={styles.body}>
-                  Refunds, where applicable, will be processed according to the agreed purchase
-                  terms and applicable consumer protection laws. Refund eligibility, deductions and
-                  processing timelines will be communicated to the customer. Custom-made,
-                  personalised or specially commissioned jewellery may be subject to different
-                  exchange and refund conditions, which will be disclosed before order confirmation.
-                </p>
+                <ul className={styles.list}>
+                  <li><strong>7 Days Refund Policy:</strong> Eligible refund requests must be initiated within <strong>7 days</strong> from the purchase or delivery date, in accordance with agreed purchase terms and applicable consumer protection laws.</li>
+                  <li><strong>Online Buyers Pickup Token:</strong> For online buyers requesting a return or refund pickup, a nominal token amount of <strong>₹1,500 – ₹2,000</strong> needs to be paid towards insured pickup arrangements.</li>
+                  <li>Refund eligibility, applicable deductions and processing timelines will be communicated to the customer prior to processing.</li>
+                  <li>Custom-made, personalised or specially commissioned jewellery may be subject to different exchange and refund conditions, which will be disclosed before order confirmation.</li>
+                </ul>
               </div>
 
               <div className={styles.subBlock}>
@@ -475,12 +474,6 @@ export default function PoliciesPage() {
                   <strong>{SHOWROOM_EMAIL}</strong> or <strong>{SHOWROOM_PHONE}</strong>.
                 </p>
               </div>
-            </div>
-
-            <div className={styles.noteLinkRow}>
-              <Link to="/purchase-policy" className={styles.inlineLink}>
-                View detailed Lifetime Exchange &amp; Buyback Schedule →
-              </Link>
             </div>
           </SectionReveal>
 

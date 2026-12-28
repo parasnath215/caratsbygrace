@@ -177,49 +177,9 @@ function Icon({ name, size = 18 }) {
    3. PLACEHOLDER DATA
    In a real build this is fetched from GET /api/wishlist (per logged-in user).
 =========================================================================== */
-const INITIAL_ITEMS = [
-  {
-    id: "r1", name: "The Aurelia Ring", cat: "Rings",
-    spec: "18K Gold · 0.42 ct", inStock: true,
-    img: "/assets/model1/m1_8252_final.webp",
-    hover: "/assets/model1/m1_8253_final.webp",
-  },
-  {
-    id: "r2", name: "Ruby Halo", cat: "Rings",
-    spec: "Rose Gold · Ruby", inStock: true, lowStock: true,
-    img: "/assets/model1/m1_8403_final.webp",
-    hover: "/assets/model1/m1_8425_final.webp",
-  },
-  {
-    id: "e2", name: "Petal Studs", cat: "Earrings",
-    spec: "Rose Gold", inStock: true,
-    img: "/assets/model2/m2_8126.webp",
-    hover: "/assets/model2/m2_8135.webp",
-  },
-  {
-    id: "n3", name: "Étoile Necklace", cat: "Necklaces",
-    spec: "18K · Diamonds", inStock: false,
-    img: "/assets/model1/m1_8247_final.webp",
-    hover: "/assets/model1/m1_8201_final.webp",
-  },
-  {
-    id: "b1", name: "Slip Bracelet", cat: "Bracelets",
-    spec: "18K Gold", inStock: true,
-    img: "/assets/model2/m2_8124.webp",
-    hover: "/assets/model2/m2_8182.webp",
-  },
-];
+const INITIAL_ITEMS = [];
 
-const RECOMMENDED = [
-  { id: "r4", name: "Étoile Band", spec: "18K Gold", img: "/assets/model1/m1_8255_final.webp",
-    hover: "/assets/model1/m1_8256_final.webp" },
-  { id: "n1", name: "Lumen Pendant", spec: "18K · 0.25 ct", img: "/assets/model2/cg_jewellers8471.webp",
-    hover: "/assets/model2/cg_jewellers8620.webp" },
-  { id: "e1", name: "Drop Lumière", spec: "18K · 0.30 ct", img: "/assets/model1/m1_8440_final.webp",
-    hover: "/assets/model1/m1_8441_final.webp" },
-  { id: "r3", name: "Grace Solitaire", spec: "18K · 0.60 ct", img: "/assets/model2/m2_8124.webp",
-    hover: "/assets/model2/m2_8101.webp" },
-];
+const RECOMMENDED = [];
 
 const SORTS = [
   { key: "recent", label: "Recently added" },
@@ -372,7 +332,7 @@ export default function WishlistPage({ onAddToCart, onRemoveFromWishlist }) {
         italicWord="creations"
         subtitle="The grown-diamond designs you return to. Kept safe here until your private viewing or bespoke consultation."
         crumbs={[{ label: 'Private Vault' }]}
-        bgImage="/assets/model2/m2_8124.webp"
+        bgImage="/assets/products/cg-new-quad-link-bangle-1.jpeg"
         rightSlot={
           <Link className="ed-pill-btn" to="/collections">
             Continue Exploring

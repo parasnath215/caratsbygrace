@@ -26,7 +26,7 @@ const RIGHT_STILLS = [
 
 const LEFT_CATEGORIES = [
   { name: 'Rings', slug: 'rings', img: '/assets/categories/cat_rings.webp' },
-  { name: 'Bangles', slug: 'bangles', img: '/assets/categories/cat_bangles.webp' },
+  { name: 'All Jewellery', slug: '', img: '/assets/categories/cat_bangles.webp' },
   { name: 'Bracelets', slug: 'bracelets', img: '/assets/categories/cat_bracelets.webp' },
 ];
 
@@ -294,7 +294,7 @@ export default function AtelierFilmStage({ showCategories = false }) {
   return (
     <section
       className="ed-stage-dark ed-crosshair-frame af-section"
-      aria-label={showCategories ? 'Explore by category' : 'Atelier Campaign Film'}
+      aria-label={showCategories ? 'Explore by category' : 'Showroom Campaign Film'}
     >
       <style>{FILM_CSS}</style>
       <span className="ed-cross-tl" />
@@ -305,7 +305,7 @@ export default function AtelierFilmStage({ showCategories = false }) {
       <div className="af-container">
         <ScrollReveal style={{ textAlign: 'center' }}>
           <span className="ed-eyebrow">
-            {showCategories ? 'EXPLORE BY CATEGORY' : 'ATELIER CAMPAIGN FILM'}
+            {showCategories ? 'EXPLORE BY CATEGORY' : 'SHOWROOM CAMPAIGN FILM'}
           </span>
           <h2 className="ed-mixed-title" style={{ fontSize: 'clamp(2.4rem, 4.8vw, 4rem)' }}>
             Feel the <em>fire</em>

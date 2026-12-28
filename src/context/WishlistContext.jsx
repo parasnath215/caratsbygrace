@@ -2,39 +2,7 @@ import React, { createContext, useContext, useReducer, useMemo, useEffect } from
 
 const WishlistContext = createContext(null);
 
-const INITIAL_WISHLIST = [
-  {
-    id: "r1",
-    name: "The Aurelia Ring",
-    cat: "Rings",
-    spec: "18K Gold · 0.42 ct",
-    price: 64000,
-    inStock: true,
-    img: "/assets/model1/m1_8252_final.webp",
-    hover: "/assets/model1/m1_8253_final.webp",
-  },
-  {
-    id: "r2",
-    name: "Ruby Halo",
-    cat: "Rings",
-    spec: "Rose Gold · Ruby",
-    price: 132000,
-    inStock: true,
-    lowStock: true,
-    img: "/assets/model1/m1_8403_final.webp",
-    hover: "/assets/model1/m1_8425_final.webp",
-  },
-  {
-    id: "e2",
-    name: "Petal Studs",
-    cat: "Earrings",
-    spec: "Rose Gold",
-    price: 32000,
-    inStock: true,
-    img: "/assets/model2/m2_8126.webp",
-    hover: "/assets/model2/m2_8135.webp",
-  },
-];
+const INITIAL_WISHLIST = [];
 
 const STORAGE_KEY = 'cbg_wishlist_items_v1';
 

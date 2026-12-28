@@ -480,9 +480,9 @@ export function buildDiamondBoutique(scene, mats, showcases) {
   root.add(vaultBackPanel);
 
   const leftGalleryArt = [
-    '/assets/model1/m1_8247_final.webp',
-    '/assets/model1/m1_8306_final.webp',
-    '/assets/model1/m1_8440_final.webp',
+    '/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg',
+    '/assets/products/cg-new-emerald-diamond-bracelet-1.jpeg',
+    '/assets/products/cg-new-dome-pave-bangle-1.jpeg',
   ];
   for (let i = 0; i < 3; i++) {
     const nz = -3.0 + i * 3.5;
@@ -508,9 +508,9 @@ export function buildDiamondBoutique(scene, mats, showcases) {
 
   // Right Wall Editorial Portrait Frames (X = +12.7)
   const rightGalleryArt = [
-    '/assets/model2/m2_8090.webp',
-    '/assets/model2/cg_jewellers8471.webp',
-    '/assets/model2/m2_8124.webp',
+    '/assets/products/cg-new-screw-motif-bangle-1.jpeg',
+    '/assets/products/cg-new-quad-link-bangle-1.jpeg',
+    '/assets/products/cg-new-pear-floral-studs-1.jpeg',
   ];
   for (let i = 0; i < 3; i++) {
     const nz = -3.0 + i * 3.5;

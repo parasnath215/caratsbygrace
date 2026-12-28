@@ -195,7 +195,7 @@ const ACCOUNT_CSS = `
 `;
 
 export default function AccountPage() {
-  useDocumentTitle('My Atelier Account');
+  useDocumentTitle('My Showroom Account');
   const [activeTab, setActiveTab] = useState('orders');
   const { items: wishlistItems } = useWishlist();
   const savedViewings = React.useMemo(() => {
@@ -211,12 +211,12 @@ export default function AccountPage() {
       <style>{ACCOUNT_CSS}</style>
 
       <AtelierPageHero
-        eyebrow="CLIENT ATELIER PORTAL"
-        title="YOUR ATELIER"
+        eyebrow="CLIENT SHOWROOM PORTAL"
+        title="YOUR SHOWROOM"
         italicWord="concierge"
         subtitle="Manage your bespoke diamond commissions, private viewing passes, and saved vault."
         crumbs={[{ label: 'Client Portal' }]}
-        bgImage="/assets/model1/m1_8252_final.webp"
+        bgImage="/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg"
         rightSlot={
           <Link to="/wishlist" className="ed-pill-btn">
             Saved Vault ({wishlistItems.length})
@@ -287,11 +287,11 @@ export default function AccountPage() {
                           Placed on 10 Nov 2026
                         </span>
                       </div>
-                      <span className="ac-status-badge">In Atelier Crafting</span>
+                      <span className="ac-status-badge">In Showroom Crafting</span>
                     </div>
                     <div style={{ display: 'flex', gap: 18, alignItems: 'center' }}>
                       <img
-                        src="/assets/model1/m1_8252_final.webp"
+                        src="/assets/products/cg-new-emerald-diamond-bracelet-1.jpeg"
                         alt="The Aurelia Ring"
                         style={{ width: 68, height: 80, objectFit: 'cover', borderRadius: 2 }}
                       />
@@ -302,12 +302,12 @@ export default function AccountPage() {
                         <p style={{ color: 'var(--muted)', fontSize: '0.8rem', margin: '0 0 6px' }}>
                           18K Yellow Gold · 0.42 ct VVS Diamond · Size 12
                         </p>
-                        <span style={{ fontSize: '0.85rem', color: '#9E7B35', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>Atelier Commission</span>
+                        <span style={{ fontSize: '0.85rem', color: '#9E7B35', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>Showroom Commission</span>
                       </div>
                     </div>
                     <div style={{ borderTop: '1px solid var(--line)', paddingTop: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>
-                        Private Atelier Salon Consultation & Bespoke Handover
+                        Private Showroom Showroom Consultation & Bespoke Handover
                       </span>
                       <a
                         href="https://wa.me/919120530531?text=Hello%20Carats%20by%20Grace%2C%20inquiring%20about%20Order%20%23CG-9842"
@@ -366,7 +366,7 @@ export default function AccountPage() {
             {activeTab === 'addresses' && (
               <div>
                 <h2 style={{ fontFamily: 'var(--serif)', fontSize: '1.6rem', marginTop: 0, marginBottom: 8 }}>
-                  Salon & Client Liaison Preferences
+                  Showroom & Client Liaison Preferences
                 </h2>
                 <p style={{ color: 'var(--muted)', fontSize: '0.88rem', marginBottom: 24 }}>
                   Your preferred appointment locations and personal concierge liaison contact details for private viewings.
@@ -389,7 +389,7 @@ export default function AccountPage() {
             {activeTab === 'care' && (
               <div>
                 <h2 style={{ fontFamily: 'var(--serif)', fontSize: '1.6rem', marginTop: 0, marginBottom: 8 }}>
-                  Certificates & Lifetime Atelier Care
+                  Certificates & Lifetime Showroom Care
                 </h2>
                 <p style={{ color: 'var(--muted)', fontSize: '0.88rem', marginBottom: 20 }}>
                   Every Carats by Grace creation is accompanied by independent gemmological laboratory authentication (GIA/IGI) and BIS Hallmark stamping.
@@ -397,7 +397,7 @@ export default function AccountPage() {
                 <ul style={{ color: 'var(--muted)', fontSize: '0.88rem', lineHeight: 1.8, paddingLeft: 20, margin: '0 0 24px' }}>
                   <li>Complimentary lifetime ultrasonic cleaning and prong security inspection.</li>
                   <li>Annual complimentary re-polishing and rhodium refreshment for all 18K white gold pieces.</li>
-                  <li>Insured door-to-door transit for atelier maintenance services across India.</li>
+                  <li>Insured door-to-door transit for showroom maintenance services across India.</li>
                 </ul>
               </div>
             )}

@@ -33,7 +33,6 @@ const ONE_OF_ONE_IDS = ['cg-new-dome-pave-bangle', 'cg-new-emerald-diamond-brace
 const FILTER_TABS = [
   { key: 'all', label: 'All' },
   { key: 'rings', label: 'Rings' },
-  { key: 'bangles', label: 'Bangles' },
   { key: 'bracelets', label: 'Bracelets' },
   { key: 'earrings', label: 'Earrings' },
 ];
@@ -418,12 +417,15 @@ function ArrivalGalleryCard({ product }) {
   const currentSrc = images[angleIdx] || images[0];
 
   useEffect(() => {
-    if (!hovered || images.length <= 1) return undefined;
-    setAngleIdx((prev) => (prev + 1) % images.length);
-    if (images.length <= 2) return undefined;
+    if (images.length <= 1) return undefined;
+    if (hovered) {
+      setAngleIdx((prev) => (prev + 1) % images.length);
+      if (images.length <= 2) return undefined;
+    }
+    if (images.length <= 2 && !hovered) return undefined;
     const id = window.setInterval(() => {
       setAngleIdx((prev) => (prev + 1) % images.length);
-    }, 1400);
+    }, hovered ? 1400 : 2200);
     return () => window.clearInterval(id);
   }, [hovered, images.length]);
 
@@ -1053,14 +1055,6 @@ export default function HomePage() {
               </SectionReveal>
 
               <SectionReveal delay={180} direction="up" distance={16} className={styles.splitActions}>
-                <a
-                  href={buildWhatsAppUrl({ type: 'consultation' })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.btnPrimary}
-                >
-                  Book private viewing
-                </a>
                 <a
                   href={GOOGLE_MAPS_LINK}
                   target="_blank"

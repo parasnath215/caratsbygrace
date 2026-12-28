@@ -265,7 +265,7 @@ export default function CraftsmanshipPage() {
       <style>{CRAFT_CSS}</style>
 
       <AtelierPageHero
-        eyebrow="ATELIER STANDARDS · BIS 750 & IGI"
+        eyebrow="SHOWROOM STANDARDS · BIS 750 & IGI"
         title="CONSIDERED AT EVERY"
         italicWord="facet"
         subtitle="Fine jewellery engineered with architectural balance, handcrafted in solid 18KT hallmarked gold, and set under 20x magnification."
@@ -296,7 +296,7 @@ export default function CraftsmanshipPage() {
                 By blending cutting-edge optical modeling with age-old bench goldsmithing techniques, our master artisans ensure that every piece is structurally sound, brilliantly refractive, and durable enough to wear without hesitation.
               </p>
               <p>
-                Every jewel created in our atelier carries an authentic BIS 750 hallmark stamp for gold purity and is set with IGI-certified lab-grown diamonds offering conscious brilliance and identical physical fire.
+                Every jewel created in our showroom carries an authentic BIS 750 hallmark stamp for gold purity and is set with IGI-certified lab-grown diamonds offering conscious brilliance and identical physical fire.
               </p>
             </SectionReveal>
           </div>
@@ -351,7 +351,7 @@ export default function CraftsmanshipPage() {
       <section className="cr-cta">
         <SectionReveal direction="up" distance={30} className="cr-wrap">
           <span className="cr-eyebrow" style={{ color: 'var(--gold, #C6A15B)' }}>Experience The Artistry</span>
-          <h2 className="cr-display">Visit Our Lucknow Salon</h2>
+          <h2 className="cr-display">Visit Our Lucknow Showroom</h2>
           <p>
             Feel the weight, see the brilliance, and discuss bespoke diamond creations with our master gemologists in Mahanagar, Lucknow.
           </p>

@@ -387,7 +387,7 @@ export default function ProductQuickViewModal({ product, isOpen, onClose }) {
               <p className="pq-desc">
                 {product.description ||
                   product.specs ||
-                  'Crafted with hand-selected VVS clarity lab-grown diamonds in our Mahanagar atelier.'}
+                  'Crafted with hand-selected VVS clarity lab-grown diamonds in our Mahanagar showroom.'}
               </p>
 
               {/* Diamond Specs Matrix — 7 Clean Specifications */}

@@ -198,24 +198,8 @@ const COLLECTIONS = [
 ];
 
 const BASE_SEARCH_ITEMS = [
-  { id: "r1", name: "The Aurelia Ring", cat: "Rings", metal: "Yellow Gold", spec: "18KT Yellow Gold", img: "/assets/model1/m1_8252_final.webp" },
-  { id: "r2", name: "Ruby Halo", cat: "Rings", metal: "Rose Gold", spec: "18KT Rose Gold", img: "/assets/model1/m1_8403_final.webp" },
-  { id: "r3", name: "Grace Solitaire", cat: "Rings", metal: "White Gold", spec: "18KT White Gold", img: "/assets/model2/m2_8124.webp" },
-  { id: "r4", name: "Étoile Band", cat: "Rings", metal: "Yellow Gold", spec: "18KT Yellow Gold", img: "/assets/model1/m1_8255_final.webp" },
-  { id: "e1", name: "Drop Lumière", cat: "Earrings", metal: "Yellow Gold", spec: "18KT Yellow Gold", img: "/assets/model1/m1_8440_final.webp" },
-  { id: "e2", name: "Petal Studs", cat: "Earrings", metal: "Rose Gold", spec: "18KT Rose Gold", img: "/assets/model2/m2_8126.webp" },
-  { id: "e3", name: "Nightfall Hoops", cat: "Earrings", metal: "White Gold", spec: "18KT White Gold", img: "/assets/model1/m1_8306_final.webp" },
-  { id: "e4", name: "Dewdrop Mini", cat: "Earrings", metal: "Yellow Gold", spec: "18KT Yellow Gold", img: "/assets/model2/cg_jewellers8612.webp" },
-  { id: "n1", name: "Lumen Pendant", cat: "Necklaces", metal: "Yellow Gold", spec: "18KT Yellow Gold", img: "/assets/model2/cg_jewellers8471.webp" },
-  { id: "n2", name: "Sculpt Chain", cat: "Necklaces", metal: "Rose Gold", spec: "18KT Rose Gold", img: "/assets/model2/m2_8090.webp" },
-  { id: "n3", name: "Étoile Necklace", cat: "Necklaces", metal: "White Gold", spec: "18KT White Gold", img: "/assets/model1/m1_8247_final.webp" },
-  { id: "n4", name: "Grace Lariat", cat: "Necklaces", metal: "Yellow Gold", spec: "18KT Yellow Gold", img: "/assets/model1/m1_8444_final.webp" },
-  { id: "b1", name: "Slip Bracelet", cat: "Bracelets", metal: "Yellow Gold", spec: "18KT Yellow Gold", img: "/assets/model2/m2_8124.webp" },
-  { id: "b2", name: "Halo Bangle", cat: "Bangles", metal: "Rose Gold", spec: "18KT Rose Gold", img: "/assets/model1/m1_8247_final.webp" },
   { id: "p1", name: "Sol Pendant", cat: "Pendants", metal: "Yellow Gold", spec: "18KT Yellow Gold", img: "/assets/categories/cat_pendants.webp" },
   { id: "p2", name: "Teardrop Pendant", cat: "Pendants", metal: "White Gold", spec: "18KT White Gold", img: "/assets/model2/cg_jewellers8619.webp" },
-  { id: "r5", name: "Vow Ring", cat: "Rings", metal: "Platinum", spec: "Platinum", img: "/assets/model1/m1_8245_final.webp" },
-  { id: "e5", name: "Cascade Drops", cat: "Earrings", metal: "Yellow Gold", spec: "18KT Yellow Gold", img: "/assets/model1/m1_8443_final.webp" },
 ];
 
 const getSearchProducts = () => {

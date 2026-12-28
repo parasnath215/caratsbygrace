@@ -241,7 +241,7 @@ export default function ExclusiveSwipableSection() {
                     aria-label="View all creations in the Exclusive Collection"
                   >
                     <div className={styles.viewAllInner}>
-                      <span className={styles.viewAllEyebrow}>Atelier Archive</span>
+                      <span className={styles.viewAllEyebrow}>Showroom Archive</span>
                       <h3 className={styles.viewAllTitle}>
                         The Complete Exclusive Collection
                       </h3>

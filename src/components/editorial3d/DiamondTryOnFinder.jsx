@@ -327,11 +327,11 @@ export default function DiamondTryOnFinder() {
                 </p>
               </div>
               <Link
-                to="/atelier"
+                to="/collections"
                 className="ed-pill-btn"
                 style={{ height: 36, padding: '0 14px', fontSize: '0.68rem', background: '#FAF6F1', color: '#17120F' }}
               >
-                See it in 3D →
+                View Collections →
               </Link>
             </div>
 
@@ -412,7 +412,7 @@ export default function DiamondTryOnFinder() {
                   )}
                   <div style={{ minWidth: 0 }}>
                     <div style={{ fontSize: '0.62rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: '#E0C88F' }}>
-                      Closest Atelier Match
+                      Closest Showroom Match
                     </div>
                     <div
                       style={{

@@ -264,7 +264,7 @@ export default function DiamondSwatchBar() {
                     </div>
                   </div>
                   <div className="sb-metric-row">
-                    <label>Atelier Rarity</label>
+                    <label>Showroom Rarity</label>
                     <div className="sb-metric-track">
                       <div
                         className="sb-metric-fill"
@@ -283,7 +283,7 @@ export default function DiamondSwatchBar() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <Link
                       to={`/atelier?piece=${prod.id}`}
-                      title="Inspect in 3D Atelier"
+                      title="Inspect in 3D Showroom"
                       style={{
                         fontSize: '0.68rem',
                         letterSpacing: '0.14em',

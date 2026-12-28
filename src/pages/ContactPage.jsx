@@ -17,7 +17,7 @@ import SectionReveal from '../components/ui/SectionReveal';
 import styles from './ContactPage.module.css';
 
 export default function ContactPage() {
-  useDocumentTitle('Showroom Experience & Atelier Consultation · Lucknow');
+  useDocumentTitle('Showroom Experience & Showroom Consultation · Lucknow');
   const [ticketOpen, setTicketOpen] = useState(false);
   const [bookingPrefs, setBookingPrefs] = useState(() => {
     const d = new Date();
@@ -36,7 +36,7 @@ export default function ContactPage() {
         italicWord="brilliance"
         subtitle="Step into an intimate private showroom setting for curated one-on-one viewing, IGI loupe inspection, and bespoke consultations."
         crumbs={[{ label: 'Showroom' }]}
-        bgImage="/assets/model2/cg_jewellers8593.webp"
+        bgImage="/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg"
         rightSlot={
           <button
             type="button"
@@ -55,14 +55,14 @@ export default function ContactPage() {
           <div className={styles.grid}>
             <SectionReveal direction="right" distance={44} scaleFrom={1.04} duration={1.0} className={styles.visualFrame}>
               <img
-                src="/assets/model2/cg_jewellers8593.webp"
-                alt="Carats by Grace Atelier Boutique Interior in Mahanagar, Lucknow"
+                src="/assets/products/cg-new-emerald-diamond-bracelet-1.jpeg"
+                alt="Carats by Grace Showroom Boutique Interior in Mahanagar, Lucknow"
                 loading="lazy"
               />
             </SectionReveal>
 
             <SectionReveal direction="left" distance={44} delay={120} className={styles.infoCard}>
-              <h2>The Flagship Salon</h2>
+              <h2>The Flagship Showroom</h2>
 
               <div className={styles.infoItem}>
                 <MapPin className={styles.infoIcon} size={22} />

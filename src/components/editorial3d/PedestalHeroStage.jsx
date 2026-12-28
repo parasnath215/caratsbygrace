@@ -25,7 +25,7 @@ const HERO_CSS = `
   padding: clamp(28px, 4vw, 48px) 0 clamp(32px, 4.5vw, 52px);
 }
 
-/* Two glowing vertical atelier lightboxes (matching 01-sale-hero.png) */
+/* Two glowing vertical showroom lightboxes (matching 01-sale-hero.png) */
 .ph-lightbox {
   position: absolute;
   top: 22%;
@@ -367,7 +367,7 @@ export default function PedestalHeroStage() {
       {/* Top Headline */}
       <div className="ph-top-copy">
         <span className="ed-eyebrow" style={{ justifyContent: 'center' }}>
-          CARATS BY GRACE · MAHANAGAR ATELIER
+          CARATS BY GRACE · MAHANAGAR SHOWROOM
         </span>
         <h1 className="ph-headline">
           YOUR GROWN <em>diamond</em> DESTINATION.
@@ -438,13 +438,9 @@ export default function PedestalHeroStage() {
           </div>
 
           <div className="ph-ctas">
-            <Link to="/atelier" className="ed-pill-btn ed-pill-btn-gold">
-              <Sparkles size={15} />
-              Step Inside 3D Atelier
+            <Link to="/collections" className="ed-pill-btn ed-pill-btn-gold">
+              View Collections
               <ArrowRight size={15} />
-            </Link>
-            <Link to="/collections" className="ed-pill-btn">
-              Explore Collections
             </Link>
             <a
               href={buildWhatsAppUrl({ type: 'order', product: activePiece })}

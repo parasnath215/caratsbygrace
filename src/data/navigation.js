@@ -97,7 +97,7 @@ export const navLinks = [
       { label: 'Sikh Wedding',   slug: 'bridal/sikh' },
       { label: 'South Indian',   slug: 'bridal/south-indian' },
     ],
-    editorialImage: { src: '/assets/model2/m2_8463.webp', alt: 'Bridal jewellery editorial' },
+    editorialImage: { src: '/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg', alt: 'Bridal jewellery editorial' },
   },
   {
     label: 'Gifting',
@@ -125,13 +125,13 @@ export const navLinks = [
       { label: 'Coloured Gemstones', slug: 'high-jewellery/gemstones' },
       { label: 'Platinum',           slug: 'high-jewellery/platinum' },
       { label: 'One-of-a-Kind',      slug: 'high-jewellery/one-of-a-kind' },
-      { label: 'Atelier Bespoke',    slug: 'high-jewellery/bespoke' },
+      { label: 'Showroom Bespoke',    slug: 'high-jewellery/bespoke' },
     ],
     byOccasion: [
       { label: 'Black Tie',  slug: 'high-jewellery/black-tie' },
       { label: 'Investment', slug: 'high-jewellery/investment' },
       { label: 'Heirloom',   slug: 'high-jewellery/heirloom' },
     ],
-    editorialImage: { src: '/assets/model1/m1_8306_final.webp', alt: 'High jewellery editorial' },
+    editorialImage: { src: '/assets/products/cg-new-emerald-diamond-bracelet-1.jpeg', alt: 'High jewellery editorial' },
   },
 ];

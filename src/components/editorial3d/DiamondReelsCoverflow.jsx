@@ -29,13 +29,13 @@ const ATELIER_REELS = [
     videoSrc: '/video/reel-carats-original.mp4',
     poster: '/video/reel-carats-original-poster.jpg',
     productSlug: 'the-sovereign-2-04-ct-marquise-diamond-twisted-solitaire-ring-24p009432',
-    blurb: 'Live studio reveal from our Mahanagar, Lucknow atelier featuring signature grown diamond solitaires.',
+    blurb: 'Live studio reveal from our Mahanagar, Lucknow showroom featuring signature grown diamond solitaires.',
   },
   {
     id: 'reel-02',
     num: 'REEL 02',
     duration: '0:18',
-    tag: 'ATELIER BENCH',
+    tag: 'SHOWROOM BENCH',
     title: 'Setting a 2.04 ct Marquise',
     sub: '18KT Rose Gold',
     videoSrc: '/video/reel-1.mp4',
@@ -349,7 +349,7 @@ export default function DiamondReelsCoverflow() {
       <div className="ed-wrap">
         <div className="ed-section-head">
           <div>
-            <span className="ed-eyebrow">ATELIER REELS — FIVE FILMS</span>
+            <span className="ed-eyebrow">SHOWROOM REELS — FIVE FILMS</span>
             <h2 className="ed-mixed-title">
               ON THE <em>hand</em>
             </h2>
@@ -546,7 +546,7 @@ export default function DiamondReelsCoverflow() {
                   <a
                     href={buildWhatsAppUrl({
                       type: 'general',
-                      customMessage: `Hello Carats by Grace! I saw "${activeViewer.title}" in your Atelier Reels and would love details.`,
+                      customMessage: `Hello Carats by Grace! I saw "${activeViewer.title}" in your Showroom Reels and would love details.`,
                     })}
                     target="_blank"
                     rel="noopener noreferrer"
