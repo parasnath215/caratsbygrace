@@ -944,8 +944,8 @@ export default function HomePage() {
                 ))}
               </div>
               <SectionReveal delay={250} direction="up" distance={16} style={{ paddingTop: 16 }}>
-                <Link to="/exclusive-designs" className={styles.btnPrimaryLight}>
-                  View the archive
+                <Link to="/exclusive-collection" className={styles.btnPrimaryLight}>
+                  Explore Exclusive Collection
                 </Link>
               </SectionReveal>
             </div>

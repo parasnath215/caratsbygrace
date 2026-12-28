@@ -1,8 +1,8 @@
 // src/pages/ContactPage.jsx
 // Carats by Grace — Showroom Experience, Location & Consultation Booking
 
-import React, { useMemo, useState } from 'react';
-import { MapPin, Phone, Clock, MessageCircle, ExternalLink, Calendar, Sparkles } from 'lucide-react';
+import React from 'react';
+import { MapPin, Phone, Clock, MessageCircle, ExternalLink } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import {
   SHOWROOM_ADDRESS,
@@ -11,20 +11,11 @@ import {
   buildWhatsAppUrl,
 } from '../utils/whatsapp';
 import AtelierPageHero from '../components/editorial3d/AtelierPageHero';
-import PrivateViewingTicket from '../components/atelier3d/PrivateViewingTicket';
-import { buildShowcasesFromCatalog } from '../atelier3d/sceneLayout';
 import SectionReveal from '../components/ui/SectionReveal';
 import styles from './ContactPage.module.css';
 
 export default function ContactPage() {
   useDocumentTitle('Showroom Experience & Showroom Consultation · Lucknow');
-  const [ticketOpen, setTicketOpen] = useState(false);
-  const [bookingPrefs, setBookingPrefs] = useState(() => {
-    const d = new Date();
-    d.setDate(d.getDate() + 1);
-    return { date: d.toISOString().split('T')[0], time: '17:30', guests: 2 };
-  });
-  const showcases = useMemo(() => buildShowcasesFromCatalog(), []);
 
   const consultationUrl = buildWhatsAppUrl({ type: 'consultation' });
 
@@ -37,16 +28,6 @@ export default function ContactPage() {
         subtitle="Step into an intimate private showroom setting for curated one-on-one viewing, IGI loupe inspection, and bespoke consultations."
         crumbs={[{ label: 'Showroom' }]}
         bgImage="/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg"
-        rightSlot={
-          <button
-            type="button"
-            className="ed-pill-btn"
-            onClick={() => setTicketOpen(true)}
-          >
-            <Calendar size={14} color="#E0C88F" />
-            Reserve Viewing Ticket
-          </button>
-        }
       />
 
       {/* ── Showroom Details ── */}
@@ -101,16 +82,6 @@ export default function ContactPage() {
               </div>
 
               <div className={styles.actionRow}>
-                <button
-                  type="button"
-                  onClick={() => setTicketOpen(true)}
-                  className={styles.btnPrimary}
-                  style={{ border: 'none', cursor: 'pointer' }}
-                >
-                  <Sparkles size={16} />
-                  RESERVE PRIVATE VIEWING TICKET
-                </button>
-
                 <a
                   href={GOOGLE_MAPS_LINK}
                   target="_blank"
@@ -149,14 +120,6 @@ export default function ContactPage() {
           </SectionReveal>
         </div>
       </section>
-
-      <PrivateViewingTicket
-        open={ticketOpen}
-        showcase={showcases[0]}
-        bookingPrefs={bookingPrefs}
-        onUpdatePrefs={setBookingPrefs}
-        onClose={() => setTicketOpen(false)}
-      />
     </main>
   );
 }

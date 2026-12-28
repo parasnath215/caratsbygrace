@@ -351,9 +351,8 @@ export default function Atelier3DShowcaseSection() {
               }}
             >
               Stroll freely through five bespoke diamond showrooms, switch lighting from
-              Daylight to Golden Hour and Gala Night, inspect 20 curated IGI-certified
-              and 1-of-1 creations inside glass vitrines, and reserve a private
-              loupe-viewing ticket in one click.
+              Daylight to Golden Hour and Gala Night, and inspect 20 curated IGI-certified
+              and 1-of-1 creations inside glass vitrines.
             </p>
 
             <div className="cbg-3d-zones-list">

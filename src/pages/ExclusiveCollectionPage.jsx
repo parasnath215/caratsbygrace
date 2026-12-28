@@ -259,11 +259,6 @@ export default function ExclusiveCollectionPage() {
                   <MessageCircle size={17} />
                   <span>ENQUIRE PRIVATELY ON WHATSAPP</span>
                 </a>
-
-                <Link to="/contact" className={styles.enquireVisitBtn}>
-                  <span>BOOK AN SHOWROOM VISIT</span>
-                  <ArrowRight size={15} />
-                </Link>
               </div>
             </div>
           </SectionReveal>

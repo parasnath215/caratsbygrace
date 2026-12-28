@@ -5,8 +5,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
-  ArrowRight,
-  Calendar,
   Camera,
   ChevronLeft,
   ChevronRight,
@@ -29,14 +27,7 @@ import {
   buildShowcasesFromCatalog,
 } from '../atelier3d/sceneLayout';
 import { AtelierEngine } from '../atelier3d/AtelierEngine';
-import PrivateViewingTicket from '../components/atelier3d/PrivateViewingTicket';
 import './VirtualAtelierPage.css';
-
-function getTomorrowIso() {
-  const d = new Date();
-  d.setDate(d.getDate() + 1);
-  return d.toISOString().split('T')[0];
-}
 
 // Gentle synthesized ambient luxury harmonic pad using Web Audio API
 function createAmbientAudio() {
@@ -86,7 +77,6 @@ export default function VirtualAtelierPage() {
   const [floorPlanOpen, setFloorPlanOpen] = useState(false);
   const [viewsOpen, setViewsOpen] = useState(false);
   const [audioOn, setAudioOn] = useState(false);
-  const [ticketOpen, setTicketOpen] = useState(false);
   const [snapshotNotice, setSnapshotNotice] = useState(false);
 
   const [hovered, setHovered] = useState(null); // { showcase, x, y }
@@ -97,12 +87,6 @@ export default function VirtualAtelierPage() {
   useEffect(() => {
     setSelectedAngleIdx(0);
   }, [selectedShowcase?.slotId]);
-
-  const [bookingPrefs, setBookingPrefs] = useState({
-    date: getTomorrowIso(),
-    time: '17:30',
-    guests: 2,
-  });
 
   // Boot Three.js AtelierEngine once
   useEffect(() => {
@@ -289,23 +273,6 @@ export default function VirtualAtelierPage() {
         <div className="cbg-hud-right">
           <button
             type="button"
-            className="cbg-pill"
-            onClick={() => {
-              if (!selectedShowcase && showcases[0]) {
-                setSelectedShowcase(showcases[0]);
-              }
-              setTicketOpen(true);
-            }}
-            title="Private Viewing Details"
-          >
-            <Calendar size={14} color="#E0C88F" />
-            <span>
-              {bookingPrefs.date} · {bookingPrefs.time} · {bookingPrefs.guests} guests
-            </span>
-          </button>
-
-          <button
-            type="button"
             className={`cbg-pill ${floorPlanOpen ? 'active' : ''}`}
             onClick={handleToggleFloorPlan}
           >
@@ -417,7 +384,7 @@ export default function VirtualAtelierPage() {
       )}
 
       {/* Hover Tooltip on Vitrines */}
-      {hovered && !ticketOpen && (
+      {hovered && (
         <div
           className="cbg-hover-tooltip"
           style={{
@@ -442,7 +409,7 @@ export default function VirtualAtelierPage() {
           <div className="cbg-tooltip-meta">
             {hovered.showcase.product.caratWeight} · {hovered.showcase.product.metal}
           </div>
-          <div className="cbg-tooltip-foot">Click vitrine to inspect & reserve viewing</div>
+          <div className="cbg-tooltip-foot">Click vitrine to inspect</div>
         </div>
       )}
 
@@ -524,15 +491,6 @@ export default function VirtualAtelierPage() {
 
             <button type="button" className="cbg-bar-btn-ghost" onClick={handleStepBack}>
               Step back
-            </button>
-
-            <button
-              type="button"
-              className="cbg-bar-btn-gold"
-              onClick={() => setTicketOpen(true)}
-            >
-              <span>Book viewing</span>
-              <ArrowRight size={15} />
             </button>
           </div>
 
@@ -645,15 +603,6 @@ export default function VirtualAtelierPage() {
           )}
         </>
       )}
-
-      {/* Two-Column Perforated Private Viewing Reservation Ticket */}
-      <PrivateViewingTicket
-        open={ticketOpen}
-        showcase={selectedShowcase || showcases[0]}
-        bookingPrefs={bookingPrefs}
-        onUpdatePrefs={setBookingPrefs}
-        onClose={() => setTicketOpen(false)}
-      />
     </div>
   );
 }

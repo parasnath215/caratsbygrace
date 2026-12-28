@@ -806,9 +806,9 @@ export default function ProductPage() {
             </button>
 
             <div className="pd-secondary-row">
-              <Link to="/contact" className="pd-btn-visit">
-                <Calendar size={16} />
-                <span>Book Showroom Visit</span>
+              <Link to="/collections" className="pd-btn-visit">
+                <Sparkles size={16} />
+                <span>Explore Jewellery Collection</span>
               </Link>
 
               <button

@@ -470,9 +470,9 @@ export default function MiraScrollHero() {
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <Link
-                    to="/exclusive-designs"
+                    to="/exclusive-collection"
                     className="msh-card-arrow"
-                    aria-label="View one-of-one designs"
+                    aria-label="Explore Exclusive Collection"
                   >
                     <ArrowUpRight size={17} />
                   </Link>

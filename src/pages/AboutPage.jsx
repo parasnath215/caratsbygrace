@@ -127,14 +127,14 @@ export default function AboutPage() {
             <SectionReveal direction="left" distance={44} scaleFrom={1.04} delay={120} duration={1.0} className={styles.heroVisual}>
               <div className={styles.heroVisualFrame}>
                 <img
-                  src="/assets/model1/m1_8424_final.jpg"
-                  alt="Carats by Grace Fine Jewellery Editorial"
+                  src="/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg"
+                  alt="Carats by Grace Fine Jewellery"
                   loading="eager"
                 />
               </div>
               <div className={styles.heroFloatingBadge}>
                 <span>Fine Jewellery Showroom</span>
-                <strong>Redefining Modern Diamond Elegance</strong>
+                <strong>When traditional meets modern</strong>
               </div>
             </SectionReveal>
           </div>

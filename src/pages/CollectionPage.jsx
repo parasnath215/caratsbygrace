@@ -798,7 +798,7 @@ export default function CollectionPage() {
         subtitle={
           searchQuery
             ? `Pieces matching your search — ${total} certified creations found.`
-            : "Everyday fine and once-in-a-lifetime silhouettes crafted in hallmarked 18KT gold and Type IIa VVS grown diamonds."
+            : ''
         }
         crumbs={[
           { label: 'Collections', to: '/collections' },

@@ -268,7 +268,6 @@ export default function CraftsmanshipPage() {
         eyebrow="SHOWROOM STANDARDS · BIS 750 & IGI"
         title="CONSIDERED AT EVERY"
         italicWord="facet"
-        subtitle="Fine jewellery engineered with architectural balance, handcrafted in solid 18KT hallmarked gold, and set under 20x magnification."
         crumbs={[{ label: 'Craftsmanship' }]}
         bgImage={EDITORIAL_ASSETS.craft}
         atelierZone="rotunda"

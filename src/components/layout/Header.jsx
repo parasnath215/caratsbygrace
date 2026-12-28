@@ -34,7 +34,6 @@ const MEGA_DATA = {
     { name: 'Pendants', href: '/collections/pendants' },
   ],
   Collections: [
-    { name: 'One-of-One Archive', href: '/exclusive-designs' },
     { name: 'The Empress', href: '/collections/the-empress' },
     { name: 'The Nocturne Edit', href: '/collections/the-nocturne-edit' },
     { name: 'Solitaire Essentials', href: '/collections/solitaire-essentials' },
@@ -180,13 +179,6 @@ export default function Header() {
       </nav>
 
       <div className={styles.drawerFooter}>
-        <Link
-          to="/contact"
-          className={styles.drawerPrimaryBtn}
-          onClick={() => setMobileOpen(false)}
-        >
-          Book a visit
-        </Link>
         <a
           href={directWhatsAppUrl}
           target="_blank"
@@ -344,20 +336,20 @@ export default function Header() {
             ))}
 
             <Link
-              to="/exclusive-designs"
+              to="/exclusive-collection"
               className={styles.megaFeature}
               onClick={() => setMegaOpen(false)}
             >
               <div className={styles.megaFeatureMedia}>
                 <img
                   src="/assets/model1/m1_8424_final.webp"
-                  alt="One-of-one diamond jewellery campaign"
+                  alt="Exclusive Collection diamond jewellery campaign"
                   loading="lazy"
                   width="320"
                   height="400"
                 />
               </div>
-              <span className={styles.megaFeatureLabel}>One-of-One Archive</span>
+              <span className={styles.megaFeatureLabel}>Exclusive Collection</span>
             </Link>
           </div>
         </div>

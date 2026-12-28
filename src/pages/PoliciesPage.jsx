@@ -630,8 +630,8 @@ export default function PoliciesPage() {
                   <MessageCircle size={17} aria-hidden="true" />
                   <span>Message on WhatsApp</span>
                 </a>
-                <Link to="/contact" className={styles.secondaryBtn}>
-                  Book Showroom Visit
+                <Link to="/collections" className={styles.secondaryBtn}>
+                  Explore Jewellery Collection
                 </Link>
               </div>
             </div>

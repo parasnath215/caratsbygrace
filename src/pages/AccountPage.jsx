@@ -356,8 +356,8 @@ export default function AccountPage() {
                   <p style={{ fontSize: '1rem', fontFamily: 'var(--serif)', margin: '0 0 16px' }}>
                     Schedule a private showroom visit for a personal IGI loupe inspection.
                   </p>
-                  <Link to="/contact" className="ac-btn ac-btn--solid">
-                    Book Showroom Visit
+                  <Link to="/collections" className="ac-btn ac-btn--solid">
+                    Explore Jewellery Collection
                   </Link>
                 </div>
               </div>
