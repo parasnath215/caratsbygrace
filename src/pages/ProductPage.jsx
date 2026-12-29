@@ -98,10 +98,9 @@ const PDP_CSS = `
 }
 .pd-thumb {
   position: relative;
-  aspect-ratio: 4/5;
   overflow: hidden;
-  background: var(--blush);
-  border: 1px solid transparent;
+  background: transparent;
+  border: 1px solid var(--line);
   padding: 0;
   cursor: pointer;
   transition: border-color 0.25s ease;
@@ -111,24 +110,25 @@ const PDP_CSS = `
   border-color: var(--burgundy);
 }
 .pd-thumb img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
 }
 
 .pd-stage {
   position: relative;
-  aspect-ratio: 4/5;
+  width: 100%;
   overflow: hidden;
-  background: var(--blush);
+  background: transparent;
+  border: 1px solid var(--line);
   cursor: zoom-in;
   user-select: none;
   border-radius: 3px;
 }
 .pd-stage img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
   transform-origin: center;
 }
@@ -588,13 +588,11 @@ export default function ProductPage() {
                 onClick={() => setActiveImg(i)}
                 aria-label={`View angle ${i + 1}`}
                 type="button"
-                style={(src.includes('cg-new-') || src.includes('drive.google.com')) ? { background: '#FFFFFF', padding: 4 } : undefined}
               >
                 <img
                   src={src}
                   alt={`Angle ${i + 1}`}
                   loading="lazy"
-                  style={(src.includes('cg-new-') || src.includes('drive.google.com')) ? { objectFit: 'contain' } : undefined}
                 />
               </button>
             ))}
@@ -612,14 +610,11 @@ export default function ProductPage() {
               onMouseMove={handleMouseMove}
               role="region"
               aria-label="High resolution photography viewer"
-              style={isStudioPhoto ? { background: '#FFFFFF', border: '1px solid #E9E1D8' } : undefined}
             >
               <img
                 src={images[activeImg] || images[0]}
                 alt={`${product.name} — Fine grown diamond jewellery`}
                 style={{
-                  objectFit: isStudioPhoto ? 'contain' : 'cover',
-                  padding: isStudioPhoto ? 'clamp(16px, 3vw, 36px)' : 0,
                   transform: zoomed ? 'scale(2)' : 'scale(1)',
                   transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
                 }}

@@ -375,44 +375,64 @@ export default function AboutPage() {
         aria-label="Exceptional Diamond Quality and Certification"
       >
         <div className={styles.container}>
-          <SectionReveal direction="up" distance={28} className={styles.qualityHeader}>
-            <span className={styles.sectionEyebrow}>
-              Uncompromising Standards
-            </span>
-            <h2 className={styles.sectionTitle}>
-              BRILLIANCE IN EVERY DETAIL.<br />
-              EXCELLENCE IN EVERY GRADE.
-            </h2>
+          <div className={styles.qualitySplitGrid}>
+            <SectionReveal direction="right" distance={44} className={styles.qualityCertCol}>
+              <div className={styles.qualityCertHeader}>
+                <span className={styles.sectionEyebrow}>Official Recognition</span>
+                <h3 className={styles.qualityCertTitle}>IGI Trusted Jeweller</h3>
+              </div>
+              <div className={styles.qualityCertFrame}>
+                <img
+                  src="/assets/igi-trusted-jeweller.jpg"
+                  alt="IGI Trusted Jeweller Certificate — Carats by Grace (Certificate Number TJ 1380)"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <p className={styles.qualityCertCaption}>
+                Certificate Number: TJ 1380 · Valid 27-10-2026 to 26-09-2027
+              </p>
+            </SectionReveal>
 
-            <p className={styles.bodyLead}>
-              At Carats by Grace, we believe exceptional brilliance begins with
-              exceptional quality.
-            </p>
+            <SectionReveal direction="left" distance={44} delay={120} className={styles.qualityContentCol}>
+              <span className={styles.sectionEyebrow}>
+                Uncompromising Standards
+              </span>
+              <h2 className={styles.sectionTitle}>
+                BRILLIANCE IN EVERY DETAIL.<br />
+                EXCELLENCE IN EVERY GRADE.
+              </h2>
 
-            <p className={styles.bodyText}>
-              Our carefully curated collection features high-quality grown
-              diamonds, including VVS clarity diamonds, celebrated for their
-              exceptional clarity and minimal inclusions.
-            </p>
+              <p className={styles.bodyLead}>
+                At Carats by Grace, we believe exceptional brilliance begins with
+                exceptional quality.
+              </p>
 
-            <p className={styles.bodyText}>
-              VVS (Very Very Slightly Included) diamonds have inclusions that
-              are extremely difficult to detect even under 10x magnification by a
-              trained grader. Their remarkable clarity makes them a
-              distinguished choice for those who appreciate the finer details of
-              diamond quality.
-            </p>
+              <p className={styles.bodyText}>
+                Our carefully curated collection features high-quality grown
+                diamonds, including VVS clarity diamonds, celebrated for their
+                exceptional clarity and minimal inclusions.
+              </p>
 
-            <p className={styles.bodyText}>
-              From the precision of the cut to the purity of clarity, every
-              detail contributes to the beauty and brilliance of a diamond.
-            </p>
+              <p className={styles.bodyText}>
+                VVS (Very Very Slightly Included) diamonds have inclusions that
+                are extremely difficult to detect even under 10x magnification by a
+                trained grader. Their remarkable clarity makes them a
+                distinguished choice for those who appreciate the finer details of
+                diamond quality.
+              </p>
 
-            <p className={styles.bodyLead} style={{ fontWeight: 500 }}>
-              With IGI-certified diamond offerings, we bring greater
-              transparency and confidence to your jewellery experience.
-            </p>
-          </SectionReveal>
+              <p className={styles.bodyText}>
+                From the precision of the cut to the purity of clarity, every
+                detail contributes to the beauty and brilliance of a diamond.
+              </p>
+
+              <p className={styles.bodyLead} style={{ fontWeight: 500 }}>
+                With IGI-certified diamond offerings, we bring greater
+                transparency and confidence to your jewellery experience.
+              </p>
+            </SectionReveal>
+          </div>
 
           {/* Quality Commitment Cards */}
           <div className={styles.qualityGrid}>

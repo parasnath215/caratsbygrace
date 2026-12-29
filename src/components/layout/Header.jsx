@@ -18,6 +18,7 @@ import {
 import styles from './Header.module.css';
 
 const NAV_ITEMS = [
+  { label: 'Home', href: '/' },
   { label: 'Collections', href: '/collections', mega: true },
   { label: 'Craftsmanship', href: '/craftsmanship' },
   { label: 'About', href: '/about' },
@@ -111,6 +112,13 @@ export default function Header() {
       </div>
 
       <nav className={styles.drawerNav} aria-label="Mobile menu">
+        <Link
+          to="/"
+          className={styles.drawerLink}
+          onClick={() => setMobileOpen(false)}
+        >
+          Home
+        </Link>
         <div className={styles.drawerGroup}>
           <button
             type="button"

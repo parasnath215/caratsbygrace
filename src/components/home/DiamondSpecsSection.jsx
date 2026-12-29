@@ -112,25 +112,6 @@ export default function DiamondSpecsSection() {
             </SectionReveal>
           </div>
         </div>
-
-        {/* Standalone Large IGI Trusted Jeweller Certificate */}
-        <SectionReveal direction="up" distance={32} delay={120} className={styles.igiShowcase}>
-          <div className={styles.igiHeader}>
-            <p className={styles.igiEyebrow}>Official Recognition</p>
-            <h3 className={styles.igiTitle}>IGI Trusted Jeweller</h3>
-          </div>
-          <div className={styles.igiFrame}>
-            <img
-              src="/assets/igi-trusted-jeweller.jpg"
-              alt="IGI Trusted Jeweller Certificate — Carats by Grace (Certificate Number TJ 1380)"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <p className={styles.igiCaption}>
-            Certificate Number: TJ 1380 · Valid 27-10-2026 to 26-09-2027
-          </p>
-        </SectionReveal>
       </div>
     </section>
   );
