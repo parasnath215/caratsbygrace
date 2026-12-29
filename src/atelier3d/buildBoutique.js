@@ -66,7 +66,7 @@ function createPlaqueTexture(showcase) {
 
   ctx.fillStyle = '#C6A15B';
   ctx.font = '400 20px "Jost", sans-serif';
-  const metalText = showcase.product.metal || '18KT Gold';
+  const metalText = showcase.product.metal || '14K Gold';
   const angleCount = showcase.product.images?.length || 1;
   const subLabel = angleCount > 1 ? `${metalText}  ·  ${angleCount} angles` : metalText;
   ctx.fillText(subLabel, 28, 138);

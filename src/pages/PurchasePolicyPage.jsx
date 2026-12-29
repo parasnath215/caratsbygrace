@@ -389,7 +389,7 @@ export default function PurchasePolicyPage() {
               <span className="cg-channel-badge">Offline Experience · Mahanagar Showroom</span>
               <h2 className="cg-channel-title">In-Store Showroom Policy</h2>
               <p className="cg-channel-desc">
-                For jewellery purchased or physically exchanged directly at our private boutique showroom in
+                For jewellery purchased or physically exchanged directly at our boutique showroom in
                 Mahanagar, Lucknow. Experience full showroom value and on-the-spot personal appraisal.
               </p>
 
@@ -421,7 +421,7 @@ export default function PurchasePolicyPage() {
 
               <div style={{ marginTop: 24, fontSize: '0.84rem', color: '#7A6F70', display: 'flex', alignItems: 'center', gap: 8 }}>
                 <MapPin size={15} color="var(--gold)" />
-                <span>Private viewings at: {SHOWROOM_ADDRESS}</span>
+                <span>Showroom location: {SHOWROOM_ADDRESS}</span>
               </div>
             </SectionReveal>
           )}

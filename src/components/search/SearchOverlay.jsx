@@ -198,8 +198,8 @@ const COLLECTIONS = [
 ];
 
 const BASE_SEARCH_ITEMS = [
-  { id: "p1", name: "Sol Pendant", cat: "Pendants", metal: "Yellow Gold", spec: "18KT Yellow Gold", img: "/assets/categories/cat_pendants.webp" },
-  { id: "p2", name: "Teardrop Pendant", cat: "Pendants", metal: "White Gold", spec: "18KT White Gold", img: "/assets/model2/cg_jewellers8619.webp" },
+  { id: "p1", name: "Sol Pendant", cat: "Pendants", metal: "Yellow Gold", spec: "14K Yellow Gold", img: "/assets/categories/cat_pendants.webp" },
+  { id: "p2", name: "Teardrop Pendant", cat: "Pendants", metal: "White Gold", spec: "14K White Gold", img: "/assets/model2/cg_jewellers8619.webp" },
 ];
 
 const getSearchProducts = () => {
@@ -208,8 +208,8 @@ const getSearchProducts = () => {
       id: p.id,
       slug: p.slug,
       name: p.name,
-      metal: p.metal || '18KT Gold',
-      spec: p.metal || '18KT Gold',
+      metal: p.metal || '14K Gold',
+      spec: p.metal || '14K Gold',
       cat: p.category ? (p.category.charAt(0).toUpperCase() + p.category.slice(1).toLowerCase()) : 'Fine Jewellery',
       keywords: `${p.name} ${p.itemNo || ''} ${p.designNo || ''} ${p.huid || ''} ${p.metal || ''} ${p.diamondShape || ''} ${p.category || ''} ${p.diamondDetails || ''} ${p.description || ''}`.toLowerCase(),
       img: p.images?.[0] || '',
@@ -378,7 +378,7 @@ export default function SearchOverlay({
           isNecklace ? 'necklaces necklace choker chain pendant lariat bridal' : '',
           isBracelet ? 'bracelets bracelet bangles bangle cuff kada' : '',
           isPendant ? 'pendants pendant necklace chain' : '',
-          (p.metal || '').toLowerCase().includes('gold') ? 'gold yellow rose white 18kt 14kt 18k 14k' : '',
+          (p.metal || '').toLowerCase().includes('gold') ? 'gold yellow rose white 14k' : '',
           'everyday daily fine jewellery grown diamond gifting'
         ].join(' ').toLowerCase().split(/[\s,·\-_/]+/).filter(Boolean);
 

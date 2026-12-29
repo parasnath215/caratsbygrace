@@ -154,7 +154,7 @@ export default function PoliciesPage() {
                 <ul className={styles.list}>
                   <li>Respond to product and jewellery enquiries.</li>
                   <li>Share collection details, pricing and availability.</li>
-                  <li>Schedule showroom appointments.</li>
+                  <li>Assist with showroom visits and inquiries.</li>
                   <li>Provide updates regarding customised jewellery.</li>
                   <li>Improve our website and customer experience.</li>
                   <li>Send promotional communication, where permitted and consented to.</li>

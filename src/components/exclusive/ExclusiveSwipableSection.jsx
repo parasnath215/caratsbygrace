@@ -272,7 +272,7 @@ export default function ExclusiveSwipableSection() {
                   : '/brand/logo-mark-dark.png';
               const displaySpecs =
                 card.specs ||
-                `${card.metalColor || card.metal || '18KT Gold'} · ${card.caratWeight || ''}`;
+                `${card.metalColor || card.metal || '14K Gold'} · ${card.caratWeight || ''}`;
 
               return (
                 <div
@@ -301,8 +301,8 @@ export default function ExclusiveSwipableSection() {
                     <h3 className={styles.cardTitle} title={card.name}>
                       {card.name}
                     </h3>
-                    <span className={styles.cardSpecs} title={card.metal || '18KT Gold'}>
-                      {card.metal || '18KT Gold'}
+                    <span className={styles.cardSpecs} title={card.metal || '14K Gold'}>
+                      {card.metal || '14K Gold'}
                     </span>
 
                     <div className={styles.cardFooter}>

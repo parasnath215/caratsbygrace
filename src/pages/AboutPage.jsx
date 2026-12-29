@@ -370,13 +370,13 @@ export default function AboutPage() {
             </Link>
 
             <a
-              href="https://wa.me/919120530531?text=Hello%20Carats%20by%20Grace%2C%20I%20would%20like%20to%20book%20a%20personal%20bespoke%20consultation."
+              href="https://wa.me/919120530531?text=Hello%20Carats%20by%20Grace%2C%20I%20would%20like%20to%20enquire%20about%20a%20bespoke%20creation."
               target="_blank"
               rel="noopener noreferrer"
               className={styles.btnSecondary}
             >
               <MessageCircle size={18} />
-              BOOK A PERSONAL CONSULTATION
+              ENQUIRE ON WHATSAPP
             </a>
           </SectionReveal>
         </div>

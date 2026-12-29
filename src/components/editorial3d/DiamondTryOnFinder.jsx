@@ -17,9 +17,9 @@ const SKIN_TONES = [
 ];
 
 const METALS = [
-  { id: 'rose', label: '18KT Rose Gold', fill: '#DFAC92', rim: '#A57056', swatch: '#D69F83' },
-  { id: 'yellow', label: '18KT Yellow Gold', fill: '#E8C574', rim: '#AA8435', swatch: '#D9B45C' },
-  { id: 'white', label: '18KT White Gold', fill: '#E5E8EE', rim: '#9BA2AF', swatch: '#DCE1EA' },
+  { id: 'rose', label: '14K Rose Gold', fill: '#DFAC92', rim: '#A57056', swatch: '#D69F83' },
+  { id: 'yellow', label: '14K Yellow Gold', fill: '#E8C574', rim: '#AA8435', swatch: '#D9B45C' },
+  { id: 'white', label: '14K White Gold', fill: '#E5E8EE', rim: '#9BA2AF', swatch: '#DCE1EA' },
 ];
 
 const DIAMOND_CUTS = [

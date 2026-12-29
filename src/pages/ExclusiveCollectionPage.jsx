@@ -197,7 +197,7 @@ export default function ExclusiveCollectionPage() {
                           <span className={styles.nameUnderline} />
                         </span>
                         <span className={styles.piecePrice}>
-                          {piece.metal || '18KT Gold'}
+                          {piece.metal || '14K Gold'}
                         </span>
                       </div>
                     </Link>
@@ -235,7 +235,7 @@ export default function ExclusiveCollectionPage() {
             {/* Content */}
             <div className={styles.enquireCardInner}>
               <span className={styles.enquireEyebrow}>
-                PRIVATE SHOWROOM CONSULTATION
+                BESPOKE SHOWROOM CONSULTATION
               </span>
 
               <h2 className={styles.enquireTitle}>
@@ -257,7 +257,7 @@ export default function ExclusiveCollectionPage() {
                   className={styles.enquireWhatsAppBtn}
                 >
                   <MessageCircle size={17} />
-                  <span>ENQUIRE PRIVATELY ON WHATSAPP</span>
+                  <span>ENQUIRE ON WHATSAPP</span>
                 </a>
               </div>
             </div>

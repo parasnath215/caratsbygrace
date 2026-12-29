@@ -1,6 +1,6 @@
 // src/components/layout/Header.jsx
 // Carats by Grace — Two-Row Sticky Header (Centered Logo Top + Centered Nav Bottom)
-// Desktop: Top row (Centered logo · Search icon + Book a visit right) · Divider · Bottom row (Centered nav)
+// Desktop: Top row (Centered logo · Search icon right) · Divider · Bottom row (Centered nav)
 // Mobile: Menu left · Centered logo · Search icon right · Full-screen drawer
 
 import React, { useState, useEffect } from 'react';
@@ -254,7 +254,7 @@ export default function Header() {
               </Link>
             </div>
 
-            {/* Right Actions: Search icon + Book a visit */}
+            {/* Right Actions: Search icon */}
             <div className={styles.actions}>
               <button
                 type="button"
@@ -264,10 +264,6 @@ export default function Header() {
               >
                 <Search size={20} strokeWidth={1.6} aria-hidden="true" />
               </button>
-
-              <Link to="/contact" className={styles.bookBtn}>
-                Book a visit
-              </Link>
             </div>
           </div>
 

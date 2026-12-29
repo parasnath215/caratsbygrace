@@ -94,7 +94,7 @@ export const INSTAGRAM_GALLERY = [
   { src: "/assets/categories/cat_rings.webp", alt: "Haute joaillerie: Emerald cocktail ring & chandelier earrings" },
   { src: "/assets/categories/cat_earrings.webp", alt: "Private view: Teardrop emerald suite" },
   { src: "/assets/categories/cat_necklaces.webp", alt: "Campaign: Yellow diamond pear pendant & layered suite" },
-  { src: "/assets/categories/cat_bracelets.webp", alt: "Evening edit: Double tennis necklace in 18K white gold" },
+  { src: "/assets/categories/cat_bracelets.webp", alt: "Evening edit: Double tennis necklace in 14K white gold" },
 ];
 
 export const PRODUCT_ASSETS = {

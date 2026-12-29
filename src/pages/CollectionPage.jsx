@@ -530,7 +530,7 @@ function ProductCard({ p, index, onEnquire }) {
         <h3 className="cp-card__name">{p.name}</h3>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
           <span className="cp-card__spec" style={{ color: 'var(--muted)', fontSize: '0.78rem', textTransform: 'capitalize' }}>
-            {p.caratWeight ? `${p.caratWeight} · ` : ''}{p.metal || '18KT Gold'}
+            {p.caratWeight ? `${p.caratWeight} · ` : ''}{p.metal || '14K Gold'}
           </span>
           {p.diamondShape && (
             <span style={{ fontSize: '0.68rem', color: 'var(--burgundy)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
@@ -664,10 +664,10 @@ export default function CollectionPage() {
         slug: p.slug,
         name: p.name,
         cat: catCap,
-        metal: p.metal || '18K Gold',
+        metal: p.metal || '14K Gold',
         occ: p.occ || ['Everyday', 'Gifting', 'Bridal'],
         price: p.price || 85000,
-        spec: p.specs || `${p.metal || '18K Gold'} · ${p.caratWeight || ''}`,
+        spec: p.specs || `${p.metal || '14K Gold'} · ${p.caratWeight || ''}`,
         img: p.images?.[0] || '/assets/categories/cat_necklaces.webp',
         hover: p.images?.[1] || p.images?.[0] || '/assets/categories/cat_bracelets.webp',
         images: p.images || [],
@@ -722,7 +722,7 @@ export default function CollectionPage() {
           isNecklace ? 'necklaces necklace choker chain pendant lariat bridal' : '',
           isBracelet ? 'bracelets bracelet bangles bangle cuff kada' : '',
           isPendant ? 'pendants pendant necklace chain' : '',
-          (p.metal || '').toLowerCase().includes('gold') ? 'gold yellow rose white 18kt 14kt 18k 14k' : '',
+          (p.metal || '').toLowerCase().includes('gold') ? 'gold yellow rose white 14k' : '',
           'everyday daily fine jewellery grown diamond gifting'
         ].join(' ').toLowerCase().split(/[\s,·\-_/]+/).filter(Boolean);
 

@@ -330,7 +330,7 @@ export default function WishlistPage({ onAddToCart, onRemoveFromWishlist }) {
         eyebrow="YOUR PRIVATE VAULT"
         title="SHORTLISTED"
         italicWord="creations"
-        subtitle="The grown-diamond designs you return to. Kept safe here until your private viewing or bespoke consultation."
+        subtitle="The grown-diamond designs you return to. Kept safe here until your showroom visit or WhatsApp enquiry."
         crumbs={[{ label: 'Private Vault' }]}
         bgImage="/assets/products/cg-new-quad-link-bangle-1.jpeg"
         rightSlot={

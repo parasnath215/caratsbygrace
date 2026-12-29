@@ -37,7 +37,7 @@ const ATELIER_REELS = [
     duration: '0:18',
     tag: 'SHOWROOM BENCH',
     title: 'Setting a 2.04 ct Marquise',
-    sub: '18KT Rose Gold',
+    sub: '14K Rose Gold',
     videoSrc: '/video/reel-1.mp4',
     poster: '/assets/model1/m1_8403_final.webp',
     productSlug: 'elysian-1-21-ct-oval-diamond-micro-pave-halo-ring-24p009705',
@@ -53,7 +53,7 @@ const ATELIER_REELS = [
     videoSrc: '/video/reel-2.mp4',
     poster: '/assets/model2/cg_jewellers8471.webp',
     productSlug: 'the-empress-8-22-ct-oval-diamond-riviere-statement-necklace-25p011471',
-    blurb: 'Graduated oval grown diamonds moving like liquid light in 18KT & 9KT white gold.',
+    blurb: 'Graduated oval grown diamonds moving like liquid light in 14K & 9K white gold.',
   },
   {
     id: 'reel-04',

@@ -198,13 +198,6 @@ export default function AccountPage() {
   useDocumentTitle('My Showroom Account');
   const [activeTab, setActiveTab] = useState('orders');
   const { items: wishlistItems } = useWishlist();
-  const savedViewings = React.useMemo(() => {
-    try {
-      return JSON.parse(localStorage.getItem('cbg_atelier_viewings') || '[]');
-    } catch {
-      return [];
-    }
-  }, []);
 
   return (
     <main style={{ background: '#FAF6F1' }}>
@@ -214,7 +207,7 @@ export default function AccountPage() {
         eyebrow="CLIENT SHOWROOM PORTAL"
         title="YOUR SHOWROOM"
         italicWord="concierge"
-        subtitle="Manage your bespoke diamond commissions, private viewing passes, and saved vault."
+        subtitle="Manage your bespoke diamond commissions and saved vault."
         crumbs={[{ label: 'Client Portal' }]}
         bgImage="/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg"
         rightSlot={
@@ -236,15 +229,6 @@ export default function AccountPage() {
               aria-selected={activeTab === 'orders'}
             >
               <span>Orders & Enquiries</span>
-              <span>→</span>
-            </button>
-            <button
-              className={`ac-tab-btn ${activeTab === 'consultations' ? 'is-active' : ''}`}
-              onClick={() => setActiveTab('consultations')}
-              role="tab"
-              aria-selected={activeTab === 'consultations'}
-            >
-              <span>Private Viewings</span>
               <span>→</span>
             </button>
             <button
@@ -300,14 +284,14 @@ export default function AccountPage() {
                           The Aurelia Solitaire Ring
                         </h3>
                         <p style={{ color: 'var(--muted)', fontSize: '0.8rem', margin: '0 0 6px' }}>
-                          18K Yellow Gold · 0.42 ct VVS Diamond · Size 12
+                          14K Yellow Gold · 0.42 ct VVS Diamond · Size 12
                         </p>
                         <span style={{ fontSize: '0.85rem', color: '#9E7B35', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>Showroom Commission</span>
                       </div>
                     </div>
                     <div style={{ borderTop: '1px solid var(--line)', paddingTop: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <span style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>
-                        Private Showroom Showroom Consultation & Bespoke Handover
+                        Showroom Consultation & Bespoke Handover
                       </span>
                       <a
                         href="https://wa.me/919120530531?text=Hello%20Carats%20by%20Grace%2C%20inquiring%20about%20Order%20%23CG-9842"
@@ -324,52 +308,13 @@ export default function AccountPage() {
               </div>
             )}
 
-            {activeTab === 'consultations' && (
-              <div>
-                <h2 style={{ fontFamily: 'var(--serif)', fontSize: '1.6rem', marginTop: 0, marginBottom: 8 }}>
-                  Private Viewings &amp; Consultations
-                </h2>
-                <p style={{ color: 'var(--muted)', fontSize: '0.88rem', marginBottom: 24 }}>
-                  Your reserved viewing passes and personal gemologist appointments in Mahanagar, Lucknow.
-                </p>
-
-                {savedViewings.length > 0 && (
-                  <div style={{ display: 'grid', gap: 12, marginBottom: 24 }}>
-                    {savedViewings.map((v) => (
-                      <div key={v.refCode} className="ac-order-card">
-                        <div className="ac-order-head">
-                          <span style={{ fontSize: '0.74rem', letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--burgundy)', fontWeight: 600 }}>
-                            Pass {v.refCode} · {v.zoneName}
-                          </span>
-                          <span className="ac-status-badge">{v.date} · {v.time}</span>
-                        </div>
-                        <div style={{ fontFamily: 'var(--serif)', fontSize: '1.15rem' }}>{v.productName}</div>
-                        <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-                          {v.guests} guests · {v.occasion} · {v.name}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <div style={{ padding: '32px', background: 'var(--ivory)', border: '1px solid var(--line)', textAlign: 'center' }}>
-                  <p style={{ fontSize: '1rem', fontFamily: 'var(--serif)', margin: '0 0 16px' }}>
-                    Schedule a private showroom visit for a personal IGI loupe inspection.
-                  </p>
-                  <Link to="/collections" className="ac-btn ac-btn--solid">
-                    Explore Jewellery Collection
-                  </Link>
-                </div>
-              </div>
-            )}
-
             {activeTab === 'addresses' && (
               <div>
                 <h2 style={{ fontFamily: 'var(--serif)', fontSize: '1.6rem', marginTop: 0, marginBottom: 8 }}>
                   Showroom & Client Liaison Preferences
                 </h2>
                 <p style={{ color: 'var(--muted)', fontSize: '0.88rem', marginBottom: 24 }}>
-                  Your preferred appointment locations and personal concierge liaison contact details for private viewings.
+                  Your preferred delivery and personal concierge liaison contact details.
                 </p>
                 <div style={{ padding: '24px', border: '1px solid var(--line)', background: 'var(--ivory)', borderRadius: 2 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
@@ -396,7 +341,7 @@ export default function AccountPage() {
                 </p>
                 <ul style={{ color: 'var(--muted)', fontSize: '0.88rem', lineHeight: 1.8, paddingLeft: 20, margin: '0 0 24px' }}>
                   <li>Complimentary lifetime ultrasonic cleaning and prong security inspection.</li>
-                  <li>Annual complimentary re-polishing and rhodium refreshment for all 18K white gold pieces.</li>
+                  <li>Annual complimentary re-polishing and rhodium refreshment for all 14K white gold pieces.</li>
                   <li>Insured door-to-door transit for showroom maintenance services across India.</li>
                 </ul>
               </div>

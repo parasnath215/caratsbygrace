@@ -321,9 +321,9 @@ export default function CraftsmanshipPage() {
 
             <SectionReveal direction="up" distance={36} delay={90} className="cr-step-card">
               <div className="cr-step-card__num">02</div>
-              <h3>Solid 18K Gold</h3>
+              <h3>Solid 14K Gold</h3>
               <p>
-                Formulated in solid 18K yellow, rose, and white gold alloys to ensure lustrous richness, hypoallergenic comfort, and official BIS hallmarking.
+                Formulated in solid 14K yellow, rose, and white gold alloys to ensure lustrous richness, hypoallergenic comfort, and official BIS hallmarking.
               </p>
             </SectionReveal>
 

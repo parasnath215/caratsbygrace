@@ -88,8 +88,8 @@ export function buildWhatsAppUrl(options = {}) {
     lines.push('');
     lines.push(
       isExcl
-        ? 'Please confirm if this exclusive creation is currently available and share the private viewing details.'
-        : 'Please share further details regarding private viewing and availability.'
+        ? 'Please confirm if this exclusive creation is currently available.'
+        : 'Please share further details and availability.'
     );
     lines.push('');
     lines.push('Thank you!');
@@ -124,9 +124,7 @@ export function buildWhatsAppUrl(options = {}) {
   } else if (type === 'consultation') {
     text = `Hello Carats by Grace!
 
-I would like to book a personal consultation at your flagship showroom in Mahanagar, Lucknow.
-
-Please let me know the available time slots for a private viewing.
+I am exploring your grown diamond fine jewellery collection and would like to connect with your team in Mahanagar, Lucknow.
 
 Thank you!`;
   } else if (type === 'wishlist') {
@@ -140,7 +138,7 @@ Thank you!`;
 
     text = `Hello Carats by Grace!
 
-I have shortlisted the following designs from your digital catalogue and would like to enquire about availability and a private viewing:
+I have shortlisted the following designs from your digital catalogue and would like to enquire about availability:
 
 ${itemList || 'Shortlisted items'}
 

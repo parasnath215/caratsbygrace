@@ -27,7 +27,6 @@ import InstagramReelsSection from '../components/home/InstagramReelsSection';
 import styles from './HomePage.module.css';
 
 // Fixed unique product assignments so NO product appears in more than one section
-const BOTANICAL_IDS = ['cg-new-olive-leaf-ring', 'cg-new-petal-bypass-ring'];
 const ONE_OF_ONE_IDS = ['cg-new-dome-pave-bangle', 'cg-new-emerald-diamond-bracelet'];
 
 const FILTER_TABS = [
@@ -541,18 +540,13 @@ export default function HomePage() {
 
   // Strict non-overlapping pools
   const reservedIds = useMemo(
-    () => new Set([...BOTANICAL_IDS, ...ONE_OF_ONE_IDS]),
+    () => new Set(ONE_OF_ONE_IDS),
     []
   );
 
   const arrivalsPool = useMemo(
     () => newStudioProducts.filter((p) => !reservedIds.has(p.id)),
     [newStudioProducts, reservedIds]
-  );
-
-  const botanicalProducts = useMemo(
-    () => BOTANICAL_IDS.map((id) => catalog.find((p) => p.id === id)).filter(Boolean),
-    [catalog]
   );
 
   const oneOfOneProducts = useMemo(
@@ -747,7 +741,7 @@ export default function HomePage() {
               <span className="cgSlugDot" />
               Mahanagar, Lucknow
             </span>
-            <span className="cgSlug">IGI Certified · 18KT Gold</span>
+            <span className="cgSlug">IGI Certified · 14K Gold</span>
           </div>
 
           <div className="cgStage">
@@ -764,7 +758,7 @@ export default function HomePage() {
 
             <p ref={heroSubRef} className="cgSub">
               IGI-certified grown diamond rings, hinged bangles, bracelets and
-              floral studs — set in BIS-hallmarked 18KT gold.
+              floral studs — set in BIS-hallmarked 14K gold.
             </p>
 
             <div ref={heroCtasRef} className="cgCtas">
@@ -772,9 +766,6 @@ export default function HomePage() {
                 Explore the new edit
                 <ArrowRight size={15} aria-hidden="true" />
               </a>
-              <Link to="/contact" className="cgBtnText">
-                Book a private visit
-              </Link>
             </div>
           </div>
 
@@ -869,56 +860,9 @@ export default function HomePage() {
       <PromiseSection />
 
       {/* ============================================================
-          4. BOTANICAL COLLECTION (Ivory, 6-col model + 5-col copy & 2 products)
+          INSTAGRAM REELS (Ivory, 6 embedded reels)
           ============================================================ */}
-      <section className={`${styles.section} ${styles.ivory}`} aria-labelledby="botanical-heading">
-        <div className={styles.container}>
-          <div className={styles.grid12}>
-            <SectionReveal
-              direction="right"
-              distance={60}
-              scaleFrom={1.05}
-              duration={1.05}
-              className={`${styles.col6} ${styles.botanicalMedia}`}
-            >
-              <img
-                src="/assets/model1/m1_8247_final.webp"
-                alt="Model wearing diamond ring, bangle, and necklace in burgundy gown"
-                loading="lazy"
-                decoding="async"
-                width="960"
-                height="1200"
-              />
-            </SectionReveal>
-
-            <div className={styles.colStart8}>
-              <div className={styles.splitCopy}>
-                <SectionReveal direction="left" distance={50} delay={60} className={styles.splitCopy}>
-                  <p className={styles.eyebrow}>Botanical collection</p>
-                  <h2 id="botanical-heading" className={styles.h2}>
-                    Leaf and petal forms in 18KT gold
-                  </h2>
-                  <p className={styles.body}>
-                    Slim everyday rings shaped after olive leaves and flower petals, set with round brilliant diamonds.
-                  </p>
-                </SectionReveal>
-                <div className={styles.duoProducts}>
-                  {botanicalProducts.map((product, idx) => (
-                    <SectionReveal key={product.id} direction="up" distance={36} delay={150 + idx * 90}>
-                      <ProductCard product={product} />
-                    </SectionReveal>
-                  ))}
-                </div>
-                <SectionReveal delay={280} direction="up" distance={16} style={{ paddingTop: 16 }}>
-                  <Link to="/collections/rings" className={styles.btnPrimary}>
-                    View all rings
-                  </Link>
-                </SectionReveal>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <InstagramReelsSection />
 
       {/* ============================================================
           7. ONE-OF-ONE ARCHIVE (Maroon, genuine unique pieces only)
@@ -1034,7 +978,7 @@ export default function HomePage() {
                 <p className={styles.eyebrow}>Lucknow showroom</p>
                 <h2 id="showroom-heading" className={styles.h2}>Visit our showroom</h2>
                 <p className={styles.body}>
-                  See our grown diamonds in natural light during a private appointment at Mahanagar, Lucknow.
+                  See our grown diamonds in natural light at our showroom in Mahanagar, Lucknow.
                 </p>
               </SectionReveal>
 
@@ -1086,11 +1030,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {/* ============================================================
-          8. INSTAGRAM REELS (Ivory, 6 embedded reels just before Footer)
-          ============================================================ */}
-      <InstagramReelsSection />
     </main>
   );
 }

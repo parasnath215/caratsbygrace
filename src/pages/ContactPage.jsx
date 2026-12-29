@@ -1,5 +1,5 @@
 // src/pages/ContactPage.jsx
-// Carats by Grace — Showroom Experience, Location & Consultation Booking
+// Carats by Grace — Showroom Experience & Location
 
 import React from 'react';
 import { MapPin, Phone, Clock, MessageCircle, ExternalLink } from 'lucide-react';
@@ -15,9 +15,9 @@ import SectionReveal from '../components/ui/SectionReveal';
 import styles from './ContactPage.module.css';
 
 export default function ContactPage() {
-  useDocumentTitle('Showroom Experience & Showroom Consultation · Lucknow');
+  useDocumentTitle('Showroom Experience · Lucknow');
 
-  const consultationUrl = buildWhatsAppUrl({ type: 'consultation' });
+  const consultationUrl = buildWhatsAppUrl({ type: 'general' });
 
   return (
     <main className={styles.page}>
@@ -25,7 +25,7 @@ export default function ContactPage() {
         eyebrow="FLAGSHIP BOUTIQUE · MAHANAGAR, LUCKNOW"
         title="EXPERIENCE THE"
         italicWord="brilliance"
-        subtitle="Step into an intimate private showroom setting for curated one-on-one viewing, IGI loupe inspection, and bespoke consultations."
+        subtitle="Visit our flagship showroom in Mahanagar, Lucknow for curated viewing, IGI loupe inspection, and bespoke diamond guidance."
         crumbs={[{ label: 'Showroom' }]}
         bgImage="/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg"
       />
@@ -61,10 +61,7 @@ export default function ContactPage() {
                 <div>
                   <span className={styles.infoLabel}>Hours</span>
                   <p className={styles.infoValue}>
-                    Monday – Saturday · 11:00 AM – 8:00 PM<br />
-                    <span style={{ fontSize: '0.85rem', color: 'var(--muted, #7A6F70)' }}>
-                      Sunday by appointment only
-                    </span>
+                    Monday – Saturday · 11:00 AM – 8:00 PM
                   </p>
                 </div>
               </div>
@@ -99,7 +96,7 @@ export default function ContactPage() {
                   className={styles.btnWhatsApp}
                 >
                   <MessageCircle size={16} />
-                  BOOK A VISIT VIA WHATSAPP
+                  MESSAGE ON WHATSAPP
                 </a>
               </div>
             </SectionReveal>

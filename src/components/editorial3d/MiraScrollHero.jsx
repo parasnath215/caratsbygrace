@@ -395,7 +395,7 @@ export default function MiraScrollHero() {
               />
               <div className="msh-scrim msh-scrim--center" />
               <div ref={c7TextRef} className="msh-overlay-copy msh-overlay-copy--center">
-                <p className="msh-eyebrow">VVS D–F COLOURLESS</p>
+                <p className="msh-eyebrow">VVS D–F</p>
                 <h2 className="msh-display-title">
                   ONLY THE FINEST, MOST FLAWLESS DIAMONDS.
                 </h2>
@@ -426,7 +426,7 @@ export default function MiraScrollHero() {
                   <h2 className="msh-card-h2">A Favorite for a Reason</h2>
                   <p className="msh-card-p">
                     From everyday elegance to unforgettable milestones — every
-                    creation is hallmarked in 18KT gold and independently IGI certified.
+                    creation is hallmarked in 14K gold and independently IGI certified.
                   </p>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -506,9 +506,6 @@ export default function MiraScrollHero() {
                   <Link to="/collections" className="msh-btn-gold">
                     <span>EXPLORE COLLECTIONS</span>
                     <ArrowRight size={14} />
-                  </Link>
-                  <Link to="/contact" className="msh-btn-outline">
-                    <span>BOOK A PRIVATE VISIT</span>
                   </Link>
                 </div>
               </div>

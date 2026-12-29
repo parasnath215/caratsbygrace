@@ -155,7 +155,7 @@ export default function AdminPage() {
                   isOneOfOne: false,
                   status: 'available',
                   specs: '',
-                  metal: '18K Yellow Gold',
+                  metal: '14K Yellow Gold',
                   diamondShape: 'Round Brilliant',
                   caratWeight: '1.50 ct',
                   clarity: 'VVS1',
@@ -456,7 +456,7 @@ export default function AdminPage() {
                     <input
                       type="text"
                       className={styles.formInput}
-                      placeholder="e.g. 18K Yellow Gold / 950 Platinum"
+                      placeholder="e.g. 14K Yellow Gold / 950 Platinum"
                       value={currentEdit.metal || ''}
                       onChange={(e) => setCurrentEdit({ ...currentEdit, metal: e.target.value })}
                     />
@@ -467,7 +467,7 @@ export default function AdminPage() {
                     <input
                       type="text"
                       className={styles.formInput}
-                      placeholder="e.g. 18K White Gold · 3.50 ct TW · VVS2 Clarity · IGI Certified"
+                      placeholder="e.g. 14K White Gold · 3.50 ct TW · VVS2 Clarity · IGI Certified"
                       value={currentEdit.specs || ''}
                       onChange={(e) => setCurrentEdit({ ...currentEdit, specs: e.target.value })}
                     />

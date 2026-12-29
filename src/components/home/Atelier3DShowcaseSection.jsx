@@ -203,7 +203,7 @@ export default function Atelier3DShowcaseSection() {
       {
         displayType: 'ring',
         product: {
-          metal: '18KT Rose Gold',
+          metal: '14K Rose Gold',
           diamondShape: 'Marquise Cut',
         },
       },

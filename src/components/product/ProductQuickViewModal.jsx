@@ -398,7 +398,7 @@ export default function ProductQuickViewModal({ product, isOpen, onClose }) {
                 </div>
                 <div className="pq-spec-item">
                   <span className="pq-spec-k">Precious Metal</span>
-                  <span className="pq-spec-v">{product.metal || '18KT Gold'}</span>
+                  <span className="pq-spec-v">{product.metal || '14K Gold'}</span>
                 </div>
                 <div className="pq-spec-item">
                   <span className="pq-spec-k">Gold Net Weight</span>
@@ -424,7 +424,7 @@ export default function ProductQuickViewModal({ product, isOpen, onClose }) {
                 </div>
                 <div className="pq-spec-item">
                   <span className="pq-spec-k">Clarity &amp; Colour</span>
-                  <span className="pq-spec-v">{product.clarity || 'VVS'} · {product.colour || 'D-F Colourless'}</span>
+                  <span className="pq-spec-v">{product.clarity || 'VVS'} · {product.colour || 'D-F'}</span>
                 </div>
               </div>
                 {isOneOfOne && isSold && (

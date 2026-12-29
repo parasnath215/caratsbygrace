@@ -182,7 +182,7 @@ export default function TermsPage() {
         eyebrow="SHOWROOM TRANSPARENCY & GOVERNANCE"
         title="TERMS &"
         italicWord="conditions"
-        subtitle="Terms governing your digital exploration, private showroom appointments, and direct WhatsApp Concierge commissions at Carats by Grace."
+        subtitle="Terms governing your digital exploration, showroom visits, and direct WhatsApp Concierge commissions at Carats by Grace."
         crumbs={[{ label: 'Terms & Conditions' }]}
       />
 
@@ -201,7 +201,7 @@ export default function TermsPage() {
             <p>
               Our website serves as a digital catalogue and editorial showcase. All online consultations, inquiries,
               and sales transactions are fulfilled exclusively through our verified <strong>WhatsApp Business Concierge (+91 91205 30531)</strong>
-              or through private physical viewings at our showroom in Mahanagar, Lucknow, Uttar Pradesh.
+              or in person at our showroom in Mahanagar, Lucknow, Uttar Pradesh.
             </p>
           </SectionReveal>
 
@@ -211,7 +211,7 @@ export default function TermsPage() {
               2. Quotations, Pricing &amp; Market Fluctuations
             </h2>
             <p>
-              Fine jewellery pricing reflects the prevailing market rates of precious metals (18K and 22K BIS-hallmarked gold)
+              Fine jewellery pricing reflects the prevailing market rates of precious metals (14K and 22K BIS-hallmarked gold)
               and certified lab-grown diamonds.
             </p>
             <ul className="cg-terms-list">

@@ -149,7 +149,7 @@ export function createJewellerySculpture(showcase, mats) {
     ringGroup.position.set(0, 0.18, 0);
     ringGroup.rotation.x = Math.PI * 0.18;
 
-    // 18K Gold Band
+    // 14K Gold Band
     const band = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.018, 16, 48), metalMat);
     ringGroup.add(band);
 

@@ -1,7 +1,7 @@
 // src/pages/ProductPage.jsx
 // Carats by Grace — Luxury Product Detail Page (PDP)
 // Grown Diamond Fine Jewellery Atelier · Mahanagar, Lucknow
-// No e-commerce · Direct WhatsApp ordering and private consultation booking
+// No e-commerce · Direct WhatsApp ordering and showroom enquiries
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
@@ -557,7 +557,7 @@ export default function ProductPage() {
       <AtelierPageHero
         eyebrow={`${product.category || 'Fine Jewellery'} · ${isOneOfOne ? '1-of-1 Exclusive' : 'Showroom Dossier'}`}
         title={product.name}
-        subtitle={`${product.caratWeight || 'Grown Diamond'} · ${product.metal || '18KT Gold'} · ${product.clarity || 'VVS'} ${product.colour || 'D-F Colourless'}`}
+        subtitle={`${product.caratWeight || 'Grown Diamond'} · ${product.metal || '14K Gold'} · ${product.clarity || 'VVS'} ${product.colour || 'D-F'}`}
         crumbs={[
           { label: 'Collections', to: '/collections' },
           ...(product.category
@@ -733,7 +733,7 @@ export default function ProductPage() {
               </div>
               <div className="pd-spec-item">
                 <span className="pd-spec-label">Precious Metal</span>
-                <span className="pd-spec-val">{product.metal || '18KT Gold'}</span>
+                <span className="pd-spec-val">{product.metal || '14K Gold'}</span>
               </div>
               <div className="pd-spec-item">
                 <span className="pd-spec-label">Gold Net Weight</span>
@@ -765,7 +765,7 @@ export default function ProductPage() {
               </div>
               <div className="pd-spec-item">
                 <span className="pd-spec-label">Clarity &amp; Colour</span>
-                <span className="pd-spec-val">{product.clarity || 'VVS'} · {product.colour || 'D-F Colourless'}</span>
+                <span className="pd-spec-val">{product.clarity || 'VVS'} · {product.colour || 'D-F'}</span>
               </div>
             </div>
 
@@ -878,7 +878,7 @@ export default function ProductPage() {
               </p>
               <ul>
                 <li><strong>1. WhatsApp Enquiry:</strong> Connect directly with our founding gemologists in Lucknow to receive video walk-throughs and diamond certificates.</li>
-                <li><strong>2. Private Showroom Viewing:</strong> Visit our flagship showroom in Mahanagar, Lucknow for personal inspection under natural light.</li>
+                <li><strong>2. Showroom Visit:</strong> Visit our flagship showroom in Mahanagar, Lucknow for personal inspection under natural light.</li>
                 <li><strong>3. Customization & Delivery:</strong> Choose your exact carat, gold karatage, and ring size with insured personal delivery.</li>
               </ul>
             </Accordion>

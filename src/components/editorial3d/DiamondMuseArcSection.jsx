@@ -11,7 +11,7 @@ const MUSE_ENTRIES = [
     num: '01',
     mood: 'SOLITAIRE · ROSE GOLD',
     title: 'After-hours fire',
-    blurb: 'A 2.04 ct marquise solitaire catching candlelight in 18KT Rose Gold.',
+    blurb: 'A 2.04 ct marquise solitaire catching candlelight in 14K Rose Gold.',
     image: '/assets/model1/m1_8252_final.webp',
     productId: 'cg-24p009432',
   },
@@ -378,7 +378,7 @@ export default function DiamondMuseArcSection() {
                 <strong>IGI Certified</strong> <em>Type IIa Brilliance</em> ✦
               </span>
               <span>
-                <strong>BIS 750</strong> <em>Hallmarked 18KT Gold</em> ✦
+                <strong>BIS 750</strong> <em>Hallmarked 14K Gold</em> ✦
               </span>
               <span>
                 <strong>Mahanagar Showroom</strong> <em>Lucknow</em> ✦

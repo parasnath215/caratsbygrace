@@ -25,8 +25,8 @@ const TRANSPARENCY_CARDS = [
   },
   {
     img: '/assets/products/cg-new-screw-motif-bangle-1.jpeg',
-    alt: 'BIS hallmarked 18KT gold bangle craftsmanship',
-    label: 'BIS HALLMARKED 18KT GOLD',
+    alt: 'BIS hallmarked 14K gold bangle craftsmanship',
+    label: 'BIS HALLMARKED 14K GOLD',
     to: '/craftsmanship',
   },
 ];
@@ -84,7 +84,7 @@ export default function PromiseSection() {
               <div className={styles.mediaBox}>
                 <img
                   src="/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg"
-                  alt="Solitaire diamond ring crafted in 18KT gold"
+                  alt="Solitaire diamond ring crafted in 14K gold"
                   loading="lazy"
                   decoding="async"
                 />
