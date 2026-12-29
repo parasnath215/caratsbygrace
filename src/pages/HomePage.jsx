@@ -865,8 +865,7 @@ export default function HomePage() {
       <InstagramReelsSection />
 
       {/* ============================================================
-          7. ONE-OF-ONE ARCHIVE (Maroon, genuine unique pieces only)
-          ============================================================ */}
+          7. ONE-OF-ONE ARCHIVE (Maroon, genuine unique pieces only) — temporarily commented out
       <section className={`${styles.section} ${styles.maroon}`} aria-labelledby="archive-heading">
         <div className={styles.container}>
           <div className={styles.grid12}>
@@ -914,6 +913,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+          ============================================================ */}
 
       {/* ============================================================
           8. PORTRAITS (Ivory, 5 asymmetric images, 16px gaps, aligned edges)
@@ -928,10 +928,6 @@ export default function HomePage() {
                 Highlights from our latest diamond campaigns, styled for evening and bridal wear.
               </p>
             </div>
-            <Link to="/exclusive-collection" className={`${styles.textLink} ${styles.headerAction}`}>
-              See exclusive collection
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
           </SectionReveal>
 
           <div className={styles.portraitsGrid}>

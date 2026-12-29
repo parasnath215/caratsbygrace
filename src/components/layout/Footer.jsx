@@ -33,7 +33,6 @@ const SHOP_LINKS = [
 
 const HOUSE_LINKS = [
   { label: 'About Us', to: '/about' },
-  { label: 'Exclusive Collection', to: '/exclusive-collection' },
   { label: 'Grown Diamonds', to: '/grown-diamonds' },
   { label: 'Craftsmanship', to: '/craftsmanship' },
 ];

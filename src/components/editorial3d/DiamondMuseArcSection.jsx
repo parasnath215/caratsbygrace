@@ -35,7 +35,7 @@ const MUSE_ENTRIES = [
     num: '04',
     mood: 'BRIDAL · HERITAGE',
     title: 'Gilded veil',
-    blurb: 'Heirloom luminosity paired with pure Type IIa VVS brilliance.',
+    blurb: 'Heirloom luminosity paired with pure VVS brilliance.',
     image: '/assets/model1/m1_8247_final.webp',
     productId: 'cg-26p005584',
   },
@@ -375,10 +375,10 @@ export default function DiamondMuseArcSection() {
                 <strong>One Design.</strong> <em>One Owner.</em> ✦
               </span>
               <span>
-                <strong>IGI Certified</strong> <em>Type IIa Brilliance</em> ✦
+                <strong>IGI Certified</strong> <em>Grown Diamond Brilliance</em> ✦
               </span>
               <span>
-                <strong>BIS 750</strong> <em>Hallmarked 14K Gold</em> ✦
+                <strong>BIS Hallmark</strong> <em>14K Gold</em> ✦
               </span>
               <span>
                 <strong>Mahanagar Showroom</strong> <em>Lucknow</em> ✦

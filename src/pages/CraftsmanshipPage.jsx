@@ -1,6 +1,6 @@
 // src/pages/CraftsmanshipPage.jsx
 // Carats by Grace — Craftsmanship & Standards Page
-// The artisanal process, BIS 750 gold hallmarking, IGI certified diamonds, and heirloom standards.
+// The artisanal process, BIS Hallmark gold certification, IGI certified diamonds, and heirloom standards.
 
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -265,7 +265,6 @@ export default function CraftsmanshipPage() {
       <style>{CRAFT_CSS}</style>
 
       <AtelierPageHero
-        eyebrow="SHOWROOM STANDARDS · BIS 750 & IGI"
         title="CONSIDERED AT EVERY"
         italicWord="facet"
         crumbs={[{ label: 'Craftsmanship' }]}
@@ -295,7 +294,7 @@ export default function CraftsmanshipPage() {
                 By blending cutting-edge optical modeling with age-old bench goldsmithing techniques, our master artisans ensure that every piece is structurally sound, brilliantly refractive, and durable enough to wear without hesitation.
               </p>
               <p>
-                Every jewel created in our showroom carries an authentic BIS 750 hallmark stamp for gold purity and is set with IGI-certified lab-grown diamonds offering conscious brilliance and identical physical fire.
+                Every jewel created in our showroom carries an authentic BIS Hallmark stamp for gold purity and is set with IGI-certified lab-grown diamonds offering conscious brilliance and identical physical fire.
               </p>
             </SectionReveal>
           </div>

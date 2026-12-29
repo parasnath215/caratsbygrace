@@ -535,7 +535,7 @@ export default function ProductPage() {
           style: `Inquiry regarding sold piece: "${product.name}". Would love to discuss a bespoke creation inspired by this aesthetic.`,
         },
       });
-      window.open(bespokeUrl, '_blank');
+      window.open(bespokeUrl, '_blank', 'noopener,noreferrer');
       return;
     }
 
@@ -547,7 +547,7 @@ export default function ProductPage() {
         specs: product.specs,
       },
     });
-    window.open(orderUrl, '_blank');
+    window.open(orderUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -838,7 +838,7 @@ export default function ProductPage() {
             </div>
             <div className="pd-trust-item">
               <ShieldCheck size={18} />
-              <span>BIS 750 Hallmarked Gold</span>
+              <span>BIS Hallmark Gold</span>
             </div>
             <div className="pd-trust-item">
               <MapPin size={18} />

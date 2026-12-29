@@ -20,11 +20,11 @@ const CHAPTERS = [
     tag: 'THE SETTING',
     short: '14K Hallmarked',
     title: 'SCULPTED IN 14K GOLD',
-    desc: 'Every Carats by Grace solitaire is cast in solid BIS-750 hallmarked 14K Rose, Yellow, or White Gold, hand-burnished for ergonomic balance and zero snagging.',
+    desc: 'Every Carats by Grace solitaire is cast in solid BIS Hallmark 14K Rose, Yellow, or White Gold, hand-burnished for ergonomic balance and zero snagging.',
     icon: ShieldCheck,
     pose: { camZ: 2.3, rotY: 0.35, explode: 0.0, ribbon: false },
     hotspots: [
-      { label: 'BIS 750 HALLMARK', sub: 'HUID TRACEABLE GOLD', top: '28%', left: '6%' },
+      { label: 'BIS HALLMARK', sub: 'HUID TRACEABLE GOLD', top: '28%', left: '6%' },
       { label: 'COMFORT-FIT SHANK', sub: 'SOLID 14K ALLOY', top: '52%', left: '4%' },
       { label: '4-PRONG CATHEDRAL', sub: 'MAXIMUM LIGHT ENTRY', top: '72%', left: '10%' },
     ],

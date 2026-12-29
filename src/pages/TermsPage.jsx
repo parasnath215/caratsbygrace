@@ -232,7 +232,7 @@ export default function TermsPage() {
             <ul className="cg-terms-list">
               <li><strong>IGI Certification:</strong> Independent gemological certificates from the International Gemological Institute (IGI) accompany every centre diamond creation, certifying Cut, Colour, Clarity (VVS), and Carat weight.</li>
               <li><strong>Unique Laser Inscription:</strong> Each certified diamond carries a microscopic laser inscription on its girdle matching its official IGI laboratory report.</li>
-              <li><strong>BIS 750 Hallmarking:</strong> Gold jewellery is crafted with Bureau of Indian Standards (BIS) hallmarking, certifying verified purity.</li>
+              <li><strong>BIS Hallmark:</strong> Gold jewellery is crafted with Bureau of Indian Standards (BIS) hallmarking, certifying verified purity.</li>
             </ul>
           </SectionReveal>
 

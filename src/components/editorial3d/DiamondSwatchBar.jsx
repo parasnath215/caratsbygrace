@@ -238,7 +238,7 @@ export default function DiamondSwatchBar() {
                     <img src={prod.images?.[0]} alt={prod.name} loading="lazy" />
                   </Link>
                   <span className="sb-float-tag">
-                    {prod.isOneOfOne ? '1-OF-1' : 'IGI'}
+                    {prod.isOneOfOne ? '1-OF-1' : 'IGI CERTIFIED'}
                   </span>
                 </div>
               </div>

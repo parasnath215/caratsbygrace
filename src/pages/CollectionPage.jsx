@@ -679,6 +679,7 @@ export default function CollectionPage() {
         cut: p.cut,
         colour: p.colour,
         certification: p.certification,
+        tags: p.tags || [],
       };
     });
 
@@ -716,6 +717,7 @@ export default function CollectionPage() {
           p.cat,
           p.metal,
           p.spec,
+          Array.isArray(p.tags) ? p.tags.join(' ') : '',
           Array.isArray(p.occ) ? p.occ.join(' ') : (p.occ || ''),
           isEarring ? 'earrings earring hoops hoop studs stud drops drop chandelier ear-pendants dangle' : '',
           isRing ? 'rings ring band solitaire engagement bridal wedding cocktail eternity anniversary' : '',

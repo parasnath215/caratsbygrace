@@ -431,9 +431,9 @@ export default function MiraScrollHero() {
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <Link
-                    to="/exclusive-collection"
+                    to="/collections"
                     className="msh-card-arrow"
-                    aria-label="Explore Exclusive Collection"
+                    aria-label="Explore Collections"
                   >
                     <ArrowUpRight size={17} />
                   </Link>
@@ -462,17 +462,17 @@ export default function MiraScrollHero() {
             <div ref={c12Ref} className="msh-slot">
               <div className="msh-card msh-editorial">
                 <div>
-                  <p className="msh-eyebrow">ONE DESIGN · ONE OWNER</p>
-                  <h2 className="msh-card-h2">One-of-One Showroom</h2>
+                  <p className="msh-eyebrow">SHOWROOM SIGNATURES</p>
+                  <h2 className="msh-card-h2">Crafted in Lucknow</h2>
                   <p className="msh-card-p">
-                    Every exclusive creation is crafted once and never repeated.
+                    Explore grown diamond rings, earrings, and bracelets set in BIS Hallmark gold.
                   </p>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                   <Link
-                    to="/exclusive-collection"
+                    to="/collections"
                     className="msh-card-arrow"
-                    aria-label="Explore Exclusive Collection"
+                    aria-label="Explore Collections"
                   >
                     <ArrowUpRight size={17} />
                   </Link>

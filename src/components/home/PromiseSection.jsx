@@ -25,8 +25,8 @@ const TRANSPARENCY_CARDS = [
   },
   {
     img: '/assets/products/cg-new-screw-motif-bangle-1.jpeg',
-    alt: 'BIS hallmarked 14K gold bangle craftsmanship',
-    label: 'BIS HALLMARKED 14K GOLD',
+    alt: 'BIS Hallmark gold bangle craftsmanship',
+    label: 'BIS HALLMARK GOLD',
     to: '/craftsmanship',
   },
 ];

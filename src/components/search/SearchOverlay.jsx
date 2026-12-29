@@ -211,7 +211,7 @@ const getSearchProducts = () => {
       metal: p.metal || '14K Gold',
       spec: p.metal || '14K Gold',
       cat: p.category ? (p.category.charAt(0).toUpperCase() + p.category.slice(1).toLowerCase()) : 'Fine Jewellery',
-      keywords: `${p.name} ${p.itemNo || ''} ${p.designNo || ''} ${p.huid || ''} ${p.metal || ''} ${p.diamondShape || ''} ${p.category || ''} ${p.diamondDetails || ''} ${p.description || ''}`.toLowerCase(),
+      keywords: `${p.name} ${p.itemNo || ''} ${p.designNo || ''} ${p.huid || ''} ${p.metal || ''} ${p.diamondShape || ''} ${p.category || ''} ${p.diamondDetails || ''} ${p.description || ''} ${Array.isArray(p.tags) ? p.tags.join(' ') : ''} ${Array.isArray(p.occ) ? p.occ.join(' ') : ''}`.toLowerCase(),
       img: p.images?.[0] || '',
     }));
 

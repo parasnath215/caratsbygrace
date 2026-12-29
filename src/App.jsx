@@ -11,7 +11,6 @@ const ProductPage         = lazy(() => import('./pages/ProductPage'));
 const WishlistPage        = lazy(() => import('./pages/WishlistPage'));
 const AccountPage         = lazy(() => import('./pages/AccountPage'));
 const AboutPage           = lazy(() => import('./pages/AboutPage'));
-const ExclusiveCollectionPage = lazy(() => import('./pages/ExclusiveCollectionPage'));
 const GrownDiamondsPage   = lazy(() => import('./pages/GrownDiamondsPage'));
 const ContactPage         = lazy(() => import('./pages/ContactPage'));
 const AdminPage           = lazy(() => import('./pages/AdminPage'));
@@ -84,10 +83,10 @@ function AppRoutes() {
         <Route path="/collections/:slug"      element={<CollectionPage />} />
         <Route path="/products/:slug"         element={<ProductPage />} />
         <Route path="/product/:slug"          element={<ProductPage />} />
-        <Route path="/exclusive-collection"   element={<ExclusiveCollectionPage />} />
-        <Route path="/the-exclusive-collection" element={<ExclusiveCollectionPage />} />
-        <Route path="/exclusive-designs"      element={<Navigate to="/exclusive-collection" replace />} />
-        <Route path="/designs-that-never-repeat" element={<Navigate to="/exclusive-collection" replace />} />
+        <Route path="/exclusive-collection"   element={<Navigate to="/collections" replace />} />
+        <Route path="/the-exclusive-collection" element={<Navigate to="/collections" replace />} />
+        <Route path="/exclusive-designs"      element={<Navigate to="/collections" replace />} />
+        <Route path="/designs-that-never-repeat" element={<Navigate to="/collections" replace />} />
         <Route path="/grown-diamonds"        element={<GrownDiamondsPage />} />
         <Route path="/bespoke"               element={<Navigate to="/collections" replace />} />
         <Route path="/contact"               element={<ContactPage />} />

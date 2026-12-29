@@ -306,7 +306,7 @@ export default function ProductQuickViewModal({ product, isOpen, onClose }) {
           style: `Inquiry regarding archived one-of-one design: "${product.name}". Interested in bespoke similar commission.`,
         },
       });
-      window.open(bespokeUrl, '_blank');
+      window.open(bespokeUrl, '_blank', 'noopener,noreferrer');
       return;
     }
 
@@ -316,7 +316,7 @@ export default function ProductQuickViewModal({ product, isOpen, onClose }) {
       productName: product.name,
       productUrl: `${window.location.origin}/products/${product.slug || product.id}`,
     });
-    window.open(orderUrl, '_blank');
+    window.open(orderUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleViewFullPage = () => {

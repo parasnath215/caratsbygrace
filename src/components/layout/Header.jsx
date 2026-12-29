@@ -19,7 +19,6 @@ import styles from './Header.module.css';
 
 const NAV_ITEMS = [
   { label: 'Collections', href: '/collections', mega: true },
-  { label: 'Exclusive', href: '/exclusive-collection' },
   { label: 'Craftsmanship', href: '/craftsmanship' },
   { label: 'About', href: '/about' },
 ];
@@ -148,13 +147,6 @@ export default function Header() {
           )}
         </div>
 
-        <Link
-          to="/exclusive-collection"
-          className={styles.drawerLink}
-          onClick={() => setMobileOpen(false)}
-        >
-          Exclusive Collection
-        </Link>
         <Link
           to="/craftsmanship"
           className={styles.drawerLink}
@@ -332,20 +324,20 @@ export default function Header() {
             ))}
 
             <Link
-              to="/exclusive-collection"
+              to="/collections"
               className={styles.megaFeature}
               onClick={() => setMegaOpen(false)}
             >
               <div className={styles.megaFeatureMedia}>
                 <img
                   src="/assets/model1/m1_8424_final.webp"
-                  alt="Exclusive Collection diamond jewellery campaign"
+                  alt="Carats by Grace diamond jewellery campaign"
                   loading="lazy"
                   width="320"
                   height="400"
                 />
               </div>
-              <span className={styles.megaFeatureLabel}>Exclusive Collection</span>
+              <span className={styles.megaFeatureLabel}>All Jewellery</span>
             </Link>
           </div>
         </div>

@@ -272,26 +272,12 @@ export default function AboutPage() {
             </SectionReveal>
 
             <SectionReveal direction="left" distance={44} delay={120} className={styles.exclusivityRight}>
-              <div className={styles.exclusivityHighlightCard}>
-                <span className={styles.exclusiveBadge}>
-                  The Carats by Grace Signature Promise
-                </span>
-                <h3 className={styles.statementMain}>
-                  ONE DESIGN.<br />
-                  ONE OWNER.<br />
-                  FOREVER YOURS.
-                </h3>
-                <p className={styles.statementSub}>
-                  A philosophy of no repeats. Singular high jewellery creations
-                  crafted once and never reproduced.
-                </p>
-                <Link
-                  to="/collections/high-jewellery"
-                  className={styles.btnGold}
-                >
-                  DISCOVER EXCLUSIVE DESIGNS
-                  <ArrowRight size={16} />
-                </Link>
+              <div className={styles.exclusivityVisualFrame}>
+                <img
+                  src="/assets/products/cg-new-emerald-diamond-bracelet-1.jpeg"
+                  alt="Carats by Grace signature diamond and emerald bracelet"
+                  loading="lazy"
+                />
               </div>
             </SectionReveal>
           </div>
@@ -491,7 +477,7 @@ export default function AboutPage() {
               </p>
 
               <p className={`${styles.bodyText} ${styles.bodyTextLight}`}>
-                Discover distinctive collections, explore exclusive creations
+                Discover distinctive collections, explore grown diamond creations
                 and find a piece that speaks to your story.
               </p>
 
@@ -521,13 +507,6 @@ export default function AboutPage() {
               <div className={styles.experienceCtas}>
                 <Link to="/collections/rings" className={styles.btnGold}>
                   EXPLORE OUR COLLECTIONS
-                </Link>
-
-                <Link
-                  to="/collections/high-jewellery"
-                  className={styles.btnGhostLight}
-                >
-                  DISCOVER EXCLUSIVE DESIGNS
                 </Link>
 
                 <a
