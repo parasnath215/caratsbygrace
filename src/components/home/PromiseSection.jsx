@@ -20,7 +20,7 @@ const TRANSPARENCY_CARDS = [
   {
     img: '/assets/products/cg-new-pear-floral-studs-1.jpeg',
     alt: 'IGI certified grown diamond ring presentation',
-    label: '100% CERTIFIED DIAMONDS',
+    label: '100% IGI CERTIFIED DIAMONDS',
     to: '/grown-diamonds',
   },
   {
@@ -57,7 +57,7 @@ export default function PromiseSection() {
               <div className={styles.mediaBox}>
                 <img
                   src="/assets/covers/cover_solitaire.webp"
-                  alt="Superior D-E-F VVS grown diamond solitaire"
+                  alt="Superior E-F VVS grown diamond solitaire"
                   loading="lazy"
                   decoding="async"
                 />

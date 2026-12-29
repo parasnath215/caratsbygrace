@@ -746,24 +746,24 @@ export default function HomePage() {
 
           <div className="cgStage">
             <span ref={heroKickerRef} className="cgKicker">
-              New studio release
+              Redefining elegance
             </span>
 
             <h1 ref={heroTitleRef} className="cgTitle">
-              <span className="cgTitleLine">Quiet radiance,</span>
-              <span className="cgTitleLine cgTitleItalic">sculpted to endure.</span>
+              <span className="cgTitleLine">A little brilliance,</span>
+              <span className="cgTitleLine cgTitleItalic">a lifetime meaning</span>
             </h1>
 
             <div ref={heroRuleRef} className="cgRule" aria-hidden="true" />
 
             <p ref={heroSubRef} className="cgSub">
-              IGI-certified grown diamond rings, hinged bangles, bracelets and
-              floral studs — set in BIS-hallmarked 14K gold.
+              Explore exquisite lab-grown diamond jewellery, where exceptional
+              craftsmanship meets timeless elegance
             </p>
 
             <div ref={heroCtasRef} className="cgCtas">
               <a href="#new-arrivals" className="cgBtnPrimary">
-                Explore the new edit
+                Explore the world of Carats by Grace
                 <ArrowRight size={15} aria-hidden="true" />
               </a>
             </div>

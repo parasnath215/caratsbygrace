@@ -196,6 +196,68 @@
   margin-left: 16px;
 }
 
+/* Standalone IGI Trusted Jeweller Certificate Showcase */
+.igiShowcase {
+  margin-top: clamp(56px, 7vw, 88px);
+  padding-top: clamp(44px, 5vw, 64px);
+  border-top: 1px solid rgba(93, 10, 36, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.igiHeader {
+  margin-bottom: 28px;
+}
+
+.igiEyebrow {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+}
+
+.igiTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.igiFrame {
+  width: min(100%, 420px);
+  aspect-ratio: 1 / 1;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(93, 10, 36, 0.22);
+  border-radius: 6px;
+  box-shadow: 0 24px 54px rgba(23, 18, 15, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.igiFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.igiCaption {
+  margin: 18px 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
 /* Tablet */
 @media (max-width: 1080px) {
   .container {
