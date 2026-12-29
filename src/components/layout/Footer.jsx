@@ -28,7 +28,7 @@ const SHOP_LINKS = [
   { label: 'Bracelets', to: '/collections/bracelets' },
   { label: 'Earrings', to: '/collections/earrings' },
   { label: 'Necklaces', to: '/collections/necklaces' },
-  { label: 'Pendants', to: '/collections/pendants' },
+  { label: 'Mangalsutras', to: '/collections/mangalsutras' },
 ];
 
 const HOUSE_LINKS = [

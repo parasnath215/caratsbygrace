@@ -33,7 +33,7 @@ const LEFT_CATEGORIES = [
 const RIGHT_CATEGORIES = [
   { name: 'Earrings', slug: 'earrings', img: '/assets/categories/cat_earrings.webp' },
   { name: 'Necklaces', slug: 'necklaces', img: '/assets/categories/cat_necklaces.webp' },
-  { name: 'Pendants', slug: 'pendants', img: '/assets/categories/cat_pendants.webp' },
+  { name: 'Mangalsutras', slug: 'mangalsutras', img: 'https://drive.google.com/thumbnail?id=1jHnUqQgGOC8u2MB9j38D6fUO8nCSR9Yf&sz=w1600' },
 ];
 
 const ALL_CATEGORIES = [...LEFT_CATEGORIES, ...RIGHT_CATEGORIES];

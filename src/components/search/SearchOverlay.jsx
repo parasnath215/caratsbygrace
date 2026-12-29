@@ -197,10 +197,7 @@ const COLLECTIONS = [
   { id: "high-jewellery", label: "High Jewellery", meta: "Collection" },
 ];
 
-const BASE_SEARCH_ITEMS = [
-  { id: "p1", name: "Sol Pendant", cat: "Pendants", metal: "Yellow Gold", spec: "14K Yellow Gold", img: "/assets/categories/cat_pendants.webp" },
-  { id: "p2", name: "Teardrop Pendant", cat: "Pendants", metal: "White Gold", spec: "14K White Gold", img: "/assets/model2/cg_jewellers8619.webp" },
-];
+const BASE_SEARCH_ITEMS = [];
 
 const getSearchProducts = () => {
   try {
@@ -365,7 +362,7 @@ export default function SearchOverlay({
         const isRing = p.cat?.toLowerCase() === 'rings' || p.name.toLowerCase().includes('ring') || p.name.toLowerCase().includes('band') || p.name.toLowerCase().includes('solitaire');
         const isNecklace = p.cat?.toLowerCase() === 'necklaces' || p.name.toLowerCase().includes('necklace') || p.name.toLowerCase().includes('choker') || p.name.toLowerCase().includes('chain');
         const isBracelet = p.cat?.toLowerCase() === 'bracelets' || p.cat?.toLowerCase() === 'bangles' || p.name.toLowerCase().includes('bracelet') || p.name.toLowerCase().includes('bangle');
-        const isPendant = p.cat?.toLowerCase() === 'pendants' || p.name.toLowerCase().includes('pendant');
+        const isMangalsutra = p.cat?.toLowerCase() === 'mangalsutras' || p.name.toLowerCase().includes('mangalsutra');
 
         const words = [
           p.name,
@@ -375,9 +372,9 @@ export default function SearchOverlay({
           p.keywords || '',
           isEarring ? 'earrings earring hoops hoop studs stud drops drop chandelier ear-pendants dangle' : '',
           isRing ? 'rings ring band solitaire engagement bridal wedding cocktail eternity anniversary' : '',
-          isNecklace ? 'necklaces necklace choker chain pendant lariat bridal' : '',
+          isNecklace ? 'necklaces necklace choker chain lariat bridal' : '',
           isBracelet ? 'bracelets bracelet bangles bangle cuff kada' : '',
-          isPendant ? 'pendants pendant necklace chain' : '',
+          isMangalsutra ? 'mangalsutras mangalsutra bridal black beads' : '',
           (p.metal || '').toLowerCase().includes('gold') ? 'gold yellow rose white 14k' : '',
           'everyday daily fine jewellery grown diamond gifting'
         ].join(' ').toLowerCase().split(/[\s,·\-_/]+/).filter(Boolean);

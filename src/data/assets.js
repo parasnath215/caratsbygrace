@@ -55,13 +55,13 @@ export const CATEGORY_ASSETS = {
     slug: "bangles",
     alignment: "50% 60%",
   },
-  pendants: {
-    name: "Pendants",
-    img: "/assets/categories/cat_pendants.webp",
+  mangalsutras: {
+    name: "Mangalsutras",
+    img: "https://drive.google.com/thumbnail?id=1jHnUqQgGOC8u2MB9j38D6fUO8nCSR9Yf&sz=w1600",
     fullImg: "/assets/products/cg-new-pear-floral-studs-1.jpeg",
-    count: "25 Designs",
-    tagline: "Solitaires & signature motifs",
-    slug: "pendants",
+    count: "8 Designs",
+    tagline: "Contemporary diamond mangalsutras",
+    slug: "mangalsutras",
     alignment: "50% 40%",
   },
 };
@@ -102,6 +102,6 @@ export const PRODUCT_ASSETS = {
   Earrings: [],
   Necklaces: [],
   Bracelets: [],
-  Pendants: [],
+  Mangalsutras: [],
 };
 

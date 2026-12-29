@@ -30,7 +30,7 @@ const MEGA_DATA = {
     { name: 'Bracelets', href: '/collections/bracelets' },
     { name: 'Earrings', href: '/collections/earrings' },
     { name: 'Necklaces', href: '/collections/necklaces' },
-    { name: 'Pendants', href: '/collections/pendants' },
+    { name: 'Mangalsutras', href: '/collections/mangalsutras' },
   ],
   'The House': [
     { name: 'About Us', href: '/about' },

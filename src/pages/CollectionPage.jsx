@@ -354,14 +354,14 @@ function Icon({ name, size = 18, className }) {
 =========================================================================== */
 const METALS = ["Yellow Gold", "Rose Gold", "White Gold", "Platinum"];
 const OCCASIONS = ["Everyday", "Gifting", "Bridal", "Festive", "Anniversary"];
-const CATEGORIES = ["Rings", "Earrings", "Necklaces", "Bracelets", "Pendants"];
+const CATEGORIES = ["Rings", "Earrings", "Necklaces", "Bracelets", "Mangalsutras"];
 const HERO_IMAGES = {
   rings: "/assets/categories/cat_rings.webp",
   earrings: "/assets/categories/cat_earrings.webp",
   necklaces: "/assets/categories/cat_necklaces.webp",
   bracelets: "/assets/categories/cat_bracelets.webp",
   bangles: "/assets/categories/cat_bangles.webp",
-  pendants: "/assets/categories/cat_pendants.webp",
+  mangalsutras: "https://drive.google.com/thumbnail?id=1jHnUqQgGOC8u2MB9j38D6fUO8nCSR9Yf&sz=w1600",
   bridal: "/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg",
   bestsellers: "/assets/products/cg-new-emerald-diamond-bracelet-1.jpeg",
   all: "/assets/products/cg-new-dome-pave-bangle-1.jpeg",
@@ -557,7 +557,7 @@ export default function CollectionPage() {
     necklaces: "Necklaces",
     bracelets: "Bracelets",
     bangles: "Bangles",
-    pendants: "Pendants",
+    mangalsutras: "Mangalsutras",
     bridal: "The Bridal Edit",
     gifting: "The Gifting Edit",
     "high-jewellery": "High Jewellery",
@@ -710,7 +710,7 @@ export default function CollectionPage() {
         const isRing = p.cat?.toLowerCase() === 'rings' || p.name.toLowerCase().includes('ring') || p.name.toLowerCase().includes('band') || p.name.toLowerCase().includes('solitaire');
         const isNecklace = p.cat?.toLowerCase() === 'necklaces' || p.name.toLowerCase().includes('necklace') || p.name.toLowerCase().includes('choker') || p.name.toLowerCase().includes('chain');
         const isBracelet = p.cat?.toLowerCase() === 'bracelets' || p.cat?.toLowerCase() === 'bangles' || p.name.toLowerCase().includes('bracelet') || p.name.toLowerCase().includes('bangle');
-        const isPendant = p.cat?.toLowerCase() === 'pendants' || p.name.toLowerCase().includes('pendant');
+        const isMangalsutra = p.cat?.toLowerCase() === 'mangalsutras' || p.name.toLowerCase().includes('mangalsutra');
 
         const words = [
           p.name,
@@ -721,9 +721,9 @@ export default function CollectionPage() {
           Array.isArray(p.occ) ? p.occ.join(' ') : (p.occ || ''),
           isEarring ? 'earrings earring hoops hoop studs stud drops drop chandelier ear-pendants dangle' : '',
           isRing ? 'rings ring band solitaire engagement bridal wedding cocktail eternity anniversary' : '',
-          isNecklace ? 'necklaces necklace choker chain pendant lariat bridal' : '',
+          isNecklace ? 'necklaces necklace choker chain lariat bridal' : '',
           isBracelet ? 'bracelets bracelet bangles bangle cuff kada' : '',
-          isPendant ? 'pendants pendant necklace chain' : '',
+          isMangalsutra ? 'mangalsutras mangalsutra bridal black beads' : '',
           (p.metal || '').toLowerCase().includes('gold') ? 'gold yellow rose white 14k' : '',
           'everyday daily fine jewellery grown diamond gifting'
         ].join(' ').toLowerCase().split(/[\s,·\-_/]+/).filter(Boolean);
