@@ -481,9 +481,6 @@ export default function DiamondAnatomyAndSwirl() {
             </div>
 
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <Link to="/grown-diamonds" className="ed-pill-btn ed-pill-btn-gold">
-                Explore Diamond Science <ArrowRight size={15} />
-              </Link>
               <Link to="/collections" className="ed-pill-btn">
                 View Collections
               </Link>

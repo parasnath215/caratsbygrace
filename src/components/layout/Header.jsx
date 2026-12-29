@@ -32,16 +32,13 @@ const MEGA_DATA = {
     { name: 'Necklaces', href: '/collections/necklaces' },
     { name: 'Pendants', href: '/collections/pendants' },
   ],
-  Collections: [
-    { name: 'The Empress', href: '/collections/the-empress' },
-    { name: 'The Nocturne Edit', href: '/collections/the-nocturne-edit' },
-    { name: 'Solitaire Essentials', href: '/collections/solitaire-essentials' },
-  ],
   'The House': [
-    { name: 'About Carats by Grace', href: '/about' },
-    { name: 'Grown Diamonds', href: '/grown-diamonds' },
+    { name: 'About Us', href: '/about' },
     { name: 'Craftsmanship', href: '/craftsmanship' },
-    { name: 'Visit Mahanagar Showroom', href: '/contact' },
+    { name: 'Showroom', href: '/contact' },
+  ],
+  Policies: [
+    { name: 'Policies & Guidelines', href: '/policies' },
   ],
 };
 

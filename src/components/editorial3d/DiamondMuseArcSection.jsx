@@ -378,7 +378,7 @@ export default function DiamondMuseArcSection() {
                 <strong>IGI Certified</strong> <em>Grown Diamond Brilliance</em> ✦
               </span>
               <span>
-                <strong>BIS Hallmark</strong> <em>14K Gold</em> ✦
+                <strong>BIS Hallmarked</strong> <em>Gold</em> ✦
               </span>
               <span>
                 <strong>Mahanagar Showroom</strong> <em>Lucknow</em> ✦

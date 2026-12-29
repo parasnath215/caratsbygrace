@@ -768,26 +768,6 @@ export default function ProductPage() {
                 <span className="pd-spec-val">{product.clarity || 'VVS'} · {product.colour || 'D-F'}</span>
               </div>
             </div>
-
-            {/* Gemology Precision Bars (inspired by ideas 2 Swatch Bar) */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px 18px', marginTop: 18, paddingTop: 14, borderTop: '1px solid var(--line)' }}>
-              {[
-                { label: 'Optical Fire & Cut', pct: '97%' },
-                { label: 'VVS Clarity Grade', pct: '95%' },
-                { label: 'Type IIa Purity', pct: '100%' },
-                { label: 'Showroom Rarity', pct: isOneOfOne ? '100%' : '86%' },
-              ].map((bar) => (
-                <div key={bar.label}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', letterSpacing: '0.08em', color: 'var(--muted)', marginBottom: 4 }}>
-                    <span>{bar.label}</span>
-                    <strong style={{ color: 'var(--burgundy)' }}>{bar.pct}</strong>
-                  </div>
-                  <div style={{ height: 3, background: 'var(--line)', borderRadius: 2, overflow: 'hidden' }}>
-                    <div style={{ width: bar.pct, height: '100%', background: 'linear-gradient(90deg, #5D0A24, #C6A15B)' }} />
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
 
           {/* WhatsApp Direct Ordering & Enquiries (Strictly No E-commerce) */}

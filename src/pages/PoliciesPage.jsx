@@ -380,9 +380,10 @@ export default function PoliciesPage() {
                 <h3 className={styles.subHeading}>Design Consultation &amp; Approval</h3>
                 <p className={styles.body}>
                   Customers may discuss their preferred designs, diamond specifications, metal
-                  choices and other customisation requirements with our team. The final design,
-                  specifications and estimated pricing will be shared with the customer for
-                  approval before production begins.
+                  choices and other customisation requirements with our team. Jewellery can be
+                  customised in <strong>14K and 18K</strong> BIS-hallmarked gold (Yellow, White or
+                  Rose Gold). The final design, specifications and estimated pricing will be shared
+                  with the customer for approval before production begins.
                 </p>
               </div>
 
@@ -472,6 +473,17 @@ export default function PoliciesPage() {
                   third-party repairs may not qualify for exchange or refund, subject to applicable
                   law. For exchange or refund assistance, reach us at{' '}
                   <strong>{SHOWROOM_EMAIL}</strong> or <strong>{SHOWROOM_PHONE}</strong>.
+                </p>
+              </div>
+
+              <div id="buyback" className={styles.subBlock}>
+                <h3 className={styles.subHeading}>Buyback Policy — YOUR DIAMONDS. YOUR VALUE.</h3>
+                <ul className={styles.list}>
+                  <li>Get <strong>85% Buyback Value</strong> on Diamonds at prevailing market rates.</li>
+                  <li>Get <strong>100% Value</strong> on Gold at prevailing gold rates.</li>
+                </ul>
+                <p className={styles.body}>
+                  <em>*Excluding Making Charges &amp; GST.</em>
                 </p>
               </div>
             </div>

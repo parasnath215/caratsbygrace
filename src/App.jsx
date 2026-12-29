@@ -11,7 +11,6 @@ const ProductPage         = lazy(() => import('./pages/ProductPage'));
 const WishlistPage        = lazy(() => import('./pages/WishlistPage'));
 const AccountPage         = lazy(() => import('./pages/AccountPage'));
 const AboutPage           = lazy(() => import('./pages/AboutPage'));
-const GrownDiamondsPage   = lazy(() => import('./pages/GrownDiamondsPage'));
 const ContactPage         = lazy(() => import('./pages/ContactPage'));
 const AdminPage           = lazy(() => import('./pages/AdminPage'));
 const CraftsmanshipPage   = lazy(() => import('./pages/CraftsmanshipPage'));
@@ -87,7 +86,7 @@ function AppRoutes() {
         <Route path="/the-exclusive-collection" element={<Navigate to="/collections" replace />} />
         <Route path="/exclusive-designs"      element={<Navigate to="/collections" replace />} />
         <Route path="/designs-that-never-repeat" element={<Navigate to="/collections" replace />} />
-        <Route path="/grown-diamonds"        element={<GrownDiamondsPage />} />
+        <Route path="/grown-diamonds"        element={<Navigate to="/collections" replace />} />
         <Route path="/bespoke"               element={<Navigate to="/collections" replace />} />
         <Route path="/contact"               element={<ContactPage />} />
         <Route path="/showroom"              element={<ContactPage />} />

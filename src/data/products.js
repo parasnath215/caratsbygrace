@@ -44,7 +44,10 @@ export const INITIAL_PRODUCTS = [
     "story": "Designed to frame the finger with effortless architectural lift, its dual-profile contour stacks gracefully or shines alone from every angle.",
     "images": [
       "/assets/products/cg-new-wishbone-solitaire-ring-1.jpeg",
-      "/assets/products/cg-new-wishbone-solitaire-ring-2.jpeg"
+      "/assets/products/cg-new-wishbone-solitaire-ring-2.jpeg",
+      "https://drive.google.com/thumbnail?id=1srAXVq9aDJ7V-86Gfli_f44CfYcedl3F&sz=w1600",
+      "https://drive.google.com/thumbnail?id=18qN6KhGk7Uq0gvgIPfvaRYacMpilTax2&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1q6tVOaBmhSlZA3vtrdN3_SZC0UZiLB1z&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,
@@ -322,7 +325,9 @@ export const INITIAL_PRODUCTS = [
     "description": "A refined modern interpretation of the toi et moi silhouette: two luminous marquise-cut grown diamonds resting side by side in sleek bezel-tipped 14K yellow gold bypass arms.",
     "story": "Minimal, low-set, and unmistakably poetic—crafted to slip effortlessly into daily wear or commemorate two intertwined chapters.",
     "images": [
-      "/assets/products/cg-new-marquise-toi-et-moi-ring.jpeg"
+      "/assets/products/cg-new-marquise-toi-et-moi-ring.jpeg",
+      "https://drive.google.com/thumbnail?id=17N8kaEaMWvdrgRUyo5fnBC6HVnYCDKJY&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1TB3ChDOlcujSwDvcGaezKL2uZWPhMqWi&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,
@@ -367,7 +372,9 @@ export const INITIAL_PRODUCTS = [
     "description": "Four crisp marquise-cut grown diamonds bloom at the center of an open circular pavé halo, balanced on a whisper-thin 14K yellow gold band.",
     "story": "An airy heirloom-inspired motif that catches light between every open petal.",
     "images": [
-      "/assets/products/cg-new-marquise-quatrefoil-ring.jpeg"
+      "/assets/products/cg-new-marquise-quatrefoil-ring.jpeg",
+      "https://drive.google.com/thumbnail?id=1PsWxW94Pa8_-sUcGPm_BD2uUxFKYHNkL&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1TV66l0wvvWubK1Z0yKDkfX86QAOlION2&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
@@ -412,7 +419,9 @@ export const INITIAL_PRODUCTS = [
     "description": "Inspired by quiet botanical symmetry, a shimmering pavé stem sends out six finely edged diamond leaves across the finger in warm 14K yellow gold.",
     "story": "Weightless and luminous—an organic signature created for everyday poise.",
     "images": [
-      "/assets/products/cg-new-olive-leaf-ring.jpeg"
+      "https://drive.google.com/thumbnail?id=1u6kH2LrNF0uDcuezTefVyPFvOj7IRutG&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1CxwJDmvinirojuZabuXG1vLX8lMzqWQ6&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1NUHg68rZ6gDPW0cRLsyYf1eMWFQvPZ_s&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
@@ -457,7 +466,9 @@ export const INITIAL_PRODUCTS = [
     "description": "A delicate openwork rosette anchored by a bright central illusion-set diamond cluster, framed by six single diamond points on a graceful split-shank 14K yellow gold band.",
     "story": "Crafted to evoke lacework in spun gold—romantic, light-filled, and effortlessly refined.",
     "images": [
-      "/assets/products/cg-new-floral-cluster-ring.jpeg"
+      "https://drive.google.com/thumbnail?id=16C4kFTjFSTo2YeRSSvz0hURIZNLUTqcd&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1jdak3SGBo7zKTXMTzp0A41aaME5y8bgT&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1xDyXD5_gmdQgJIRbL9wuSzLgVRCOy7wA&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
@@ -502,7 +513,9 @@ export const INITIAL_PRODUCTS = [
     "description": "Six radially fluted gold petals surround a bright round diamond core, poised on a fluid asymmetric bypass band lined with sparkling white-rhodium micro-pavé diamonds.",
     "story": "An expressive modern cocktail silhouette that bridges sculptural metalwork with light-drenched pavé sparkle.",
     "images": [
-      "/assets/products/cg-new-petal-bypass-ring.jpeg"
+      "https://drive.google.com/thumbnail?id=1uDzTZcm023aPW3lNmRcrJJtZrK2ILIDv&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1rucFzilbo2T8Ix3kbPX0KBwYjHdh2rXg&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1VcklaZ9Va9PKw3rP_6L0tVDz4vKhT-ty&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,
@@ -916,7 +929,9 @@ export const INITIAL_PRODUCTS = [
     "story": "Featherlight and stack-ready, crafted for daily wear or meaningful gifting.",
     "images": [
       "https://drive.google.com/thumbnail?id=1zLwWo-1qRAtoCSFpESfJ80ZuBaDm91Cw&sz=w1600",
-      "/assets/newproducts/drive-download-20261227T154928Z-1-009/r15.jpg"
+      "/assets/newproducts/drive-download-20261227T154928Z-1-009/r15.jpg",
+      "https://drive.google.com/thumbnail?id=1R42JAEUmpbGzkRN8wqv-zUS9zIj8kwRv&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1VUtByZtbakzoqRjv2_HplNVw9yv3a_BD&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
@@ -1099,7 +1114,9 @@ export const INITIAL_PRODUCTS = [
     "description": "Nine luminous round brilliant diamonds float within an airy kite-shaped 14K yellow gold frame, anchored by graceful split-shank shoulders.",
     "story": "Geometric poise with an open gallery that catches light across the hand.",
     "images": [
-      "/assets/newproducts/new1/drive-download-20261227T154928Z-1-006/r4.jpg"
+      "/assets/newproducts/new1/drive-download-20261227T154928Z-1-006/r4.jpg",
+      "https://drive.google.com/thumbnail?id=1fBony6OPeemWSpj1weBS_vKLw7bsBE_V&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1UQzwpNkBPK7rmabQ6LGfIRpGzPRHk6qR&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
@@ -1144,7 +1161,9 @@ export const INITIAL_PRODUCTS = [
     "description": "A fluid pear-cut solitaire charm sways gently from a delicate micro-pavé 14K yellow gold band, bringing subtle kinetic sparkle to every gesture.",
     "story": "Crafted to be worn solo for delicate movement or stacked with plain gold bands.",
     "images": [
-      "/assets/newproducts/new1/drive-download-20261227T154928Z-1-006/r13.jpg"
+      "/assets/newproducts/new1/drive-download-20261227T154928Z-1-006/r13.jpg",
+      "https://drive.google.com/thumbnail?id=1K3WEc3aPUrQtEWT1R_Wv440h8XUODzWD&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1Xc11g-_XUwCLwkA9vB67K3Ej9hc7_-FD&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
@@ -1558,7 +1577,9 @@ export const INITIAL_PRODUCTS = [
     "story": "Asymmetrical geometry designed to stand alone as a signature statement.",
     "images": [
       "/assets/newproducts/007/drive-download-20261227T154928Z-1-007/r9.jpg",
-      "https://drive.google.com/thumbnail?id=1lIJQzdisNgumPwCYooH-helFYhpUqUAI&sz=w1600"
+      "https://drive.google.com/thumbnail?id=1lIJQzdisNgumPwCYooH-helFYhpUqUAI&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1JO1wAfcBFMvpnL7GyRymbTLVNtRRdN5l&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1G0SfHM1QoFTPAOEid2-uX8ICNW0Q17id&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
@@ -1603,7 +1624,9 @@ export const INITIAL_PRODUCTS = [
     "description": "An open-cuff bypass ring uniting a vibrant oval emerald on a pavé-set shoulder with a four-petal round diamond flower cluster in 14K yellow gold.",
     "story": "Playful contrast of colour and fire in a sleek open-gallery design.",
     "images": [
-      "/assets/newproducts/007/drive-download-20261227T154928Z-1-007/r17.jpg"
+      "/assets/newproducts/007/drive-download-20261227T154928Z-1-007/r17.jpg",
+      "https://drive.google.com/thumbnail?id=16sDAQwvCIsTEYTGHgUGygo8sucrl5Wdu&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1b0ZadjL0D0xzG48yXV1K9bBJOsBdA4J0&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,
@@ -1648,7 +1671,9 @@ export const INITIAL_PRODUCTS = [
     "description": "Two luminous pear-cut grown diamonds meet across a sleek gold center knot, forming a sculptural bow-tie silhouette on a polished 14K yellow gold band.",
     "story": "Playful yet refined, designed for effortless everyday wear or stacking.",
     "images": [
-      "https://drive.google.com/thumbnail?id=1M7aW0PY-SPEz7uO5_685DDQln13QdSOE&sz=w1600"
+      "https://drive.google.com/thumbnail?id=1M7aW0PY-SPEz7uO5_685DDQln13QdSOE&sz=w1600",
+      "https://drive.google.com/thumbnail?id=10RS_R9ytFwo-FGJhz5P_WDRTF57KSUpx&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1POlZLqCf_K86XRhQoy-VHFMGis7POEVO&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,
@@ -1693,7 +1718,9 @@ export const INITIAL_PRODUCTS = [
     "description": "A sculpted marquise-cut solitaire rests beside a sweeping pavé diamond bypass arc, bringing fluid asymmetry to 14K yellow gold.",
     "story": "Featherlight and contemporary, crafted for solo wear or modern ring stacking.",
     "images": [
-      "https://drive.google.com/thumbnail?id=1N645s4U4Y-Ji1EriRtnZnvIhsnLV4J6a&sz=w1600"
+      "https://drive.google.com/thumbnail?id=1N645s4U4Y-Ji1EriRtnZnvIhsnLV4J6a&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1WbqlBd0dVkX1kdTjIZw78hsd-nkKCmsw&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1Y7PpI-75WyFnvAjXC-B1tIrTaqFEdcQW&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": false,
@@ -1738,7 +1765,9 @@ export const INITIAL_PRODUCTS = [
     "description": "A refined half-eternity band lined with round brilliant grown diamonds in delicate shared prongs, crafted in warm 14K yellow gold for effortless stacking or solo wear.",
     "story": "Sleek profile engineered for flush pairing beside solitaires and everyday bands.",
     "images": [
-      "https://drive.google.com/thumbnail?id=1ybadmp4DaI_dpIrgIVRsTHeGlaxJi_1v&sz=w1600"
+      "https://drive.google.com/thumbnail?id=1ybadmp4DaI_dpIrgIVRsTHeGlaxJi_1v&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1bvYuI3hrHHAGmpTasBhSkcNYC4By2Ffd&sz=w1600",
+      "https://drive.google.com/thumbnail?id=1BXHF19T_o2UZeUUXNi48YM7oaFDPbhFe&sz=w1600"
     ],
     "isNew": true,
     "isBestseller": true,

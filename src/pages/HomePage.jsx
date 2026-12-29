@@ -37,11 +37,11 @@ const FILTER_TABS = [
 ];
 
 const PORTRAITS = [
-  { src: '/assets/model2/m2_8090.webp', caption: 'The Nocturne Edit', to: '/collections/the-nocturne-edit', cls: 'p1' },
-  { src: '/assets/model1/m1_8403_final.webp', caption: 'Evening Suites', to: '/collections/necklaces', cls: 'p2' },
-  { src: '/assets/model2/m2_8153.webp', caption: 'Sculpted Rings', to: '/collections/rings', cls: 'p3' },
-  { src: '/assets/model2/m2_8365.webp', caption: 'Emerald & Diamonds', to: '/collections/the-empress', cls: 'p4' },
-  { src: '/assets/model1/m1_8446_final.webp', caption: 'Bridal Layering', to: '/collections', cls: 'p5' },
+  { src: '/assets/model2/m2_8090.webp', caption: 'Bracelets', to: '/collections/bracelets', cls: 'p1' },
+  { src: '/assets/model1/m1_8403_final.webp', caption: 'Necklaces', to: '/collections/necklaces', cls: 'p2' },
+  { src: '/assets/model2/m2_8153.webp', caption: 'Rings', to: '/collections/rings', cls: 'p3' },
+  { src: '/assets/model2/m2_8365.webp', caption: 'Earrings', to: '/collections/earrings', cls: 'p4' },
+  { src: '/assets/model1/m1_8446_final.webp', caption: 'View Collection', to: '/collections', cls: 'p5' },
 ];
 
 /**

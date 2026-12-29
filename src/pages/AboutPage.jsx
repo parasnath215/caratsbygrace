@@ -133,7 +133,6 @@ export default function AboutPage() {
                 />
               </div>
               <div className={styles.heroFloatingBadge}>
-                <span>Fine Jewellery Showroom</span>
                 <strong>When traditional meets modern</strong>
               </div>
             </SectionReveal>
